@@ -1,8 +1,10 @@
-# Advatek PixLite Mk3 for Homey Pro
+# Homey Pro lighting with Advatek PixLite Mk3
 
 ![Advatek PixLite Mk3 for Homey Pro, showing the A4-S Mk3 pixel controller.](docs/pixlite.png)
 
-Choose a lighting scene stored on your PixLite, start a playlist or adjust brightness from Homey. The PixLite plays the show locally. Homey decides when it starts.
+Turn on the garden lights at sunset. When movie night starts, dim the home cinema without changing what's playing outside.
+
+Add each PixLite Mk3 to Homey Pro as a separate device and give it a room and a name. Each controller plays one scene or playlist at a time. With two controllers, a garden playlist and a cinema scene can run at the same time, each with its own brightness and Homey Flows.
 
 > **Development preview.** Testing on Homey Pro is pending. Athom has not certified this app. It is not available in the Homey App Store.
 
@@ -12,11 +14,15 @@ Choose a lighting scene stored on your PixLite, start a playlist or adjust brigh
 
 Create three Homey Flows with a time or sunset trigger. For the first, choose **Play a scene at brightness** and select your saved scene and starting level. Use **Dim** and **Turn off** for the other two. Both leave playback running.
 
+## Create your scenes
+
+Design a lighting effect in Advatek's free, browser-based [SHOWTime Studio](https://www.advateklighting.com/tools/showtime-studio), or use [SHOWTime](https://www.advateklighting.com/software/showtime) on your PixLite to record a scene from a lighting console, media server or pixel mapping app. Save your scenes and playlists on the controller's microSD card. Homey starts the show and the PixLite plays it locally.
+
 ## What you need
 
 - Homey Pro running Homey 12.9.0 or later and a PixLite Mk3 on the same local network.
 - PixLite firmware 4.0.0 or later with API v1.10. Available readings depend on the model.
-- For shows, save a SHOWTime scene or playlist on the controller’s microSD card first.
+- A microSD card in each controller for saved shows.
 
 ## Connect and control
 
