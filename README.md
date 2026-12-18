@@ -1,18 +1,20 @@
-# Homey Pro lighting with Advatek PixLite Mk3
+# Control pixel LEDs with Homey Pro and Advatek PixLite Mk3
 
 ![Advatek PixLite Mk3 for Homey Pro, showing the A4-S Mk3 pixel controller.](docs/pixlite.png)
 
-Turn on the garden lights at sunset. When movie night starts, dim the home cinema without changing what's playing outside.
-
-Add each PixLite Mk3 to Homey Pro as a separate device and give it a room and a name. Each controller plays one scene or playlist at a time. With two controllers, a garden playlist and a cinema scene can run at the same time, each with its own brightness and Homey Flows.
+Connect your pixel LEDs to a PixLite Mk3 and use Homey Pro to choose a scene, start a playlist or adjust the brightness. One PixLite is enough to run a show. Use a Homey Flow to start it automatically.
 
 > **Development preview.** Testing on Homey Pro is pending. Athom has not certified this app. It is not available in the Homey App Store.
 
-## An evening in the garden
+## Example with one PixLite
 
 ![Play the Garden scene at 70% at sunset, dim to 35% at 9:30 pm and turn the lights off at midnight.](docs/flow.png)
 
 Create three Homey Flows with a time or sunset trigger. For the first, choose **Play a scene at brightness** and select your saved scene and starting level. Use **Dim** and **Turn off** for the other two. Both leave playback running.
+
+## Example with two PixLites
+
+Keep a garden playlist running while a movie starts in the home cinema. Each PixLite plays one scene or playlist at a time, so use a second controller for the cinema scene. Add each controller to its own room in Homey to control the two shows independently.
 
 ## Create your scenes
 
