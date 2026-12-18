@@ -1,8 +1,8 @@
 # Control pixel LEDs with Homey Pro and Advatek PixLite Mk3
 
-![Recall pixel LED scenes with Homey Pro and monitor voltage and current on supported PixLite Mk3 models.](docs/pixlite.png)
+![Recall pixel LED scenes with Homey Pro.](docs/pixlite.png)
 
-Connect your pixel LEDs to a PixLite Mk3 and use Homey Pro to choose a scene, start a playlist or adjust the brightness. One PixLite is enough to run a show. Use a Homey Flow to start it automatically.
+Use Homey Pro to start a scene or playlist, adjust brightness or automate your pixel LEDs with a Flow. One PixLite Mk3 is enough to run a show. On supported models, you can also monitor voltage and current in Homey.
 
 > **Development preview.** Testing on Homey Pro is pending. Athom has not certified this app. It is not available in the Homey App Store.
 
