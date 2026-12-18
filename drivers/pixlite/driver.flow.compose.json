@@ -13,10 +13,13 @@
           "name": "file",
           "type": "autocomplete",
           "title": {
-            "en": "scene"
+            "en": "Scene"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Start the saved scene immediately at the current brightness, even if it is zero."
+      }
     },
     {
       "id": "play_scene_level",
@@ -31,7 +34,7 @@
           "name": "file",
           "type": "autocomplete",
           "title": {
-            "en": "scene"
+            "en": "Scene"
           }
         },
         {
@@ -47,7 +50,10 @@
             "en": "Brightness"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Start the scene and set the pixel brightness as a percentage."
+      }
     },
     {
       "id": "play_playlist",
@@ -62,10 +68,13 @@
           "name": "file",
           "type": "autocomplete",
           "title": {
-            "en": "playlist"
+            "en": "Playlist"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Start the saved playlist immediately at the current brightness, even if it is zero."
+      }
     },
     {
       "id": "play_playlist_level",
@@ -80,7 +89,7 @@
           "name": "file",
           "type": "autocomplete",
           "title": {
-            "en": "playlist"
+            "en": "Playlist"
           }
         },
         {
@@ -96,7 +105,10 @@
             "en": "Brightness"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Start the playlist and set the pixel brightness as a percentage."
+      }
     },
     {
       "id": "pause",
@@ -126,30 +138,42 @@
       "id": "live",
       "title": {
         "en": "Return to Live Data"
+      },
+      "hint": {
+        "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place."
       }
     },
     {
       "id": "freeze",
       "title": {
         "en": "Freeze outputs"
+      },
+      "hint": {
+        "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead."
       }
     },
     {
       "id": "blank",
       "title": {
         "en": "Blank outputs"
+      },
+      "hint": {
+        "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture."
       }
     },
     {
       "id": "yield_live",
       "title": {
         "en": "Yield pixel brightness to live input"
+      },
+      "hint": {
+        "en": "Let a live source control pixel brightness when available. Otherwise the last programmed brightness applies."
       }
     },
     {
       "id": "dmx",
       "title": {
-        "en": "Set DMX brightness"
+        "en": "Set DMX output brightness"
       },
       "titleFormatted": {
         "en": "Set [[port]] to [[level]]"
@@ -175,14 +199,17 @@
             "en": "Brightness"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Adjust only the chosen DMX output. Ports configured as inputs or disabled are unavailable."
+      }
     }
   ],
   "conditions": [
     {
       "id": "is_mode",
       "title": {
-        "en": "Mode !{{is|is not}}"
+        "en": "!{{Is|Is not}} in a specific mode"
       },
       "titleFormatted": {
         "en": "Mode !{{is|is not}} [[mode]]"
@@ -250,10 +277,10 @@
     {
       "id": "playing",
       "title": {
-        "en": "!{{Is|Is not}} playing a file"
+        "en": "!{{Has|Does not have}} a file selected"
       },
       "titleFormatted": {
-        "en": "!{{Is|Is not}} playing [[file]]"
+        "en": "!{{Has|Does not have}} [[file]] selected"
       },
       "args": [
         {
@@ -263,18 +290,21 @@
             "en": "File"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Checks the selected scene or playlist, including when paused."
+      }
     },
     {
       "id": "online",
       "title": {
-        "en": "Controller !{{is|is not}} online"
+        "en": "!{{Is|Is not}} online"
       }
     },
     {
       "id": "fault",
       "title": {
-        "en": "Controller !{{has|has no}} fault"
+        "en": "!{{Has|Does not have}} a fault"
       }
     },
     {
@@ -298,7 +328,7 @@
     {
       "id": "reading",
       "title": {
-        "en": "Compare a reading"
+        "en": "A reading !{{meets|does not meet}} a threshold"
       },
       "titleFormatted": {
         "en": "[[metric]] !{{is|is not}} [[comparison]] [[value]]"
@@ -339,7 +369,10 @@
             "en": "Value"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Choose a reading and enter the threshold in the units shown. An unavailable reading cannot be compared."
+      }
     }
   ],
   "triggers": [
@@ -368,7 +401,7 @@
     {
       "id": "file_changed",
       "title": {
-        "en": "Active file changed"
+        "en": "Active scene or playlist changed"
       },
       "tokens": [
         {
@@ -434,7 +467,7 @@
     {
       "id": "fuse_changed",
       "title": {
-        "en": "Port power status changed"
+        "en": "Pixel output power status changed"
       },
       "tokens": [
         {
@@ -451,12 +484,15 @@
             "en": "New value"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Reports a change in power status for one pixel output. An unpowered bank is different from an overcurrent trip."
+      }
     },
     {
       "id": "drops_added",
       "title": {
-        "en": "Dropped frames increased"
+        "en": "Dropped frame count increased"
       },
       "tokens": [
         {
@@ -470,15 +506,18 @@
           "name": "value",
           "type": "string",
           "title": {
-            "en": "New value"
+            "en": "Increase since last check"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Starts when an overrun causes the controller to drop incoming frames."
+      }
     },
     {
       "id": "overruns_added",
       "title": {
-        "en": "Overruns increased"
+        "en": "Overrun count increased"
       },
       "tokens": [
         {
@@ -492,10 +531,13 @@
           "name": "value",
           "type": "string",
           "title": {
-            "en": "New value"
+            "en": "Increase since last check"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Starts when new frames arrive faster than the output can finish sending them."
+      }
     },
     {
       "id": "storage_changed",

@@ -5,13 +5,15 @@
   <select id="controller" class="homey-form-select"></select>
   <button type="button" class="homey-button-secondary" id="scan">Search again</button>
   <p>
-    Check the MAC address against the controller label. If discovery fails, enter its address below.
+    Connect Homey and the controller to the same network. Check the MAC address against the
+    controller label. If search fails, enter both the IPv4 and MAC addresses below.
   </p>
   <label class="homey-form-label" for="address">IPv4 address</label>
   <input class="homey-form-input" id="address" required />
   <label class="homey-form-label" for="mac">MAC address</label>
   <input class="homey-form-input" id="mac" required />
-  <label class="homey-form-label" for="user">Account</label>
+  <p>Use an enabled Operator account. The default connection uses HTTPS.</p>
+  <label class="homey-form-label" for="user">Controller account</label>
   <select id="user" class="homey-form-select">
     <option value="oper">Operator</option>
     <option value="admin">Administrator</option>
@@ -37,9 +39,18 @@
     el('mac').value = hit?.mac || '';
     el('password').value = '';
     el('plain').checked = false;
+    el('password').disabled = false;
   }
   list.onchange = select;
+  el('plain').onchange = () => {
+    el('password').value = '';
+    el('password').disabled = el('plain').checked;
+  };
   async function search() {
+    el('error').textContent = '';
+    devices = [];
+    list.replaceChildren();
+    select();
     el('scan').disabled = true;
     el('connect').disabled = true;
     el('status').textContent = 'Searching…';

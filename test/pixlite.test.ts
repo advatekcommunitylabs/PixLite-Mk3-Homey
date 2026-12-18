@@ -2,8 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MK3, parseReply, query } from '../lib/discovery';
 import { active, level, playback, actions, PixLite, solid, validateVersion } from '../lib/pixlite';
-import { outputs, readings, change } from '../lib/readings';
+import { outputs, readings, change, readingLabel } from '../lib/readings';
 import { exchange } from '../lib/transport';
+
+test('Flow choices describe the reading and its units', () => {
+  assert.equal(readingLabel('measure_temperature.cpu'), 'CPU temperature (°C)');
+  assert.equal(readingLabel('measure_voltage.bank1', 'Bank 1 voltage'), 'Bank 1 voltage (V)');
+  assert.equal(readingLabel('aux_level.2', 'DMX 2 brightness'), 'DMX 2 brightness (%)');
+});
 
 const mac = '020000000001',
   ip = '192.0.2.10';

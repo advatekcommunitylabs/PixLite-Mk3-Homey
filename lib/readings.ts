@@ -1,6 +1,28 @@
 import { State, active, brightness, modes } from './pixlite';
 export type Reading = { value: string | number | boolean | null; title?: string };
 
+// Flow arguments keep stable capability IDs while labels explain the units.
+export function readingLabel(id: string, title?: string) {
+  const labels: Record<string, string> = {
+    show_mode: 'Operating mode',
+    show_storage: 'Memory card',
+    show_health: 'Controller status',
+    show_signal: 'Pixel input (frames per second)',
+    'measure_temperature.cpu': 'CPU temperature (°C)',
+    frame_drops: 'Dropped pixel frames',
+    frame_overruns: 'Pixel overruns',
+    dim: 'Pixel brightness (0 to 1)',
+    light_hue: 'Hue (0 to 1)',
+    light_saturation: 'Saturation (0 to 1)',
+  };
+  const unit: Record<string, string> = {
+    measure_voltage: ' (V)',
+    measure_current: ' (A)',
+    aux_level: ' (%)',
+  };
+  return labels[id] ?? (title ?? 'Output') + (unit[id.split('.')[0]] ?? '');
+}
+
 export function outputs(config: State): number[] {
   return (config.auxPort?.mode ?? []).flatMap((mode: string, i: number) =>
     mode === 'DMX512Out' ? [i + 1] : [],

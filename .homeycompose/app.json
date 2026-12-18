@@ -4,7 +4,7 @@
     "en": "Advatek PixLite"
   },
   "description": {
-    "en": "Play stored lighting scenes and adjust pixel brightness from your Homey Pro."
+    "en": "Bring your outdoor lights to life at dusk"
   },
   "version": "0.1.0",
   "compatibility": ">=12.9.0",
@@ -19,7 +19,7 @@
     "xlarge": "/assets/images/xlarge.png"
   },
   "author": {
-    "name": "Advatek Community Labs"
+    "name": "Advatek Lighting Pty Ltd"
   },
   "source": "https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey",
   "bugs": {

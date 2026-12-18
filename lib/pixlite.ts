@@ -109,14 +109,20 @@ export class PixLite {
     if (reply?.resp !== req || reply.id !== id) throw Error('Unexpected PixLite reply.');
     if (reply.err?.code === 10 && req === 'constantRead')
       throw new AccessError('Check PixLite permissions.');
-    if ('err' in reply)
+    if ('err' in reply) {
+      const code = Number(reply.err?.code);
+      const hint: Record<number, string> = {
+        7: 'The controller is busy. Try again when the current operation finishes.',
+        10: 'Check the operating mode and account permissions.',
+        16: 'File not found. Check the filename on the microSD card.',
+      };
       throw Error(
-        'PixLite rejected ' +
-          req +
+        (hint[code] ?? 'The controller declined the request. Check its status.') +
           ' (code ' +
-          Number(reply.err?.code) +
-          '). Check access and mode.',
+          code +
+          ')',
       );
+    }
     return reply.result;
   }
   async identity() {

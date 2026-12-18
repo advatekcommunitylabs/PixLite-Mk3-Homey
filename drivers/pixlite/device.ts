@@ -2,7 +2,7 @@ import Homey from 'homey';
 import { discover } from '../../lib/discovery';
 import { PixLite, State, actions, active, level, playback, solid } from '../../lib/pixlite';
 import { Connection, AccessError } from '../../lib/transport';
-import { change, outputs, readings, Reading } from '../../lib/readings';
+import { change, outputs, readings, readingLabel, Reading } from '../../lib/readings';
 
 export default class Device extends Homey.Device {
   private api!: PixLite;
@@ -67,7 +67,12 @@ export default class Device extends Homey.Device {
     const first = this.online === undefined;
     this.online = ok;
     if (ok) await this.setAvailable();
-    else await this.setUnavailable('Check network, firmware and access. Use Repair to reconnect.');
+    else
+      await this.setUnavailable(
+        this.needsRepair
+          ? 'Check the controller account and password in Repair.'
+          : 'Check that the controller is powered on and connected to the same network.',
+      );
     if (!first) await this.trigger('connection_changed', 'Controller', ok ? 'Online' : 'Offline');
   }
   async reconnect(c: Connection) {
@@ -144,7 +149,7 @@ export default class Device extends Homey.Device {
       }
       if (value !== this.getCapabilityValue(id)) await this.setCapabilityValue(id, value);
       const event = change(id, this.values[id]?.value, value);
-      if (!initial && event) await this.trigger(event.id, title ?? id, event.value);
+      if (!initial && event) await this.trigger(event.id, readingLabel(id, title), event.value);
     }
     if (!initial && previous !== active(s))
       await this.trigger('file_changed', 'SHOWTime', active(s) || 'None');
@@ -191,7 +196,7 @@ export default class Device extends Homey.Device {
       : id === 'reading'
         ? Object.entries(this.values)
             .filter(([, r]) => typeof r.value === 'number')
-            .map(([id, r]) => ({ id, name: r.title ?? id }))
+            .map(([id, r]) => ({ id, name: readingLabel(id, r.title) }))
         : this.fileChoices(id);
     return options.filter((v) => v.name.toLowerCase().includes(query.toLowerCase()));
   }

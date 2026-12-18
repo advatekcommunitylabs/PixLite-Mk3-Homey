@@ -31,7 +31,7 @@
         "en": "Return to Live Data"
       },
       "desc": {
-        "en": "Replaces current playback on this controller."
+        "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place."
       }
     },
     "button.freeze": {
@@ -40,7 +40,7 @@
         "en": "Freeze outputs"
       },
       "desc": {
-        "en": "Replaces current playback on this controller."
+        "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead."
       }
     },
     "button.blank": {
@@ -49,7 +49,7 @@
         "en": "Blank outputs"
       },
       "desc": {
-        "en": "Replaces current playback on this controller."
+        "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture."
       }
     },
     "measure_temperature.cpu": {
