@@ -1,0 +1,9 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Controller"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

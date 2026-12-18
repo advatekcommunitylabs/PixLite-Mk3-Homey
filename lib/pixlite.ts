@@ -1,0 +1,188 @@
+import { MK3 } from './discovery';
+import { Connection, exchange, AccessError } from './transport';
+
+export type Command = { req: string; params: Record<string, unknown> };
+export type State = Record<string, any>;
+export const modes = {
+  live: 'Live Data',
+  playback: 'Playback',
+  testData: 'Test',
+  record: 'Recording',
+};
+export const actions: Record<string, Command> = {
+  live: { req: 'modeLive', params: { fadeMs: 0 } },
+  blank: { req: 'modePlayback', params: { op: 'Blank', durMs: 0, fadeMs: 0 } },
+  freeze: { req: 'modePlayback', params: { op: 'Freeze', durMs: 0, fadeMs: 0 } },
+  pause: { req: 'playbackCtrl', params: { op: 'Paus' } },
+  resume: { req: 'playbackCtrl', params: { op: 'Play' } },
+  next: { req: 'playbackCtrl', params: { op: 'Nxt' } },
+  previous: { req: 'playbackCtrl', params: { op: 'Prv' } },
+  yield_live: { req: 'progInt', params: { item: [{ out: 'Pix', op: 'Lo' }] } },
+};
+
+export function level(value: number, out = 'Pix'): Command {
+  if (!Number.isFinite(value) || value < 0 || value > 1)
+    throw Error('Choose a brightness from 0 to 100%.');
+  return {
+    req: 'progInt',
+    params: { item: [{ out, op: 'HiSet', fc: Math.round(value * 255), durMs: 0 }] },
+  };
+}
+
+export function brightness(s: State, stats: State, out = 'Pix') {
+  const target = s.outInt?.find((t: State) => t.out === out);
+  const live =
+    out === 'Pix' ? stats.pixData?.liveIntAv : stats.auxData?.liveIntAv?.[Number(out.slice(4)) - 1];
+  if (!target || (target.progPri !== 'Hi' && typeof live !== 'boolean')) return null;
+  const fc = target.fc?.[target.progPri === 'Lo' && live ? 0 : 1];
+  return Number.isInteger(fc) && fc >= 0 && fc <= 255 ? fc / 255 : null;
+}
+
+export function filename(file: string) {
+  return (
+    typeof file === 'string' &&
+    /^[^\\/:*?"<>|\x00-\x1f]+\.(scn|pl)$/i.test(file) &&
+    Buffer.byteLength(file) <= 63
+  );
+}
+export function active(s: State): string {
+  // state.file is the playlist item, not the selected playlist.
+  return s.mode === 'playback' && s.params?.op === 'File' ? s.params.file : '';
+}
+export function playback(file: string, amount?: number): Command[] {
+  if (!filename(file)) throw Error('Choose a stored scene or playlist.');
+  const play = { req: 'modePlayback', params: { op: 'File', file, cnt: 0, fadeMs: 0 } };
+  if (amount === undefined) return [play];
+  // Mute before starting at zero to avoid showing a frame at the previous level.
+  return amount === 0 ? [level(0), play] : [play, level(amount)];
+}
+
+export function solid(h: number, s: number, type: string, previous: number[] = []): Command {
+  if (
+    !['RGB', 'RGBW', 'RGBWX'].includes(type) ||
+    ![h, s].every((v) => Number.isFinite(v) && v >= 0 && v <= 1)
+  )
+    throw Error('Unsupported colour configuration.');
+  const color = [5, 3, 1].map((n) => {
+    const k = (n + 6 * h) % 6;
+    return Math.round(65535 * (1 - s * Math.max(0, Math.min(k, 4 - k, 1))));
+  });
+  for (let i = 3; i < type.length; i++) color.push(previous[i] ?? 0);
+  return {
+    req: 'modePlayback',
+    params: { op: 'Color', color, colorRes: '16Bit', durMs: 0, fadeMs: 0 },
+  };
+}
+
+export function validateVersion(v: State, c: Connection) {
+  if (
+    v?.prodFamily !== MK3 ||
+    typeof v.fwVer !== 'string' ||
+    !/^\d+\.\d+\.\d+/.test(v.fwVer) ||
+    Number(v.fwVer.split('.')[0]) < 4 ||
+    !Array.isArray(v.apiVer) ||
+    !v.apiVer.some((a: State) => a.maj === 'v1' && a.min?.[0] <= 10 && a.min?.[1] >= 10)
+  )
+    throw Error('Requires PixLite Mk3 firmware 4.0.0 or later with API v1.10.');
+  if (
+    !c.https &&
+    (v.authReqd !== false || (v.operUser?.en && v.operUser.authReqd !== false) || c.auth)
+  )
+    throw new AccessError('This PixLite requires HTTPS. Repair the connection.');
+  if (c.user === 'oper' && !v.operUser?.en)
+    throw new AccessError('Operator access is disabled. Check User Management.');
+  if ((c.user === 'oper' ? v.operUser.authReqd : v.authReqd) && !c.auth)
+    throw new AccessError('A password is required.');
+}
+
+export class PixLite {
+  private id = 0;
+  private hasAux = false;
+  constructor(
+    public connection: Connection,
+    private send = exchange,
+  ) {}
+  async request(req: string, params: object) {
+    // Keep the JSON field order used by the controller.
+    const id = ++this.id;
+    const reply = await this.send(this.connection, { req, id, params });
+    if (reply?.resp !== req || reply.id !== id) throw Error('Unexpected PixLite reply.');
+    if (reply.err?.code === 10 && req === 'constantRead')
+      throw new AccessError('Check PixLite permissions.');
+    if ('err' in reply)
+      throw Error(
+        'PixLite rejected ' +
+          req +
+          ' (code ' +
+          Number(reply.err?.code) +
+          '). Check access and mode.',
+      );
+    return reply.result;
+  }
+  async identity() {
+    const response = await this.send(this.connection);
+    if (response?.resp !== 'version' || response.err)
+      throw Error('No PixLite version information.');
+    validateVersion(response.result, this.connection);
+    const dev = (await this.request('constantRead', { path: ['dev'] }))?.constant?.dev;
+    if (typeof dev?.macAddr !== 'string' || dev.macAddr.toUpperCase() !== this.connection.mac)
+      throw Error('Controller identity changed. Check the MAC address.');
+    this.hasAux = dev.auxPorts > 0;
+    return dev;
+  }
+  async config() {
+    const result = await this.request('configRead', {
+      path: this.hasAux ? ['pix.colorType', 'auxPort.mode'] : ['pix.colorType'],
+    });
+    if (!result?.config?.pix) throw Error('Missing PixLite configuration.');
+    return result.config;
+  }
+  async status() {
+    const s = (await this.request('statusRead', { path: [''] }))?.status;
+    if (!s || !Object.hasOwn(modes, s.mode)) throw Error('Invalid controller state.');
+    return s;
+  }
+  async statistics() {
+    const data = (
+      await this.request('statisticRead', {
+        path: ['dev', 'pixData', 'pixPwrOuts', ...(this.hasAux ? ['auxData'] : [])],
+      })
+    )?.statistic;
+    if (!data?.dev) throw Error('Missing statistics.');
+    return data;
+  }
+  async files(): Promise<string[]> {
+    const r = await this.request('fileList', { pattern: ['*.scn', '*.pl'] });
+    if (!Array.isArray(r?.files)) throw Error('File list unavailable.');
+    return r.files
+      .map((f: State) => f.file)
+      .filter(filename)
+      .sort();
+  }
+  async run(commands: Command[]) {
+    for (const [index, cmd] of commands.entries()) {
+      try {
+        await this.identity();
+        const result = await this.request(cmd.req, cmd.params);
+        if (result?.status?.state?.err) throw Error('Playback error. Check the selected file.');
+        if (cmd.params.op === 'File') {
+          const s = await this.status();
+          if (active(s) !== cmd.params.file || s.state?.err)
+            throw Error('Playback could not be confirmed.');
+        }
+        if (
+          cmd.req === 'progInt' &&
+          commands[index + 1]?.params.op === 'File' &&
+          brightness(await this.status(), {}) !== 0
+        )
+          throw Error('Mute could not be confirmed.');
+      } catch (e) {
+        if (index)
+          throw Error(
+            'First action succeeded. Check the current file and brightness before retrying.',
+          );
+        throw e;
+      }
+    }
+  }
+}

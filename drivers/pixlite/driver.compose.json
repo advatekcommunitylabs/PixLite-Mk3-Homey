@@ -1,0 +1,76 @@
+{
+  "name": {
+    "en": "PixLite Mk3"
+  },
+  "class": "light",
+  "connectivity": ["lan"],
+  "platforms": ["local"],
+  "capabilities": [
+    "onoff",
+    "dim",
+    "show_scene",
+    "show_playlist",
+    "show_mode",
+    "now_playing",
+    "light_hue",
+    "light_saturation",
+    "show_health",
+    "show_storage",
+    "show_signal",
+    "measure_temperature.cpu",
+    "frame_overruns",
+    "frame_drops",
+    "button.live",
+    "button.freeze",
+    "button.blank"
+  ],
+  "capabilitiesOptions": {
+    "button.live": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Return to Live Data"
+      },
+      "desc": {
+        "en": "Replaces current playback on this controller."
+      }
+    },
+    "button.freeze": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Freeze outputs"
+      },
+      "desc": {
+        "en": "Replaces current playback on this controller."
+      }
+    },
+    "button.blank": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Blank outputs"
+      },
+      "desc": {
+        "en": "Replaces current playback on this controller."
+      }
+    },
+    "measure_temperature.cpu": {
+      "title": {
+        "en": "CPU temperature"
+      }
+    }
+  },
+  "images": {
+    "small": "/drivers/pixlite/assets/images/small.png",
+    "large": "/drivers/pixlite/assets/images/large.png",
+    "xlarge": "/drivers/pixlite/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "connect"
+    }
+  ],
+  "repair": [
+    {
+      "id": "connect"
+    }
+  ]
+}

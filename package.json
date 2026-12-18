@@ -1,0 +1,22 @@
+{
+  "name": "com.advateklighting.pixlite",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "build": "tsc",
+    "setup": "node -e \"require('node:fs').copyFileSync('.homeycompose/app.json','app.json')\""
+  },
+  "dependencies": {
+    "asn1js": "^4.1.0",
+    "pkijs": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.4",
+    "@types/node": "^22.20.8",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

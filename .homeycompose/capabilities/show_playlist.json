@@ -1,0 +1,17 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Play playlist"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "values": [
+    {
+      "id": "none",
+      "title": {
+        "en": "Select file"
+      }
+    }
+  ]
+}

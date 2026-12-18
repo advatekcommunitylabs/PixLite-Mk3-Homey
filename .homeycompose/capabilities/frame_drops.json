@@ -1,0 +1,9 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Dropped frames"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

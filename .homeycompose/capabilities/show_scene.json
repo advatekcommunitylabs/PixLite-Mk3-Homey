@@ -1,0 +1,17 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Play scene"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "values": [
+    {
+      "id": "none",
+      "title": {
+        "en": "Select file"
+      }
+    }
+  ]
+}

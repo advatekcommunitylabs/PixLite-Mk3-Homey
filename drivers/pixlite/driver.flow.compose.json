@@ -1,0 +1,523 @@
+{
+  "actions": [
+    {
+      "id": "play_scene",
+      "title": {
+        "en": "Play a scene"
+      },
+      "titleFormatted": {
+        "en": "Play scene [[file]]"
+      },
+      "args": [
+        {
+          "name": "file",
+          "type": "autocomplete",
+          "title": {
+            "en": "scene"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_scene_level",
+      "title": {
+        "en": "Play a scene at brightness"
+      },
+      "titleFormatted": {
+        "en": "Play scene [[file]] at [[level]]"
+      },
+      "args": [
+        {
+          "name": "file",
+          "type": "autocomplete",
+          "title": {
+            "en": "scene"
+          }
+        },
+        {
+          "name": "level",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "units": {
+            "en": "%"
+          },
+          "title": {
+            "en": "Brightness"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_playlist",
+      "title": {
+        "en": "Play a playlist"
+      },
+      "titleFormatted": {
+        "en": "Play playlist [[file]]"
+      },
+      "args": [
+        {
+          "name": "file",
+          "type": "autocomplete",
+          "title": {
+            "en": "playlist"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_playlist_level",
+      "title": {
+        "en": "Play a playlist at brightness"
+      },
+      "titleFormatted": {
+        "en": "Play playlist [[file]] at [[level]]"
+      },
+      "args": [
+        {
+          "name": "file",
+          "type": "autocomplete",
+          "title": {
+            "en": "playlist"
+          }
+        },
+        {
+          "name": "level",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "units": {
+            "en": "%"
+          },
+          "title": {
+            "en": "Brightness"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pause",
+      "title": {
+        "en": "Pause playback"
+      }
+    },
+    {
+      "id": "resume",
+      "title": {
+        "en": "Resume playback"
+      }
+    },
+    {
+      "id": "previous",
+      "title": {
+        "en": "Previous playlist item"
+      }
+    },
+    {
+      "id": "next",
+      "title": {
+        "en": "Next playlist item"
+      }
+    },
+    {
+      "id": "live",
+      "title": {
+        "en": "Return to Live Data"
+      }
+    },
+    {
+      "id": "freeze",
+      "title": {
+        "en": "Freeze outputs"
+      }
+    },
+    {
+      "id": "blank",
+      "title": {
+        "en": "Blank outputs"
+      }
+    },
+    {
+      "id": "yield_live",
+      "title": {
+        "en": "Yield pixel brightness to live input"
+      }
+    },
+    {
+      "id": "dmx",
+      "title": {
+        "en": "Set DMX brightness"
+      },
+      "titleFormatted": {
+        "en": "Set [[port]] to [[level]]"
+      },
+      "args": [
+        {
+          "name": "port",
+          "type": "autocomplete",
+          "title": {
+            "en": "DMX output"
+          }
+        },
+        {
+          "name": "level",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "units": {
+            "en": "%"
+          },
+          "title": {
+            "en": "Brightness"
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "is_mode",
+      "title": {
+        "en": "Mode !{{is|is not}}"
+      },
+      "titleFormatted": {
+        "en": "Mode !{{is|is not}} [[mode]]"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "Live Data",
+              "title": {
+                "en": "Live Data"
+              }
+            },
+            {
+              "id": "Scene",
+              "title": {
+                "en": "Scene"
+              }
+            },
+            {
+              "id": "Playlist",
+              "title": {
+                "en": "Playlist"
+              }
+            },
+            {
+              "id": "Blank",
+              "title": {
+                "en": "Blank"
+              }
+            },
+            {
+              "id": "Freeze",
+              "title": {
+                "en": "Freeze"
+              }
+            },
+            {
+              "id": "Colour",
+              "title": {
+                "en": "Colour"
+              }
+            },
+            {
+              "id": "Test",
+              "title": {
+                "en": "Test"
+              }
+            },
+            {
+              "id": "Recording",
+              "title": {
+                "en": "Recording"
+              }
+            }
+          ],
+          "title": {
+            "en": "Mode"
+          }
+        }
+      ]
+    },
+    {
+      "id": "playing",
+      "title": {
+        "en": "!{{Is|Is not}} playing a file"
+      },
+      "titleFormatted": {
+        "en": "!{{Is|Is not}} playing [[file]]"
+      },
+      "args": [
+        {
+          "name": "file",
+          "type": "autocomplete",
+          "title": {
+            "en": "File"
+          }
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "title": {
+        "en": "Controller !{{is|is not}} online"
+      }
+    },
+    {
+      "id": "fault",
+      "title": {
+        "en": "Controller !{{has|has no}} fault"
+      }
+    },
+    {
+      "id": "has_dmx",
+      "title": {
+        "en": "DMX output !{{is|is not}} enabled"
+      },
+      "titleFormatted": {
+        "en": "[[port]] !{{is|is not}} enabled"
+      },
+      "args": [
+        {
+          "name": "port",
+          "type": "autocomplete",
+          "title": {
+            "en": "DMX output"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "title": {
+        "en": "Compare a reading"
+      },
+      "titleFormatted": {
+        "en": "[[metric]] !{{is|is not}} [[comparison]] [[value]]"
+      },
+      "args": [
+        {
+          "name": "metric",
+          "type": "autocomplete",
+          "title": {
+            "en": "Reading"
+          }
+        },
+        {
+          "name": "comparison",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "above",
+              "title": {
+                "en": "above"
+              }
+            },
+            {
+              "id": "below",
+              "title": {
+                "en": "below"
+              }
+            }
+          ],
+          "title": {
+            "en": "Comparison"
+          }
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "title": {
+            "en": "Value"
+          }
+        }
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "mode_changed",
+      "title": {
+        "en": "Mode changed"
+      },
+      "tokens": [
+        {
+          "name": "source",
+          "type": "string",
+          "title": {
+            "en": "Source"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "title": {
+            "en": "New value"
+          }
+        }
+      ]
+    },
+    {
+      "id": "file_changed",
+      "title": {
+        "en": "Active file changed"
+      },
+      "tokens": [
+        {
+          "name": "source",
+          "type": "string",
+          "title": {
+            "en": "Source"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "title": {
+            "en": "New value"
+          }
+        }
+      ]
+    },
+    {
+      "id": "health_changed",
+      "title": {
+        "en": "Health changed"
+      },
+      "tokens": [
+        {
+          "name": "source",
+          "type": "string",
+          "title": {
+            "en": "Source"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "title": {
+            "en": "New value"
+          }
+        }
+      ]
+    },
+    {
+      "id": "connection_changed",
+      "title": {
+        "en": "Connection changed"
+      },
+      "tokens": [
+        {
+          "name": "source",
+          "type": "string",
+          "title": {
+            "en": "Source"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "title": {
+            "en": "New value"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fuse_changed",
+      "title": {
+        "en": "Port power status changed"
+      },
+      "tokens": [
+        {
+          "name": "source",
+          "type": "string",
+          "title": {
+            "en": "Source"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "title": {
+            "en": "New value"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drops_added",
+      "title": {
+        "en": "Dropped frames increased"
+      },
+      "tokens": [
+        {
+          "name": "source",
+          "type": "string",
+          "title": {
+            "en": "Source"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "title": {
+            "en": "New value"
+          }
+        }
+      ]
+    },
+    {
+      "id": "overruns_added",
+      "title": {
+        "en": "Overruns increased"
+      },
+      "tokens": [
+        {
+          "name": "source",
+          "type": "string",
+          "title": {
+            "en": "Source"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "title": {
+            "en": "New value"
+          }
+        }
+      ]
+    },
+    {
+      "id": "storage_changed",
+      "title": {
+        "en": "Storage status changed"
+      },
+      "tokens": [
+        {
+          "name": "source",
+          "type": "string",
+          "title": {
+            "en": "Source"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "title": {
+            "en": "New value"
+          }
+        }
+      ]
+    }
+  ]
+}

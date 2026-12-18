@@ -1,0 +1,87 @@
+<form class="homey-form" id="pair">
+  <h1 class="homey-title">Connect a PixLite Mk3</h1>
+  <p id="status" role="status">Looking for controllers on your network…</p>
+  <label class="homey-form-label" for="controller">Controller</label>
+  <select id="controller" class="homey-form-select"></select>
+  <button type="button" class="homey-button-secondary" id="scan">Search again</button>
+  <p>
+    Check the MAC address against the controller label. If discovery fails, enter its address below.
+  </p>
+  <label class="homey-form-label" for="address">IPv4 address</label>
+  <input class="homey-form-input" id="address" required />
+  <label class="homey-form-label" for="mac">MAC address</label>
+  <input class="homey-form-input" id="mac" required />
+  <label class="homey-form-label" for="user">Account</label>
+  <select id="user" class="homey-form-select">
+    <option value="oper">Operator</option>
+    <option value="admin">Administrator</option>
+  </select>
+  <label class="homey-form-label" for="password">Password (if configured)</label>
+  <input class="homey-form-input" type="password" id="password" autocomplete="off" />
+  <p>
+    <label
+      ><input type="checkbox" id="plain" /> Use unencrypted HTTP on a trusted network. Only for a
+      passwordless controller.</label
+    >
+  </p>
+  <button class="homey-button-primary-full" id="connect" disabled>Connect</button>
+  <p role="alert" id="error"></p>
+</form>
+<script>
+  const el = (id) => document.getElementById(id);
+  const list = el('controller');
+  let devices = [];
+  function select() {
+    const hit = devices[list.value];
+    el('address').value = hit?.ip || '';
+    el('mac').value = hit?.mac || '';
+    el('password').value = '';
+    el('plain').checked = false;
+  }
+  list.onchange = select;
+  async function search() {
+    el('scan').disabled = true;
+    el('connect').disabled = true;
+    el('status').textContent = 'Searching…';
+    try {
+      devices = await Homey.emit('scan');
+      list.replaceChildren(
+        ...devices.map((d, i) => new Option(d.name + ' · ' + d.ip, i)),
+        new Option('Enter address manually', 'manual'),
+      );
+      select();
+      el('status').textContent = devices.length
+        ? 'Choose your controller.'
+        : 'No controller found. Check the network or enter its address.';
+    } catch (e) {
+      el('status').textContent = e.message;
+    } finally {
+      el('scan').disabled = false;
+      el('connect').disabled = false;
+    }
+  }
+  el('scan').onclick = search;
+  el('pair').onsubmit = async (e) => {
+    e.preventDefault();
+    el('error').textContent = '';
+    el('connect').disabled = true;
+    try {
+      const device = await Homey.emit('connect', {
+        ip: el('address').value.trim(),
+        mac: el('mac').value,
+        user: el('user').value,
+        password: el('password').value,
+        https: !el('plain').checked,
+      });
+      if (device) await Homey.createDevice(device);
+      Homey.done();
+    } catch (err) {
+      el('error').textContent = err.message;
+      el('connect').disabled = false;
+    } finally {
+      el('password').value = '';
+    }
+  };
+  Homey.ready();
+  search();
+</script>

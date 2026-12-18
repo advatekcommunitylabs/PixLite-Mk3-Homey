@@ -1,0 +1,9 @@
+test/
+docs/
+*.md
+.git/
+.github/
+.env*
+env.json
+*.log
+coverage/

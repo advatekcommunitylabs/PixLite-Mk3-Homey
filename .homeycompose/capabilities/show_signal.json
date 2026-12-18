@@ -1,0 +1,12 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Pixel input"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "fps"
+  }
+}

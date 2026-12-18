@@ -1,0 +1,105 @@
+import { State, active, brightness, modes } from './pixlite';
+export type Reading = { value: string | number | boolean | null; title?: string };
+
+export function outputs(config: State): number[] {
+  return (config.auxPort?.mode ?? []).flatMap((mode: string, i: number) =>
+    mode === 'DMX512Out' ? [i + 1] : [],
+  );
+}
+
+export function readings(dev: State, config: State, status: State, stats: State) {
+  const result: Record<string, Reading> = {};
+  const add = (id: string, value: Reading['value'], title?: string) => {
+    result[id] = { value: value ?? null, title };
+  };
+  const number = (v: unknown, divisor = 1) =>
+    typeof v === 'number' && Number.isFinite(v) ? v / divisor : null;
+  const file = active(status);
+  const mode = file
+    ? /\.pl$/i.test(file)
+      ? 'Playlist'
+      : 'Scene'
+    : status.mode === 'playback'
+      ? status.params?.op === 'Color'
+        ? 'Colour'
+        : status.params?.op
+      : modes[status.mode as keyof typeof modes];
+  const dim = brightness(status, stats);
+  add('dim', dim);
+  add('onoff', dim === null ? null : dim > 0);
+  add('show_mode', mode);
+  add('now_playing', file ? file + (status.state?.paus ? ' (paused)' : '') : 'None');
+  add('show_health', status.state?.err ? 'Playback error' : status.status);
+  add('show_storage', status.store?.find((v: State) => v.typ === 'MicroSD')?.fs ?? 'No card');
+  add('show_signal', number(stats.pixData?.inFrmRate));
+  add('measure_temperature.cpu', number(stats.dev?.temp?.current));
+  add('frame_overruns', number(stats.pixData?.overrun));
+  add('frame_drops', number(stats.pixData?.overrunDrop));
+  for (const n of outputs(config)) {
+    const fc = brightness(status, stats, 'Aux:' + n);
+    add('aux_level.' + n, fc === null ? null : Math.round(fc * 100), 'DMX ' + n + ' brightness');
+    add('frame_drops.' + n, number(stats.auxData?.overrunDrop?.[n - 1]), 'DMX ' + n + ' drops');
+    add('frame_overruns.' + n, number(stats.auxData?.overrun?.[n - 1]), 'DMX ' + n + ' overruns');
+  }
+  for (let i = 0; i < Math.min(dev.pwrBanksIn, 64); i++) {
+    add(
+      'measure_voltage.bank' + (i + 1),
+      number(stats.dev?.bankVolt?.[i], 1000),
+      'Bank ' + (i + 1) + ' voltage',
+    );
+  }
+  const power = stats.pixPwrOuts ?? {};
+  for (let i = 0; i < Math.min(dev.pixPorts, 128); i++) {
+    const suffix = '.pixel' + (i + 1),
+      title = 'Pixel ' + (i + 1);
+    if (dev.pwrPixVolts)
+      add('measure_voltage' + suffix, number(power.voltage?.[i], 1000), title + ' voltage');
+    if (!dev.pwrOut) continue;
+    add('measure_current' + suffix, number(power.current?.[i], 1000), title + ' current');
+    const state: Record<string, string> = {
+      Good: 'Active',
+      Inactv: 'Bank unpowered',
+      OvrCur: 'Overcurrent trip',
+    };
+    const good = power.fuseGood?.[i];
+    add(
+      'port_fuse' + suffix,
+      state[power.stat?.[i]] ?? (typeof good === 'boolean' ? (good ? 'Active' : 'Inactive') : null),
+      title + ' power',
+    );
+  }
+  // Only report a colour from a top-level solid, never a playlist item.
+  if (
+    status.mode === 'playback' &&
+    status.params?.op === 'Color' &&
+    status.params.color?.length >= 3
+  ) {
+    const [r, g, b] = status.params.color,
+      max = Math.max(r, g, b),
+      diff = max - Math.min(r, g, b);
+    const h = max === r ? (g - b) / diff : max === g ? 2 + (b - r) / diff : 4 + (r - g) / diff;
+    add('light_hue', diff ? ((h + 6) % 6) / 6 : 0);
+    add('light_saturation', max ? diff / max : 0);
+  }
+  return result;
+}
+
+export function change(id: string, old: Reading['value'], value: Reading['value']) {
+  if (value == null || old == null || old === value) return;
+  const key = id.split('.')[0];
+  if (key === 'frame_drops' || key === 'frame_overruns') {
+    if (Number(value) > Number(old))
+      return {
+        id: key === 'frame_drops' ? 'drops_added' : 'overruns_added',
+        value: String(Number(value) - Number(old)),
+      };
+    return;
+  }
+  const events: Record<string, string> = {
+    port_fuse: 'fuse_changed',
+    show_health: 'health_changed',
+    show_storage: 'storage_changed',
+    show_mode: 'mode_changed',
+  };
+  if (events[key]) return { id: events[key], value: String(value) };
+}

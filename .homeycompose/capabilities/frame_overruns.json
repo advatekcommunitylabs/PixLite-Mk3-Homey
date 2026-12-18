@@ -1,0 +1,9 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Overruns"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

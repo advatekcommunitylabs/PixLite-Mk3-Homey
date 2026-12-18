@@ -1,0 +1,93 @@
+import Homey from 'homey';
+import type PairSession from 'homey/lib/PairSession';
+import { createHash } from 'node:crypto';
+import { discover } from '../../lib/discovery';
+import { actions, PixLite } from '../../lib/pixlite';
+import type { Connection } from '../../lib/transport';
+import type Device from './device';
+
+export default class Driver extends Homey.Driver {
+  async onInit() {
+    const flow = this.homey.flow;
+    for (const id of [
+      ...Object.keys(actions),
+      'play_scene',
+      'play_playlist',
+      'play_scene_level',
+      'play_playlist_level',
+      'dmx',
+      'is_mode',
+      'playing',
+      'online',
+      'fault',
+      'has_dmx',
+      'reading',
+    ]) {
+      const condition = ['is_mode', 'playing', 'online', 'fault', 'has_dmx', 'reading'].includes(
+        id,
+      );
+      const card = condition ? flow.getConditionCard(id) : flow.getActionCard(id);
+      const field = id.startsWith('play')
+        ? 'file'
+        : id.endsWith('dmx')
+          ? 'port'
+          : id === 'reading'
+            ? 'metric'
+            : null;
+      if (field)
+        card.registerArgumentAutocompleteListener(field, async (query, args) =>
+          args.device.choices(id, query),
+        );
+      card.registerRunListener(async (args) => args.device.flow(id, args));
+    }
+  }
+
+  async onPairListDevices(signal?: AbortSignal) {
+    return (await discover(signal)).map((d) => ({
+      name: d.name,
+      data: { id: d.mac },
+      store: { ip: d.ip },
+    }));
+  }
+
+  onPair(session: PairSession) {
+    this.setup(session);
+  }
+  onRepair(session: PairSession, device: Device) {
+    this.setup(session, device);
+  }
+
+  private setup(session: PairSession, existing?: Device) {
+    const scan = new AbortController();
+    session.setHandler('disconnect', () => scan.abort());
+    session.setHandler('scan', async () => {
+      const results = await this.onPairListDevices(scan.signal);
+      return results
+        .filter((d) => !existing || d.data.id === existing.getData().id)
+        .map((d) => ({ mac: d.data.id, name: d.name, ip: d.store.ip }));
+    });
+    session.setHandler('connect', async (input) => {
+      const mac = String(input.mac)
+        .replace(/[:\s-]/g, '')
+        .toUpperCase();
+      if (!/^[0-9A-F]{12}$/.test(mac) || (existing && existing.getData().id !== mac))
+        throw Error('Check the MAC on the PixLite label.');
+      if (input.https !== true && input.password) throw Error('Use HTTPS for password access.');
+      const connection: Connection = {
+        ip: input.ip,
+        mac,
+        user: input.user,
+        https: input.https === true,
+        auth: input.password ? createHash('sha256').update(input.password).digest('base64url') : '',
+      };
+      const client = new PixLite(connection);
+      const info = await client.identity();
+      await client.status();
+      if (existing) {
+        await existing.reconnect(connection);
+        return null;
+      }
+      return { name: info.prodName, data: { id: mac }, store: { connection } };
+    });
+  }
+}

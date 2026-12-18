@@ -1,0 +1,30 @@
+{
+  "id": "com.advateklighting.pixlite",
+  "name": {
+    "en": "Advatek PixLite"
+  },
+  "description": {
+    "en": "Play stored lighting scenes and adjust pixel brightness from your Homey Pro."
+  },
+  "version": "0.1.0",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "platforms": ["local"],
+  "category": ["lights"],
+  "permissions": [],
+  "brandColor": "#11263E",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Advatek Community Labs"
+  },
+  "source": "https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey",
+  "bugs": {
+    "url": "https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey/issues"
+  },
+  "support": "https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey/issues",
+  "homepage": "https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey"
+}
