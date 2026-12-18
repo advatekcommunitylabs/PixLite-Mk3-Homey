@@ -1,6 +1,6 @@
 # Control pixel LEDs with Homey Pro and Advatek PixLite Mk3
 
-![Advatek PixLite Mk3 for Homey Pro, showing the A4-S Mk3 pixel controller.](docs/pixlite.png)
+![Recall pixel LED scenes with Homey Pro and monitor voltage and current on supported PixLite Mk3 models.](docs/pixlite.png)
 
 Connect your pixel LEDs to a PixLite Mk3 and use Homey Pro to choose a scene, start a playlist or adjust the brightness. One PixLite is enough to run a show. Use a Homey Flow to start it automatically.
 
