@@ -1,14 +1,14 @@
 # Advatek PixLite Mk3 for Homey Pro
 
-![PixLite Mk3 lighting controller. Play a saved scene at sunset and dim the lights later with a Flow.](docs/pixlite.png)
+![Advatek PixLite Mk3 for Homey Pro, showing the A4-S Mk3 pixel controller.](docs/pixlite.png)
 
 Choose a lighting scene stored on your PixLite, start a playlist or adjust brightness from Homey. The PixLite plays the show locally. Homey decides when it starts.
 
-**Development preview.** This app is awaiting tests on Homey Pro and is not available in the Homey App Store yet.
+> **Development preview.** Testing on Homey Pro is pending. Athom has not certified this app. It is not available in the Homey App Store.
 
 ## An evening in the garden
 
-![Example schedule. Play Garden at sunset, dim to 35% at 9:30 pm and turn the lights off at midnight.](docs/flow.png)
+![Play the Garden scene at 70% at sunset, dim to 35% at 9:30 pm and turn the lights off at midnight.](docs/flow.png)
 
 Create three Homey Flows with a time or sunset trigger. For the first, choose **Play a scene at brightness** and select your saved scene and starting level. Use **Dim** and **Turn off** for the other two. Both leave playback running.
 
@@ -54,4 +54,4 @@ Edit the manifests in `.homeycompose/` and `drivers/pixlite/`. Follow **Play a s
 
 [Report an issue](https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey/issues) with your model, firmware and Homey version. Leave out passwords, network addresses and device identifiers.
 
-[PixLite E16-S Mk3](https://www.advateklighting.com/en-us/products/e16-s-mk3) photograph and Advatek marks belong to Advatek Lighting.
+The [PixLite® A4-S Mk3](https://www.advateklighting.com/en-us/products/a4-s-mk3) render and Advatek marks belong to Advatek Lighting. Homey and the Homey logo belong to Athom B.V. Use of the logo identifies the intended platform and does not imply endorsement.
