@@ -62,4 +62,8 @@ Edit the manifests in `.homeycompose/` and `drivers/pixlite/`. Follow **Play a s
 
 [Report an issue](https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey/issues) with your model, firmware and Homey version. Leave out passwords, network addresses and device identifiers.
 
+## Licence
+
+The app source code is licensed under [Apache 2.0](LICENSE). Artwork, icons, product renders and trademarks are excluded. Third-party materials retain their own licences.
+
 The [PixLite® A4-S Mk3](https://www.advateklighting.com/en-us/products/a4-s-mk3) render and Advatek marks belong to Advatek Lighting. Homey and the Homey logo belong to Athom B.V. Use of the logo identifies the intended platform and does not imply endorsement.
