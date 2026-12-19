@@ -289,6 +289,23 @@ test('native fade parameters leave explicit mute and DMX instant', () => {
   ]);
 });
 
+test('identify a missing playlist scene without repeating controller error text', async () => {
+  const state = { file: 'Dusk.scn', err: { code: 16, msg: 'internal' } };
+  const status = { ...scene, params: { op: 'File', file: 'Night.pl' }, state };
+  const { client, calls } = mock({ statusRead: { result: { status } } });
+  await assert.rejects(
+    client.recall('Night.pl', intensity('Hi', 0), recallOptions),
+    /Missing scene \(Dusk.scn\)/,
+  );
+  assert.ok(!calls.includes('progInt'));
+  assert.equal(readings({}, {}, status, {}).show_health.value, 'Missing scene (Dusk.scn)');
+  state.file = '../Dusk.scn';
+  assert.equal(
+    readings({}, {}, status, {}).show_health.value,
+    'Playback error. Check the selected file.',
+  );
+});
+
 test('restore only after confirming the file and unchanged mute priority', async () => {
   const before = intensity('Hi', 0);
   for (const after of [before, intensity('Hi', 25), intensity('Lo', 0), scene]) {

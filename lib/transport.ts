@@ -214,6 +214,7 @@ export class SecureSession {
   };
   private stopped = false;
   private retryAfter = 0;
+  filesChanged = false;
 
   constructor(private readonly connect = openSocket) {}
 
@@ -233,6 +234,7 @@ export class SecureSession {
       throw Error('PixLite session closed.');
     }
     this.socket = ws;
+    this.filesChanged = true;
     return new Promise<void>((resolve, reject) => {
       const fail = (err = Error('PixLite connection closed. Check controller status.')) => {
         reject(err);
@@ -252,6 +254,10 @@ export class SecureSession {
         if (this.socket !== ws) return;
         try {
           const message = JSON.parse(data.toString());
+          if (message.notify === 'fileChange') {
+            this.filesChanged = true;
+            return;
+          }
           if (message.notify === 'disconnect') {
             const code = message.params?.reason?.code;
             if (code === 0) this.retryAfter = Date.now() + 60000;
@@ -280,6 +286,8 @@ export class SecureSession {
   async request(body: Request) {
     const ws = this.socket;
     if (!ws || !this.connected || this.pending) throw Error('PixLite session unavailable.');
+    // A change during the listing must still trigger another read on the next poll.
+    if (body.req === 'fileList') this.filesChanged = false;
     // A timeout may follow a successful write. Only a new identity check can reopen the session.
     const timer = setTimeout(() => ws.terminate(), 5000);
     try {

@@ -1,4 +1,4 @@
-import { State, active, brightness, isA4S, modes, outputs } from './pixlite';
+import { State, active, brightness, isA4S, modes, outputs, playbackError } from './pixlite';
 export type Reading = { value: string | number | boolean | null; title?: string };
 
 export function isSensor(id: string) {
@@ -59,7 +59,7 @@ export function readings(
   add('onoff', dim === null ? null : dim > 0);
   add('show_mode', mode);
   add('now_playing', file ? file + (status.state?.paus ? ' (paused)' : '') : 'None');
-  add('show_health', status.state?.err ? 'Playback error' : status.status);
+  add('show_health', playbackError(status) ?? status.status);
   const card = status.store?.find((v: State) => v.typ === 'MicroSD');
   add('show_storage', card?.fs ?? (status.store?.length === 0 ? 'No card' : null));
   add('show_signal', number(stats.pixData?.inFrmRate));

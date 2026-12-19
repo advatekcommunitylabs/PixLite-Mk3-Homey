@@ -47,6 +47,17 @@ test('reuse a connection and ignore notifications and unrelated replies', async 
   await assert.rejects(session.open(target), /unavailable/);
 });
 
+test('file updates during a listing survive until the next listing', async (t) => {
+  const session = await fixture(t, (ws, id) => {
+    if (id === 1) ws.send(JSON.stringify({ notify: 'fileChange', id }));
+    ws.send(JSON.stringify({ resp: 'fileList', id }));
+  });
+  for (const id of [1, 2]) {
+    await session.request({ req: 'fileList', params: {}, id });
+    assert.equal(session.filesChanged, id === 1);
+  }
+});
+
 test('a lost command is never replayed when reconnecting', async (t) => {
   const ids: number[] = [];
   const session = await fixture(t, (ws, id) => {
@@ -54,11 +65,14 @@ test('a lost command is never replayed when reconnecting', async (t) => {
     if (id === 1) ws.terminate();
     else ws.send(JSON.stringify({ resp: 'statusRead', id }));
   });
+  await session.request({ req: 'fileList', id: 0, params: {} });
+  assert.equal(session.filesChanged, false);
   await assert.rejects(session.request({ req: 'modeLive', id: 1, params: {} }), /closed/);
   await assert.rejects(session.request(request), /unavailable/);
   await session.open(target);
+  assert.equal(session.filesChanged, true);
   await session.request({ ...request, id: 2 });
-  assert.deepEqual(ids, [1, 2]);
+  assert.deepEqual(ids, [0, 1, 2]);
 });
 
 test('invalid operator credentials are reported as an access error', async (t) => {

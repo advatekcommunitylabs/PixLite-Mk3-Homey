@@ -67,6 +67,13 @@ export function filename(file: string) {
     Buffer.byteLength(file) <= 63
   );
 }
+export function playbackError(s?: State) {
+  if (!s?.state?.err) return;
+  const { file, err } = s.state;
+  if (err.code === 16 && filename(file) && /\.scn$/i.test(file))
+    return 'Missing scene (' + file + ')';
+  return 'Playback error. Check the selected file.';
+}
 export function active(s: State): string {
   // state.file is the playlist item, not the selected playlist.
   return s.mode === 'playback' && s.params?.op === 'File' ? s.params.file : '';
@@ -138,6 +145,10 @@ export class PixLite {
 
   close() {
     this.session?.close();
+  }
+
+  get filesChanged() {
+    return this.session?.filesChanged;
   }
 
   async request(req: string, params: object) {
@@ -284,11 +295,13 @@ export class PixLite {
       try {
         await this.identity();
         const result = await this.request(cmd.req, cmd.params);
-        if (result?.status?.state?.err) throw Error('Playback error. Check the selected file.');
+        const error = playbackError(result?.status);
+        if (error) throw Error(error);
         if (cmd.params.op === 'File') {
           const s = await this.status();
-          if (active(s) !== cmd.params.file || s.state?.err)
-            throw Error('Playback could not be confirmed.');
+          const failure = playbackError(s);
+          if (failure) throw Error(failure);
+          if (active(s) !== cmd.params.file) throw Error('Playback could not be confirmed.');
           confirmed = s;
         }
         if (

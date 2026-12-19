@@ -204,7 +204,12 @@ class Device extends Homey.Device {
       this.lastStats = 0;
     }
     const s = await this.api.status();
-    if (reload || this.fileError || s.store?.length !== this.status.store?.length)
+    if (
+      reload ||
+      this.api.filesChanged ||
+      this.fileError ||
+      s.store?.length !== this.status.store?.length
+    )
       await this.loadFiles(s);
     if (force || now - this.lastStats >= 10000) {
       this.stats = await this.api.statistics(this.config).catch(() => ({}));
@@ -375,7 +380,7 @@ class Device extends Homey.Device {
       case 'is_mode':
         return this.values.show_mode.value === args.mode;
       case 'playing':
-        return active(this.status) === args.file.id;
+        return !this.status.state?.err && active(this.status) === args.file.id;
       case 'fault':
         return this.status.status === 'Error' || !!this.status.state?.err;
       case 'has_dmx':
