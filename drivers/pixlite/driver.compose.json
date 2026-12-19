@@ -16,10 +16,6 @@
     "light_saturation",
     "show_health",
     "show_storage",
-    "show_signal",
-    "measure_temperature.cpu",
-    "frame_overruns",
-    "frame_drops",
     "button.live",
     "button.freeze",
     "button.blank"

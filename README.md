@@ -2,7 +2,7 @@
 
 ![Recall pixel LED scenes with Homey Pro.](docs/pixlite.png)
 
-Use Homey Pro to start a scene or playlist, adjust brightness or automate your pixel LEDs with a Flow. One PixLite Mk3 is enough to run a show. On supported models, you can also monitor voltage and current in Homey.
+Use Homey Pro to start a scene or playlist, adjust brightness or automate your pixel LEDs with a Flow. One PixLite Mk3 is enough to run a show.
 
 > **Development preview.** Testing on Homey Pro is pending. Athom has not certified this app. It is not available in the Homey App Store.
 
@@ -38,7 +38,7 @@ Once the preview is running, add **Advatek PixLite → PixLite Mk3** in Homey. C
 | Freeze, blank or return to live input | Open the device’s maintenance actions or use a Flow. Blank stays blank until you select another source. |
 | Return brightness control to a live source | Use **Yield pixel brightness to live input**. This is separate from switching to Live Data. |
 
-Check the device for the current show, temperature and dropped frames. Where the hardware supports it, Homey also shows voltage, current and output faults.
+Homey shows what’s playing, along with temperature and dropped frames when available. Only the A4-S Mk3 shows voltage, current in amps and per-port fuse status.
 
 <details>
 <summary>Run the preview or contribute</summary>

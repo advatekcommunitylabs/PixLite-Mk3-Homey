@@ -92,7 +92,13 @@ test('solid colour preserves extra channels and does not set brightness', () => 
 });
 test('power, DMX and live intensity follow hardware capabilities', () => {
   const cfg = { auxPort: { mode: ['DMX512In', 'DMX512Out', 'Disabled'] } };
-  const dev = { pixPorts: 2, pwrBanksIn: 1, pwrOut: true, pwrPixVolts: false };
+  const dev = {
+    prodName: 'PixLite A4-S Mk3',
+    pixPorts: 2,
+    pwrBanksIn: 1,
+    pwrOut: true,
+    pwrPixVolts: false,
+  };
   const status = {
     ...scene,
     outInt: [
@@ -118,6 +124,67 @@ test('power, DMX and live intensity follow hardware capabilities', () => {
   assert.equal(data['port_fuse.pixel2'].value, 'Overcurrent trip');
   assert.equal(readings({}, cfg, status, stats)['port_fuse.pixel2'], undefined);
 });
+test('voltage, current and fuse readings are exclusive to A4-S even with unexpected API data', () => {
+  const flags = { pixPorts: 4, pwrOut: true, pwrBanksIn: 1, pwrPixVolts: true };
+  const stats = {
+    dev: { bankVolt: [0] },
+    pixPwrOuts: { current: [0], voltage: [12000], fuseGood: [false] },
+  };
+  for (const model of ['E4-S', 'E16-S', 'T8-S', 'T16X-S', 'Unknown']) {
+    const data = readings({ ...flags, prodName: 'PixLite ' + model + ' Mk3' }, {}, scene, stats);
+    assert.equal(
+      Object.keys(data).some((k) => /^(measure_voltage|measure_current|port_fuse)/.test(k)),
+      false,
+    );
+  }
+  const data = readings({ ...flags, prodName: 'PixLite A4-S Mk3' }, {}, scene, stats);
+  assert.equal(data['measure_voltage.bank1'].value, 0);
+  assert.equal(data['measure_voltage.pixel1'].value, 12);
+  assert.equal(data['measure_current.pixel1'].value, 0);
+  assert.equal(data['port_fuse.pixel1'].value, 'Inactive');
+  assert.equal(data['port_fuse.pixel2'], undefined);
+  assert.equal(data['measure_current.pixel2'], undefined);
+  assert.equal(data['measure_voltage.pixel2'], undefined);
+});
+
+test('only the A4-S requests pixel power statistics', async () => {
+  for (const model of ['A4-S', 'E4-S', 'E16-S', 'T8-S', 'T16X-S', 'Unknown']) {
+    const dev = { prodName: 'PixLite ' + model + ' Mk3', macAddr: mac, pwrOut: true };
+    let paths: string[] = [];
+    const client = new PixLite(connection, async (_, body) => {
+      if (!body) return { resp: 'version', result: version };
+      if (body.req === 'statisticRead') paths = (body.params as { path: string[] }).path;
+      return { resp: body.req, id: body.id, result: { constant: { dev }, statistic: { dev: {} } } };
+    });
+    await client.identity();
+    await client.statistics();
+    assert.equal(paths.includes('pixPwrOuts'), model === 'A4-S');
+  }
+});
+
+test('optional sensors require real samples, including DMX counters', () => {
+  const dev = { prodName: 'PixLite A4-S Mk3', pwrOut: true, pixPorts: 4, pwrBanksIn: 1 };
+  const config = { auxPort: { mode: ['DMX512Out'] } };
+  const data = readings(dev, config, scene, {
+    dev: { bankVolt: null },
+    pixPwrOuts: null,
+    pixData: { overrun: 0 },
+  });
+  assert.equal(data.frame_overruns.value, 0);
+  for (const id of [
+    'measure_temperature.cpu',
+    'measure_voltage.bank1',
+    'measure_current.pixel1',
+    'port_fuse.pixel1',
+    'show_signal',
+    'frame_drops',
+    'frame_drops.1',
+    'frame_overruns.1',
+  ]) {
+    assert.equal(data[id], undefined);
+  }
+});
+
 test('counter events report deltas and ignore missing values and resets', () => {
   assert.equal(change('frame_drops', 22, 1), undefined);
   assert.equal(change('frame_drops', null, 23), undefined);

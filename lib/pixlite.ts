@@ -3,6 +3,9 @@ import { Connection, exchange, AccessError } from './transport';
 
 export type Command = { req: string; params: Record<string, unknown> };
 export type State = Record<string, any>;
+export function isA4S(dev: State) {
+  return /^(?:PixLite\s+)?A4-S(?:\s+Mk3)?$/i.test(dev.prodName?.trim() ?? '');
+}
 export const modes = {
   live: 'Live Data',
   playback: 'Playback',
@@ -98,6 +101,7 @@ export function validateVersion(v: State, c: Connection) {
 export class PixLite {
   private id = 0;
   private hasAux = false;
+  private hasPowerStats = false;
   constructor(
     public connection: Connection,
     private send = exchange,
@@ -134,6 +138,7 @@ export class PixLite {
     if (typeof dev?.macAddr !== 'string' || dev.macAddr.toUpperCase() !== this.connection.mac)
       throw Error('Controller identity changed. Check the MAC address.');
     this.hasAux = dev.auxPorts > 0;
+    this.hasPowerStats = isA4S(dev) && (dev.pwrOut === true || dev.pwrPixVolts === true);
     return dev;
   }
   async config() {
@@ -151,7 +156,12 @@ export class PixLite {
   async statistics() {
     const data = (
       await this.request('statisticRead', {
-        path: ['dev', 'pixData', 'pixPwrOuts', ...(this.hasAux ? ['auxData'] : [])],
+        path: [
+          'dev',
+          'pixData',
+          ...(this.hasPowerStats ? ['pixPwrOuts'] : []),
+          ...(this.hasAux ? ['auxData'] : []),
+        ],
       })
     )?.statistic;
     if (!data?.dev) throw Error('Missing statistics.');

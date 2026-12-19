@@ -1,5 +1,11 @@
-import { State, active, brightness, modes } from './pixlite';
+import { State, active, brightness, isA4S, modes } from './pixlite';
 export type Reading = { value: string | number | boolean | null; title?: string };
+
+export function isSensor(id: string) {
+  return /^(show_signal$|measure_temperature\.cpu$|frame_(drops|overruns)(\.|$)|measure_(voltage|current)\.|port_fuse\.)/.test(
+    id,
+  );
+}
 
 // Flow arguments keep stable capability IDs while labels explain the units.
 export function readingLabel(id: string, title?: string) {
@@ -32,6 +38,7 @@ export function outputs(config: State): number[] {
 export function readings(dev: State, config: State, status: State, stats: State) {
   const result: Record<string, Reading> = {};
   const add = (id: string, value: Reading['value'], title?: string) => {
+    if (value == null && isSensor(id)) return;
     result[id] = { value: value ?? null, title };
   };
   const number = (v: unknown, divisor = 1) =>
@@ -63,7 +70,8 @@ export function readings(dev: State, config: State, status: State, stats: State)
     add('frame_drops.' + n, number(stats.auxData?.overrunDrop?.[n - 1]), 'DMX ' + n + ' drops');
     add('frame_overruns.' + n, number(stats.auxData?.overrun?.[n - 1]), 'DMX ' + n + ' overruns');
   }
-  for (let i = 0; i < Math.min(dev.pwrBanksIn, 64); i++) {
+  const a4 = isA4S(dev);
+  for (let i = 0; a4 && i < Math.min(dev.pwrBanksIn, 64); i++) {
     add(
       'measure_voltage.bank' + (i + 1),
       number(stats.dev?.bankVolt?.[i], 1000),
@@ -71,12 +79,12 @@ export function readings(dev: State, config: State, status: State, stats: State)
     );
   }
   const power = stats.pixPwrOuts ?? {};
-  for (let i = 0; i < Math.min(dev.pixPorts, 128); i++) {
+  for (let i = 0; a4 && i < Math.min(dev.pixPorts, 4); i++) {
     const suffix = '.pixel' + (i + 1),
       title = 'Pixel ' + (i + 1);
-    if (dev.pwrPixVolts)
+    if (dev.pwrPixVolts === true)
       add('measure_voltage' + suffix, number(power.voltage?.[i], 1000), title + ' voltage');
-    if (!dev.pwrOut) continue;
+    if (dev.pwrOut !== true) continue;
     add('measure_current' + suffix, number(power.current?.[i], 1000), title + ' current');
     const state: Record<string, string> = {
       Good: 'Active',

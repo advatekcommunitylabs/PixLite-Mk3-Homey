@@ -466,6 +466,7 @@
     },
     {
       "id": "fuse_changed",
+      "$filter": "capabilities=port_fuse.pixel1|port_fuse.pixel2|port_fuse.pixel3|port_fuse.pixel4",
       "title": {
         "en": "Pixel output power status changed"
       },

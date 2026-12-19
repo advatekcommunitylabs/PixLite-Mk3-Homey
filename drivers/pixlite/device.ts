@@ -2,7 +2,7 @@ import Homey from 'homey';
 import { discover } from '../../lib/discovery';
 import { PixLite, State, actions, active, level, playback, solid } from '../../lib/pixlite';
 import { Connection, AccessError } from '../../lib/transport';
-import { change, outputs, readings, readingLabel, Reading } from '../../lib/readings';
+import { change, isSensor, outputs, readings, readingLabel, Reading } from '../../lib/readings';
 
 class Device extends Homey.Device {
   private api!: PixLite;
@@ -130,7 +130,11 @@ class Device extends Homey.Device {
     this.status = s;
     await this.pickers();
     for (const id of this.getCapabilities()) {
-      if (/^(aux_level|frame_drops|frame_overruns)\.\d+$/.test(id) && !(id in next)) {
+      if (id in next) continue;
+      if (isSensor(id) && !this.stats.dev) {
+        // A failed statistics request is not a hardware change. Keep existing Flow bindings.
+        if (this.getCapabilityValue(id) != null) await this.setCapabilityValue(id, null);
+      } else if (id.startsWith('aux_level.') || isSensor(id)) {
         await this.removeCapability(id);
         this.sliders.delete(id);
       }
