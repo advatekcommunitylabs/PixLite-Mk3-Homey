@@ -11,7 +11,20 @@ import {
   solid,
   validateVersion,
 } from '../lib/pixlite';
-import { readings, change, readingLabel, showChoices } from '../lib/readings';
+import { readings, change, readingLabel, showChoices, pickerChoices } from '../lib/readings';
+
+test('picker starts with scenes and keeps similarly named playlists distinct', () => {
+  assert.deepEqual(pickerChoices(['Homey Garden.pl', 'Amber.PL', 'Homey Garden.scn', 'Dusk.SCN']), [
+    { id: 'Dusk.SCN', name: 'Dusk' },
+    { id: 'Homey Garden.scn', name: 'Garden' },
+    { id: 'Amber.PL', name: 'Playlist · Amber' },
+    { id: 'Homey Garden.pl', name: 'Playlist · Garden' },
+  ]);
+  assert.deepEqual(pickerChoices(['Homey Garden.pl']), [
+    { id: 'Homey Garden.pl', name: 'Playlist · Garden' },
+  ]);
+  assert.deepEqual(pickerChoices([]), []);
+});
 
 test('short show names preserve file IDs and distinguish duplicates', () => {
   assert.deepEqual(showChoices(['Homey Sunset.scn', 'Dusk.scn']), [

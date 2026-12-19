@@ -12,7 +12,15 @@ import {
   solid,
 } from '../../lib/pixlite';
 import { Connection, AccessError } from '../../lib/transport';
-import { change, isSensor, readings, readingLabel, Reading, showChoices } from '../../lib/readings';
+import {
+  change,
+  isSensor,
+  readings,
+  readingLabel,
+  Reading,
+  showChoices,
+  pickerChoices,
+} from '../../lib/readings';
 
 const maintenance = {
   identify: [
@@ -85,11 +93,14 @@ class Device extends Homey.Device {
       async (v) => this.control(() => this.light(v)),
       150,
     );
-    for (const type of ['scene', 'playlist']) {
-      this.registerCapabilityListener('show_' + type, async (file) => {
-        if (file !== 'none') await this.flow('play_' + type, { file: { id: file } });
-      });
-    }
+    this.registerCapabilityListener('show_scene', async (file) => {
+      if (file === 'none') return;
+      await this.flow(/\.pl$/i.test(file) ? 'play_playlist' : 'play_scene', { file: { id: file } });
+    });
+    // Keep existing playlist bindings working without a second visible picker.
+    this.registerCapabilityListener('show_playlist', async (file) => {
+      if (file !== 'none') await this.flow('play_playlist', { file: { id: file } });
+    });
     for (const mode of ['live', 'blank', 'freeze'])
       this.registerCapabilityListener('button.' + mode, async () => {
         await this.flow(mode, {});
@@ -284,13 +295,15 @@ class Device extends Homey.Device {
     for (const type of ['scene', 'playlist']) {
       const id = 'show_' + type;
       if (key !== this.pickerKey) {
-        const items = this.fileChoices(type);
+        const items = type === 'scene' ? pickerChoices(this.files) : this.fileChoices(type);
+        const prompt = items.some((item) => /\.scn$/i.test(item.id))
+          ? 'Choose scene'
+          : 'Choose playlist';
         const values = [
           {
             id: 'none',
             title: {
-              en:
-                this.fileError || (items.length ? 'Choose ' + type : 'No ' + type + 's available'),
+              en: this.fileError || (items.length ? prompt : 'No ' + type + 's available'),
             },
           },
           ...items.map((item) => ({

@@ -57,6 +57,13 @@ export function showChoices(files: string[]) {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+// Keep the two groups separate even if a playlist sorts before the first scene.
+export function pickerChoices(files: string[]) {
+  const scenes = showChoices(files.filter((f) => /\.scn$/i.test(f)));
+  const playlists = showChoices(files.filter((f) => /\.pl$/i.test(f)));
+  return [...scenes, ...playlists.map(({ id, name }) => ({ id, name: 'Playlist · ' + name }))];
+}
+
 export function readings(
   dev: State,
   config: State,
