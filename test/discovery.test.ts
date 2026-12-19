@@ -14,6 +14,12 @@ test('pairing selects the controller outline and falls back to the default', () 
   assert.equal(deviceIcon('Unknown Mk3'), '/icon.svg');
 });
 
+test('lighting icons are optional and pairing cannot supply a file path', () => {
+  assert.equal(deviceIcon('PixLite E4-S Mk3', 'strip'), '/pixel-strip.svg');
+  assert.equal(deviceIcon('PixLite E4-S Mk3', 'matrix'), '/pixel-matrix.svg');
+  assert.equal(deviceIcon('PixLite E4-S Mk3', '../other.svg'), '/e4-s.svg');
+});
+
 test('the socket that joins the reply group also sends the scan and closes on cancellation', async (t) => {
   const socket = Object.assign(new EventEmitter(), {
     bind: (_port: number, _host: string, ready: () => void) => queueMicrotask(ready),

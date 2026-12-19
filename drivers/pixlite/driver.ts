@@ -89,7 +89,7 @@ class Driver extends Homey.Driver {
       }
       return {
         name: info.prodName,
-        icon: deviceIcon(info.prodName),
+        icon: deviceIcon(info.prodName, input.icon),
         data: { id: mac },
         store: { connection },
       };

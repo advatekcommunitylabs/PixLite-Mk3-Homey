@@ -26,6 +26,12 @@
       passwordless controller.</label
     >
   </p>
+  <label class="homey-form-label" for="tile-icon">Device icon</label>
+  <select id="tile-icon" class="homey-form-select">
+    <option value="auto">PixLite controller (automatic)</option>
+    <option value="strip">Pixel strip</option>
+    <option value="matrix">Pixel matrix</option>
+  </select>
   <button class="homey-button-primary-full" id="connect" disabled>Connect</button>
   <p role="alert" id="error"></p>
 </form>
@@ -78,6 +84,7 @@
     el('connect').disabled = true;
     try {
       const device = await Homey.emit('connect', {
+        icon: el('tile-icon').value,
         ip: el('address').value.trim(),
         mac: el('mac').value,
         user: el('user').value,
