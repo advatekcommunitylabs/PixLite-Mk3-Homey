@@ -1,5 +1,5 @@
 import { MK3 } from './discovery';
-import { Connection, exchange, AccessError } from './transport';
+import { Connection, exchange, AccessError, SecureSession } from './transport';
 
 export type Command = { req: string; params: Record<string, unknown> };
 export type State = Record<string, any>;
@@ -128,14 +128,25 @@ export class MissingCard extends Error {}
 export class PixLite {
   private id = 0;
   private dev: State = {};
+  private session?: SecureSession;
   constructor(
     public connection: Connection,
-    private send = exchange,
-  ) {}
+    private send?: typeof exchange,
+  ) {
+    if (connection.https && !send) this.session = new SecureSession();
+  }
+
+  close() {
+    this.session?.close();
+  }
+
   async request(req: string, params: object) {
     // Keep the JSON field order used by the controller.
     const id = ++this.id;
-    const reply = await this.send(this.connection, { req, id, params });
+    const body = { req, id, params };
+    const reply = this.session
+      ? await this.session.request(body)
+      : await (this.send ?? exchange)(this.connection, body);
     if (reply?.resp !== req || reply.id !== id) throw Error('Unexpected PixLite reply.');
     if (reply.err?.code === 10 && req === 'constantRead')
       throw new AccessError('Check PixLite permissions.');
@@ -157,10 +168,13 @@ export class PixLite {
     return reply.result;
   }
   async identity() {
-    const response = await this.send(this.connection);
-    if (response?.resp !== 'version' || response.err)
-      throw Error('No PixLite version information.');
-    validateVersion(response.result, this.connection);
+    if (!this.session?.connected) {
+      const response = await (this.send ?? exchange)(this.connection);
+      if (response?.resp !== 'version' || response.err)
+        throw Error('No PixLite version information.');
+      validateVersion(response.result, this.connection);
+      await this.session?.open(this.connection);
+    }
     const dev = (await this.request('constantRead', { path: ['dev'] }))?.constant?.dev;
     if (typeof dev?.macAddr !== 'string' || dev.macAddr.toUpperCase() !== this.connection.mac)
       throw Error('Controller identity changed. Check the MAC address.');

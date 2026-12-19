@@ -54,7 +54,8 @@ class Device extends Homey.Device {
   }
 
   private async markFade(duration: number) {
-    const until = duration ? Date.now() + duration : 0;
+    // Firmware can still report the previous sample after a fade ends. Allow two status ticks.
+    const until = duration ? Date.now() + duration + 2000 : 0;
     if (this.fadeUntil === until) return;
     this.fadeUntil = until;
     await this.setStoreValue('fadeUntil', until);
@@ -116,6 +117,7 @@ class Device extends Homey.Device {
     await this.queue(async () => {
       await this.setStoreValue('connection', c);
       this.needsRepair = false;
+      this.api.close();
       this.api = new PixLite(c);
       this.lastConfig = 0;
       await this.refresh(true);
@@ -133,7 +135,14 @@ class Device extends Homey.Device {
           );
           if (hit && hit.ip !== c.ip) {
             const candidate = new PixLite({ ...c, ip: hit.ip });
-            await candidate.identity();
+            try {
+              await candidate.identity();
+              if (this.stopped) throw Error('Device removed.');
+            } catch (error) {
+              candidate.close();
+              throw error;
+            }
+            this.api.close();
             this.api = candidate;
             await this.setStoreValue('connection', candidate.connection);
           }
@@ -166,6 +175,13 @@ class Device extends Homey.Device {
     }
     const capabilities = this.getCapabilities();
     const next = readings(this.dev, this.config, s, this.stats, this.stats.dev ? [] : capabilities);
+    const programmed = brightness(s, {});
+    if (this.fadeUntil && programmed === 0) await this.markFade(0);
+    if (now < this.fadeUntil && programmed !== null) {
+      // Keep Homey's Off target stable while the controller ramps down.
+      next.onoff.value = false;
+      next.dim.value = 0;
+    }
     const previous = active(this.status);
     const initial = this.online !== true;
     this.status = s;
@@ -197,7 +213,7 @@ class Device extends Homey.Device {
       await this.trigger('file_changed', 'SHOWTime', active(s) || 'None');
     this.values = next;
     // Only remember stable programmed brightness. Live input belongs to the desk.
-    await this.remember(brightness(s, {}), now);
+    await this.remember(programmed, now);
     await this.connection(true);
   }
 
@@ -272,7 +288,9 @@ class Device extends Homey.Device {
       } finally {
         // Read back partial writes too. Never replay an uncertain command.
         try {
-          await this.refresh(true);
+          // Keep status and statistics fresh without listing the SD card after every command.
+          this.lastStats = 0;
+          await this.refresh();
         } catch {
           await this.connection(false);
         }
@@ -368,6 +386,7 @@ class Device extends Homey.Device {
   onUninit() {
     this.stopped = true;
     this.scan.abort();
+    this.api?.close();
     if (this.timer) this.homey.clearTimeout(this.timer);
   }
   onDeleted() {

@@ -28,7 +28,7 @@ Design a lighting effect in Advatek's free, browser-based [SHOWTime Studio](http
 
 ## Connect and control
 
-Once the preview is running, add **Advatek PixLite → PixLite Mk3** in Homey. Choose the discovered controller, compare its MAC address with the label and connect using an enabled Operator account. Passwords require HTTPS. Use plain HTTP only for a passwordless controller on a trusted network.
+Once the preview is running, add **Advatek PixLite → PixLite Mk3** in Homey. Choose the discovered controller, compare its MAC address with the label and connect using an enabled Operator account. Homey checks the controller over HTTPS and reuses one secure WebSocket for commands and monitoring. Passwords require a secure connection. Use plain HTTP only for a passwordless controller on a trusted network.
 
 | To do this | Use |
 | --- | --- |

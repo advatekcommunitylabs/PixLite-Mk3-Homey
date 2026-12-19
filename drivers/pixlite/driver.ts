@@ -82,23 +82,28 @@ class Driver extends Homey.Driver {
         auth: input.password ? createHash('sha256').update(input.password).digest('base64url') : '',
       };
       const client = new PixLite(connection);
-      const info = await client.identity();
-      const status = await client.status();
-      if (existing) {
-        await existing.reconnect(connection);
-        return null;
+      try {
+        const info = await client.identity();
+        const status = await client.status();
+        if (existing) {
+          client.close();
+          await existing.reconnect(connection);
+          return null;
+        }
+        // Homey evaluates capability filters for Flow cards at pairing time.
+        const config = await client.config();
+        const stats = await client.statistics(config).catch(() => ({}));
+        const sensors = Object.keys(readings(info, config, status, stats)).filter(isSensor);
+        return {
+          name: info.prodName,
+          capabilities: [...this.manifest.capabilities, ...sensors],
+          icon: deviceIcon(info.prodName, input.icon),
+          data: { id: mac },
+          store: { connection },
+        };
+      } finally {
+        client.close();
       }
-      // Homey evaluates capability filters for Flow cards at pairing time.
-      const config = await client.config();
-      const stats = await client.statistics(config).catch(() => ({}));
-      const sensors = Object.keys(readings(info, config, status, stats)).filter(isSensor);
-      return {
-        name: info.prodName,
-        capabilities: [...this.manifest.capabilities, ...sensors],
-        icon: deviceIcon(info.prodName, input.icon),
-        data: { id: mac },
-        store: { connection },
-      };
     });
   }
 }

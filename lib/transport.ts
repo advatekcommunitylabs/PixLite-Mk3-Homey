@@ -1,4 +1,5 @@
 import http from 'node:http';
+import WebSocket from 'ws';
 import tls from 'node:tls';
 import { isIPv4 } from 'node:net';
 import { X509Certificate } from 'node:crypto';
@@ -130,13 +131,19 @@ export type Connection = {
   user: 'admin' | 'oper';
   auth: string;
 };
-export async function exchange(c: Connection, body?: { req: string; id: number; params: object }) {
+type Request = { req: string; id: number; params: object };
+
+function checkConnection(c: Connection) {
   if (
     !isIPv4(c.ip) ||
     !['oper', 'admin'].includes(c.user) ||
     (c.auth && (!c.https || !/^[a-zA-Z0-9_-]{43}$/.test(c.auth)))
   )
     throw Error('Invalid connection settings.');
+}
+
+export async function exchange(c: Connection, body?: Request) {
+  checkConnection(c);
   const socket = c.https ? await secure(c.ip, c.mac) : undefined;
   const data = body ? Buffer.from(JSON.stringify(body)) : undefined;
   const url = body ? '/v1.10/?user=' + c.user + (c.auth ? '&auth=' + c.auth : '') : '/ver';
@@ -182,4 +189,98 @@ export async function exchange(c: Connection, body?: { req: string; id: number; 
     });
     request.end(data);
   });
+}
+
+async function openSocket(c: Connection) {
+  // Send credentials only over the socket whose Advatek certificate we verified.
+  const tlsSocket = await secure(c.ip, c.mac);
+  const query = 'user=' + c.user + (c.auth ? '&auth=' + c.auth : '');
+  return new WebSocket('wss://' + c.ip + ':4443/v1.10?' + query, {
+    createConnection: () => tlsSocket,
+    perMessageDeflate: false,
+    maxPayload: 1048576,
+    handshakeTimeout: 5000,
+  });
+}
+
+// The device queue serialises commands, so one pending reply per controller is enough.
+export class SecureSession {
+  private socket?: WebSocket;
+  private pending?: { id: number; resolve: (reply: any) => void; reject: (error: Error) => void };
+  private stopped = false;
+  private retryAfter = 0;
+
+  constructor(private readonly connect = openSocket) {}
+
+  get connected() {
+    return this.socket?.readyState === WebSocket.OPEN;
+  }
+
+  async open(c: Connection) {
+    checkConnection(c);
+    if (this.stopped || !c.https || Date.now() < this.retryAfter)
+      throw Error('PixLite session unavailable.');
+    if (this.connected) return;
+    const ws = await this.connect(c);
+    if (this.stopped) {
+      ws.on('error', () => {});
+      ws.terminate();
+      throw Error('PixLite session closed.');
+    }
+    this.socket = ws;
+    return new Promise<void>((resolve, reject) => {
+      const fail = (err = Error('PixLite connection closed. Check controller status.')) => {
+        reject(err);
+        if (this.socket !== ws) return;
+        this.socket = undefined;
+        this.pending?.reject(err);
+        ws.terminate();
+      };
+      ws.once('open', resolve);
+      ws.on('error', () => fail());
+      ws.once('close', (code) =>
+        fail(
+          code === 4001 ? new AccessError('Check the PixLite account and password.') : undefined,
+        ),
+      );
+      ws.on('message', (data) => {
+        if (this.socket !== ws) return;
+        try {
+          const message = JSON.parse(data.toString());
+          if (message.notify === 'disconnect') {
+            const code = message.params?.reason?.code;
+            if (code === 0) this.retryAfter = Date.now() + 60000;
+            fail(code === 1 ? new AccessError('Check the PixLite password.') : undefined);
+          } else if (!message.notify && this.pending && message.id === this.pending.id) {
+            this.pending.resolve(message);
+          }
+        } catch {
+          fail(Error('Invalid PixLite message.'));
+        }
+      });
+    });
+  }
+
+  async request(body: Request) {
+    const ws = this.socket;
+    if (!ws || !this.connected || this.pending) throw Error('PixLite session unavailable.');
+    // A timeout may follow a successful write. Only a new identity check can reopen the session.
+    const timer = setTimeout(() => ws.terminate(), 5000);
+    try {
+      return await new Promise<any>((resolve, reject) => {
+        this.pending = { id: body.id, resolve, reject };
+        ws.send(JSON.stringify(body), (error) => {
+          if (error) ws.terminate();
+        });
+      });
+    } finally {
+      clearTimeout(timer);
+      this.pending = undefined;
+    }
+  }
+
+  close() {
+    this.stopped = true;
+    this.socket?.close();
+  }
 }
