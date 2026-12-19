@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <circle cx="10" cy="13" r="8"/><path d="M10 9v4l3 2M8 2h4m9 2v5m0 4v.3"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" id="mdi-alert-outline" viewBox="0 0 24 24"><path d="M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16" /></svg>

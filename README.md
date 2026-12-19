@@ -49,7 +49,9 @@ In **Advanced settings**, each PixLite has its own switch-off fade (2 seconds), 
 
 If there is no saved brightness, Homey uses **Default brightness** (100%). Scene and playlist recall respect a live input holding brightness at zero unless you enable **Override live blackout on recall**. A Flow with an explicit brightness always uses that level, including 0%.
 
-Homey shows what’s playing, along with temperature and dropped frames when available. Only the A4-S Mk3 shows voltage, current in amps and per-port fuse status.
+Homey shows what’s playing, along with temperature and dropped frames when available. The A4-S Mk3 also shows supply voltage, fuse status and current per output. Total output current sums all four outputs and excludes separately powered LEDs.
+
+Homey timestamps show when values changed. Use **Pixel output power status changed** in a Flow and check for **Overcurrent trip** to send a fuse alert. Frame counters are cumulative. Use the Flow triggers for new overruns or drops to detect recent problems.
 
 <details>
 <summary>Run the preview or contribute</summary>
@@ -75,6 +77,6 @@ Edit the manifests in `.homeycompose/` and `drivers/pixlite/`. Follow **Play a s
 
 ## Licence
 
-The app source code is licensed under [Apache 2.0](LICENSE). Artwork, icons, product renders and trademarks are excluded. Third-party materials retain their own licences.
+The app source code is licensed under [Apache 2.0](LICENSE). Artwork, icons, product renders and trademarks are excluded. The sensor icons are [Material Design Icons](https://github.com/Templarian/MaterialDesign) by Pictogrammers, distributed under Apache 2.0.
 
 The [PixLite® A4-S Mk3](https://www.advateklighting.com/en-us/products/a4-s-mk3) render and Advatek marks belong to Advatek Lighting. Homey and the Homey logo belong to Athom B.V. Use of the logo identifies the intended platform and does not imply endorsement.

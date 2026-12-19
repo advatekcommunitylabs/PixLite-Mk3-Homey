@@ -431,3 +431,45 @@ test('password checks use the selected PixLite account', () => {
     /password/,
   );
 });
+
+test('A4-S groups each output with its fuse and keeps diagnostics last', () => {
+  const dev = { prodName: 'PixLite A4-S Mk3', pwrOut: true, pixPorts: 4, pwrBanksIn: 1 };
+  const stats = {
+    dev: { temp: { current: 35 }, bankVolt: [12100] },
+    pixPwrOuts: { current: [100, 200, 0, 400], stat: ['Good', 'Good', 'OvrCur', 'Good'] },
+    pixData: { overrun: 15, overrunDrop: 0, inFrmRate: 30 },
+  };
+  const values = readings(dev, {}, {}, stats);
+  assert.deepEqual(Object.keys(values).slice(2), [
+    'show_mode',
+    'now_playing',
+    'measure_temperature.cpu',
+    'measure_voltage.bank1',
+    ...[1, 2, 3, 4].flatMap((n) => ['measure_current.pixel' + n, 'port_fuse.pixel' + n]),
+    'measure_current.outputs',
+    'show_health',
+    'frame_overruns',
+    'frame_drops',
+    'show_signal',
+    'show_storage',
+  ]);
+  assert.equal(values['measure_current.outputs'].value, 0.7);
+  assert.equal(readingLabel('port_fuse.pixel3', values['port_fuse.pixel3'].title), 'Pixel 3 power');
+  stats.pixPwrOuts.current.pop();
+  assert.equal(readings(dev, {}, {}, stats)['measure_current.outputs'], undefined);
+  assert.equal(
+    readings(dev, {}, {}, stats, Object.keys(values))['measure_current.outputs'].value,
+    null,
+  );
+  const e16 = readings({ prodName: 'PixLite E16-S Mk3' }, {}, {}, stats);
+  assert.deepEqual(Object.keys(e16).slice(2), [
+    'show_mode',
+    'now_playing',
+    'measure_temperature.cpu',
+    'show_health',
+    'frame_overruns',
+    'frame_drops',
+    'show_signal',
+    'show_storage',
+  ]);
+});

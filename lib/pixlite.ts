@@ -228,6 +228,10 @@ export class PixLite {
     if (!s || !Object.hasOwn(modes, s.mode)) throw Error('Invalid controller state.');
     return s;
   }
+  // Powered outputs need a shorter window for fuse notifications.
+  get sampleSeconds() {
+    return isA4S(this.dev) && this.dev.pwrOut === true ? 1 : 2;
+  }
   async statistics(config: State = {}, stream = false) {
     const power = isA4S(this.dev) && (this.dev.pwrOut === true || this.dev.pwrPixVolts === true);
     const path = [
@@ -243,10 +247,13 @@ export class PixLite {
           await this.request('statisticSub', { sub: false, path: this.subscribed });
         this.session.statistics = undefined;
         this.subscribed = path;
-        await this.request('statisticSub', { sub: true, period: 2, path }).catch(() => undefined);
+        await this.request('statisticSub', { sub: true, period: this.sampleSeconds, path }).catch(
+          () => undefined,
+        );
       }
       const sample = this.session.statistics;
-      if (sample && Date.now() - sample.received < 4500) return sample.data;
+      if (sample && Date.now() - sample.received < this.sampleSeconds * 2000 + 500)
+        return sample.data;
     }
     // First sample, HTTP controllers and interrupted streams use a direct read.
     const data = (await this.request('statisticRead', { path }))?.statistic;

@@ -49,6 +49,7 @@ class Device extends Homey.Device {
   private pickerKey?: string;
   private lastConfig = 0;
   private lastStats = 0;
+  private lastFuse = new Map<string, string>();
   private lastLevel?: number;
   private fadeUntil = 0;
 
@@ -204,7 +205,7 @@ class Device extends Homey.Device {
       if (!this.stopped)
         this.timer = this.homey.setTimeout(
           () => this.poll(),
-          this.online ? (this.api.connection.https ? 2000 : 5000) : 30000,
+          this.online ? (this.api.connection.https ? this.api.sampleSeconds * 1000 : 5000) : 30000,
         );
     }
   }
@@ -227,12 +228,12 @@ class Device extends Homey.Device {
       s.store?.length !== this.status.store?.length
     )
       await this.loadFiles(s);
-    if (force || now - this.lastStats >= 2000) {
+    if (force || now - this.lastStats >= this.api.sampleSeconds * 1000) {
       this.stats = await this.api.statistics(this.config, true).catch(() => ({}));
       this.lastStats = now;
     }
     const capabilities = this.getCapabilities();
-    const next = readings(this.dev, this.config, s, this.stats, this.stats.dev ? [] : capabilities);
+    const next = readings(this.dev, this.config, s, this.stats, capabilities);
     const programmed = brightness(s, {});
     if (this.fadeUntil && programmed === 0) await this.markFade(0);
     if (now < this.fadeUntil && programmed !== null) {
@@ -244,7 +245,20 @@ class Device extends Homey.Device {
     const initial = this.online !== true;
     this.status = s;
     await this.pickers();
+    // Homey appends capabilities. Move only custom diagnostics, leaving Insights and fuse IDs in place.
+    const diagnostics = (id: string) =>
+      /^(show_health|show_signal|show_storage|frame_drops|frame_overruns)(\.|$)/.test(id);
+    const order = Object.keys(next).filter((id) => isSensor(id) || diagnostics(id));
+    const current = capabilities.filter((id) => order.includes(id));
+    const firstMoved = current.findIndex((id, i) => diagnostics(id) && order[i] !== id);
+    const move = new Set(
+      this.stats.dev && firstMoved >= 0 ? current.slice(firstMoved).filter(diagnostics) : [],
+    );
     for (const id of capabilities) {
+      if (move.has(id)) {
+        await this.removeCapability(id);
+        continue;
+      }
       if (id in next) continue;
       if (id.startsWith('aux_level.') || isSensor(id)) {
         await this.removeCapability(id);
@@ -254,7 +268,7 @@ class Device extends Homey.Device {
     for (const [id, reading] of Object.entries(next)) {
       const { title, value } = reading;
       if (!this.hasCapability(id)) await this.addCapability(id);
-      if (title && this.values[id]?.title !== title)
+      if (title && (this.values[id]?.title !== title || move.has(id)))
         await this.setCapabilityOptions(id, { title: { en: title } });
       if (id.startsWith('aux_level.') && !this.sliders.has(id)) {
         const n = Number(id.split('.')[1]);
@@ -264,8 +278,13 @@ class Device extends Homey.Device {
         this.sliders.add(id);
       }
       if (value !== this.getCapabilityValue(id)) await this.setCapabilityValue(id, value);
-      const event = change(id, this.values[id]?.value, value);
-      if (!initial && event) await this.trigger(event.id, readingLabel(id, title), event.value);
+      // Compare fuses across missing samples and reconnects, never against a fabricated healthy state.
+      const fuse = id.startsWith('port_fuse.');
+      const previousValue = fuse ? this.lastFuse.get(id) : this.values[id]?.value;
+      const event = change(id, previousValue ?? null, value);
+      if (fuse && typeof value === 'string') this.lastFuse.set(id, value);
+      if ((!initial || fuse) && event)
+        await this.trigger(event.id, readingLabel(id, title), event.value);
     }
     if (!initial && previous !== active(s))
       await this.trigger('file_changed', 'SHOWTime', active(s) || 'None');

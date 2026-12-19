@@ -35,6 +35,8 @@ export function readingLabel(id: string, title?: string) {
     measure_current: ' (A)',
     aux_level: ' (%)',
   };
+  // Existing Flows may compare the source token by its original name.
+  if (id.startsWith('port_fuse.')) return title?.replace(/ fuse$/, ' power') ?? 'Output';
   return labels[id] ?? (title ?? 'Output') + (unit[id.split('.')[0]] ?? '');
 }
 
@@ -98,20 +100,7 @@ export function readings(
     mode === 'Playlist' && !status.state?.err && filename(item) && /\.scn$/i.test(item);
   const playing = inPlaylist ? showName(item) + ' (' + showName(file) + ')' : showName(file);
   add('now_playing', file ? playing + (status.state?.paus ? ' (paused)' : '') : 'None');
-  add('show_health', playbackError(status) ?? status.status);
-  const card = status.store?.find((v: State) => v.typ === 'MicroSD');
-  add('show_storage', card?.fs ?? (status.store?.length === 0 ? 'No card' : null));
-  add('show_signal', number(stats.pixData?.inFrmRate));
   add('measure_temperature.cpu', number(stats.dev?.temp?.current));
-  add('frame_overruns', number(stats.pixData?.overrun));
-  add('frame_drops', number(stats.pixData?.overrunDrop));
-  for (const n of outputs(dev, config)) {
-    const fc = brightness(status, stats, 'Aux:' + n);
-    if (fc !== null || retain.includes('aux_level.' + n))
-      add('aux_level.' + n, fc === null ? null : Math.round(fc * 100), 'DMX ' + n + ' brightness');
-    add('frame_drops.' + n, number(stats.auxData?.overrunDrop?.[n - 1]), 'DMX ' + n + ' drops');
-    add('frame_overruns.' + n, number(stats.auxData?.overrun?.[n - 1]), 'DMX ' + n + ' overruns');
-  }
   const a4 = isA4S(dev);
   for (let i = 0; a4 && i < Math.min(dev.pwrBanksIn, 64); i++) {
     add(
@@ -137,9 +126,30 @@ export function readings(
     add(
       'port_fuse' + suffix,
       state[power.stat?.[i]] ?? (typeof good === 'boolean' ? (good ? 'Active' : 'Inactive') : null),
-      title + ' power',
+      title + ' fuse',
     );
   }
+  // Total only the measured outputs. Externally powered LEDs are outside the controller.
+  if (a4 && dev.pwrOut && dev.pixPorts === 4) {
+    const amps = [1, 2, 3, 4].map((n) => result['measure_current.pixel' + n]?.value);
+    const total = amps.every((v) => typeof v === 'number')
+      ? Math.round(amps.reduce((sum, v) => sum + v, 0) * 1000) / 1000
+      : null;
+    add('measure_current.outputs', total, 'Total output current');
+  }
+  add('show_health', playbackError(status) ?? status.status);
+  add('frame_overruns', number(stats.pixData?.overrun));
+  add('frame_drops', number(stats.pixData?.overrunDrop));
+  for (const n of outputs(dev, config)) {
+    const fc = brightness(status, stats, 'Aux:' + n);
+    if (fc !== null || retain.includes('aux_level.' + n))
+      add('aux_level.' + n, fc === null ? null : Math.round(fc * 100), 'DMX ' + n + ' brightness');
+    add('frame_overruns.' + n, number(stats.auxData?.overrun?.[n - 1]), 'DMX ' + n + ' overruns');
+    add('frame_drops.' + n, number(stats.auxData?.overrunDrop?.[n - 1]), 'DMX ' + n + ' drops');
+  }
+  add('show_signal', number(stats.pixData?.inFrmRate));
+  const card = status.store?.find((v: State) => v.typ === 'MicroSD');
+  add('show_storage', card?.fs ?? (status.store?.length === 0 ? 'No card' : null));
   // Only report a colour from a top-level solid, never a playlist item.
   if (
     status.mode === 'playback' &&

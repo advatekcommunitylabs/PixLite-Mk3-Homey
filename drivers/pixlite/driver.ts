@@ -96,10 +96,15 @@ class Driver extends Homey.Driver {
         // Homey evaluates capability filters for Flow cards at pairing time.
         const config = await client.config();
         const stats = await client.statistics(config).catch(() => ({}));
-        const sensors = Object.keys(readings(info, config, status, stats)).filter(isSensor);
+        const sensors = Object.keys(readings(info, config, status, stats)).filter(
+          (id) => isSensor(id) || id === 'show_health' || id === 'show_storage',
+        );
         return {
           name: info.prodName,
-          capabilities: [...this.manifest.capabilities, ...sensors],
+          capabilities: [
+            ...this.manifest.capabilities.filter((id) => !sensors.includes(id)),
+            ...sensors,
+          ],
           icon: deviceIcon(info.prodName, input.icon),
           data: { id: mac },
           store: { connection },
