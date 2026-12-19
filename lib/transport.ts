@@ -206,7 +206,12 @@ async function openSocket(c: Connection) {
 // The device queue serialises commands, so one pending reply per controller is enough.
 export class SecureSession {
   private socket?: WebSocket;
-  private pending?: { id: number; resolve: (reply: any) => void; reject: (error: Error) => void };
+  private pending?: {
+    req: string;
+    id: number;
+    resolve: (reply: any) => void;
+    reject: (error: Error) => void;
+  };
   private stopped = false;
   private retryAfter = 0;
 
@@ -251,6 +256,17 @@ export class SecureSession {
             const code = message.params?.reason?.code;
             if (code === 0) this.retryAfter = Date.now() + 60000;
             fail(code === 1 ? new AccessError('Check the PixLite password.') : undefined);
+          } else if (
+            !message.notify &&
+            this.pending &&
+            message.id === undefined &&
+            message.resp === this.pending.req &&
+            message.err?.code === 10
+          ) {
+            // Firmware can omit the request ID when it denies an operation.
+            this.pending.reject(
+              new AccessError('Check the operating mode and account permissions.'),
+            );
           } else if (!message.notify && this.pending && message.id === this.pending.id) {
             this.pending.resolve(message);
           }
@@ -268,7 +284,7 @@ export class SecureSession {
     const timer = setTimeout(() => ws.terminate(), 5000);
     try {
       return await new Promise<any>((resolve, reject) => {
-        this.pending = { id: body.id, resolve, reject };
+        this.pending = { req: body.req, id: body.id, resolve, reject };
         ws.send(JSON.stringify(body), (error) => {
           if (error) ws.terminate();
         });

@@ -14,6 +14,21 @@ import {
 import { Connection, AccessError } from '../../lib/transport';
 import { change, isSensor, readings, readingLabel, Reading } from '../../lib/readings';
 
+const maintenance = {
+  identify: [
+    'Identify PixLite',
+    'Flash the status LED for 10 seconds. This ends Identify on other PixLites on the same subnet.',
+  ],
+  indicators_on: [
+    'Turn on indicator LEDs',
+    'Show the status and Ethernet link LEDs until restart or configuration reload.',
+  ],
+  indicators_off: [
+    'Turn off indicator LEDs',
+    'Hide the status and Ethernet link LEDs until restart or configuration reload.',
+  ],
+} as const;
+
 class Device extends Homey.Device {
   private api!: PixLite;
   private dev: State = {};
@@ -79,7 +94,28 @@ class Device extends Homey.Device {
       this.registerCapabilityListener('button.' + mode, async () => {
         await this.flow(mode, {});
       });
+    await this.setupMaintenance();
     await this.poll();
+  }
+
+  private async setupMaintenance() {
+    for (const action of Object.keys(maintenance) as (keyof typeof maintenance)[]) {
+      const id = 'button.' + action;
+      if (this.api.connection.user !== 'admin') {
+        if (this.hasCapability(id)) await this.removeCapability(id);
+        continue;
+      }
+      if (!this.hasCapability(id)) await this.addCapability(id);
+      const [title, desc] = maintenance[action];
+      await this.setCapabilityOptions(id, {
+        maintenanceAction: true,
+        title: { en: title },
+        desc: { en: desc },
+      });
+      this.registerCapabilityListener(id, async () =>
+        this.control(() => this.api.maintenance(action)),
+      );
+    }
   }
 
   // A failed action must not block the next command or another controller.
@@ -119,6 +155,7 @@ class Device extends Homey.Device {
       this.needsRepair = false;
       this.api.close();
       this.api = new PixLite(c);
+      await this.setupMaintenance();
       this.lastConfig = 0;
       await this.refresh(true);
     });

@@ -60,6 +60,8 @@ class Driver extends Homey.Driver {
 
   private setup(session: PairSession, existing?: Device) {
     const scan = new AbortController();
+    if (existing)
+      session.setHandler('account', async () => existing.getStoreValue('connection').user);
     session.setHandler('disconnect', () => scan.abort());
     session.setHandler('scan', async () => {
       const results = await this.onPairListDevices(scan.signal);
@@ -73,6 +75,7 @@ class Driver extends Homey.Driver {
         .toUpperCase();
       if (!/^[0-9A-F]{12}$/.test(mac) || (existing && existing.getData().id !== mac))
         throw Error('Check the MAC on the PixLite label.');
+      if (input.user !== 'oper' && input.user !== 'admin') throw Error('Choose a PixLite account.');
       if (input.https !== true && input.password) throw Error('Use HTTPS for password access.');
       const connection: Connection = {
         ip: input.ip,

@@ -28,7 +28,7 @@ Design a lighting effect in Advatek's free, browser-based [SHOWTime Studio](http
 
 ## Connect and control
 
-Once the preview is running, add **Advatek PixLite → PixLite Mk3** in Homey. Choose the discovered controller, compare its MAC address with the label and connect using an enabled Operator account. Homey checks the controller over HTTPS and reuses one secure WebSocket for commands and monitoring. Passwords require a secure connection. Use plain HTTP only for a passwordless controller on a trusted network.
+Once the preview is running, add **Advatek PixLite → PixLite Mk3** in Homey. Choose the discovered controller, compare its MAC address with the label and use Operator for lighting or Administrator for additional maintenance controls. Leave the password blank unless you set one for that account on the PixLite. Homey checks the controller over HTTPS and reuses one secure WebSocket for commands and monitoring. Passwords require a secure connection. Use plain HTTP only for a passwordless controller on a trusted network.
 
 | To do this | Use |
 | --- | --- |
@@ -36,7 +36,11 @@ Once the preview is running, add **Advatek PixLite → PixLite Mk3** in Homey. C
 | Change the whole installation to one colour | Use the colour picker. This replaces the running show. |
 | Adjust a DMX output | Use its own brightness slider. Only ports set to DMX Output appear. |
 | Freeze, blank or return to live input | Open the device’s maintenance actions or use a Flow. Blank stays blank until you select another source. |
+| Find a controller | In Maintenance, choose **Identify PixLite** to flash its status LED for 10 seconds. This stops Identify on other PixLites on the subnet. |
+| Show or hide the controller LEDs | Use the indicator buttons in Maintenance. They affect the status and Ethernet link LEDs without changing pixel output. |
 | Return brightness control to a live source | Use **Yield pixel brightness to live input**. This is separate from switching to Live Data. |
+
+Identify and indicator buttons require Administrator access. Use **Repair** to change accounts. Homey applies LED changes without saving the controller configuration. A restart restores the last saved settings.
 
 In **Advanced settings**, each PixLite has its own switch-off fade (2 seconds), content V-fade (1 second) and colour fade (1 second). Set any fade to zero for an instant change. The V-fade applies to scene and playlist selection, Next and Previous. Saved playlist timings stay intact.
 

@@ -80,3 +80,13 @@ test('reject malformed replies and refuse insecure session settings', async (t) 
   await assert.rejects(session.open({ ...target, https: false }), /unavailable/);
   await assert.rejects(session.open({ ...target, auth: 'bad' }), /Invalid connection/);
 });
+
+test('recognise a matching permission error when the controller omits its ID', async (t) => {
+  const session = await fixture(t, (ws) =>
+    ws.send(JSON.stringify({ resp: 'identify', err: { code: 10 } })),
+  );
+  await assert.rejects(
+    session.request({ req: 'identify', id: 1, params: { duration: 10 } }),
+    AccessError,
+  );
+});

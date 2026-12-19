@@ -147,6 +147,8 @@ export class PixLite {
     const reply = this.session
       ? await this.session.request(body)
       : await (this.send ?? exchange)(this.connection, body);
+    if (reply?.resp === req && reply.id === undefined && reply.err?.code === 10)
+      throw new AccessError('Check the operating mode and account permissions.');
     if (reply?.resp !== req || reply.id !== id) throw Error('Unexpected PixLite reply.');
     if (reply.err?.code === 10 && req === 'constantRead')
       throw new AccessError('Check PixLite permissions.');
@@ -188,6 +190,24 @@ export class PixLite {
     if (!result?.config?.pix) throw Error('Missing PixLite configuration.');
     return result.config;
   }
+  async maintenance(action: 'identify' | 'indicators_on' | 'indicators_off') {
+    if (this.connection.user !== 'admin') throw Error('Administrator access is required.');
+    if (action === 'identify') {
+      const result = await this.request('identify', { duration: 10 });
+      if (!(result?.status?.identify > 0)) throw Error('Identify could not be confirmed.');
+      return;
+    }
+    const read = async () =>
+      (await this.request('configRead', { path: ['dev.indsEn'] }))?.config?.dev?.indsEn;
+    const current = await read();
+    if (typeof current !== 'boolean') throw Error('Indicator setting unavailable.');
+    const enabled = action === 'indicators_on';
+    if (current === enabled) return;
+    // Saving would also commit unrelated configuration changes from other clients.
+    await this.request('configChange', { action: 'apply', config: { dev: { indsEn: enabled } } });
+    if ((await read()) !== enabled) throw Error('Indicator change could not be confirmed.');
+  }
+
   async status() {
     const s = (await this.request('statusRead', { path: [''] }))?.status;
     if (!s || !Object.hasOwn(modes, s.mode)) throw Error('Invalid controller state.');

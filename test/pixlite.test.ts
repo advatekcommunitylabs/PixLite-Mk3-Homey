@@ -336,3 +336,48 @@ test('a missing card, unreadable response and empty card are distinct', async ()
   await assert.rejects(mock().client.files(), /unavailable/);
   assert.deepEqual(await mock({ fileList: { result: { files: [] } } }).client.files(), []);
 });
+
+test('maintenance requires Administrator access and never writes as Operator', async () => {
+  const { client, calls } = mock();
+  await assert.rejects(client.maintenance('identify'), /Administrator/);
+  await assert.rejects(client.maintenance('indicators_off'), /Administrator/);
+  assert.deepEqual(calls, []);
+});
+
+test('Identify is time limited and indicator changes only apply dev.indsEn', async () => {
+  let enabled = true;
+  const writes: object[] = [];
+  const client = new PixLite({ ...connection, user: 'admin' }, async (_, body) => {
+    assert.ok(body);
+    if (body.req === 'configChange') {
+      writes.push(body.params);
+      enabled = false;
+    } else if (body.req === 'identify') {
+      assert.deepEqual(body.params, { duration: 10 });
+    } else {
+      assert.equal(body.req, 'configRead');
+      assert.deepEqual(body.params, { path: ['dev.indsEn'] });
+    }
+    return {
+      resp: body.req,
+      id: body.id,
+      result: { saved: false, config: { dev: { indsEn: enabled } }, status: { identify: 10 } },
+    };
+  });
+  await client.maintenance('identify');
+  await client.maintenance('indicators_off');
+  await client.maintenance('indicators_off');
+  assert.deepEqual(writes, [{ action: 'apply', config: { dev: { indsEn: false } } }]);
+  await assert.rejects(client.maintenance('indicators_on'), /confirmed/);
+});
+
+test('password checks use the selected PixLite account', () => {
+  const v = { ...version, authReqd: true };
+  validateVersion(v, connection);
+  assert.throws(() => validateVersion(v, { ...connection, user: 'admin' }), /password/);
+  assert.throws(() => validateVersion(v, { ...connection, https: false }), /HTTPS/);
+  assert.throws(
+    () => validateVersion({ ...version, operUser: { en: true, authReqd: true } }, connection),
+    /password/,
+  );
+});

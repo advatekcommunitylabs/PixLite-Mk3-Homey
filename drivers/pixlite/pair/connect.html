@@ -12,20 +12,32 @@
   <input class="homey-form-input" id="address" required />
   <label class="homey-form-label" for="mac">MAC address</label>
   <input class="homey-form-input" id="mac" required />
-  <p>Use an enabled Operator account. The default connection uses HTTPS and secure WebSockets.</p>
-  <label class="homey-form-label" for="user">Controller account</label>
-  <select id="user" class="homey-form-select">
+  <label class="homey-form-label" for="user">PixLite account</label>
+  <select id="user" class="homey-form-select" aria-describedby="access">
     <option value="oper">Operator</option>
     <option value="admin">Administrator</option>
   </select>
-  <label class="homey-form-label" for="password">Password (if configured)</label>
-  <input class="homey-form-input" type="password" id="password" autocomplete="off" />
-  <p>
-    <label
-      ><input type="checkbox" id="plain" /> Use unencrypted HTTP on a trusted network. Only for a
-      passwordless controller.</label
-    >
+  <p id="access" aria-live="polite"></p>
+  <label class="homey-form-label" for="password">PixLite password (optional)</label>
+  <input
+    class="homey-form-input"
+    type="password"
+    id="password"
+    autocomplete="off"
+    aria-describedby="hint"
+  />
+  <p id="hint">
+    Leave blank if this PixLite account has no password. Use the controller password, not your Homey
+    password.
   </p>
+  <details>
+    <summary>Connection options</summary>
+    <p>Homey uses HTTPS and secure WebSockets by default.</p>
+    <label
+      ><input type="checkbox" id="plain" /> Use unencrypted HTTP only on a trusted network with no
+      PixLite passwords.</label
+    >
+  </details>
   <label class="homey-form-label" for="tile-icon">Device icon</label>
   <select id="tile-icon" class="homey-form-select">
     <option value="matrix">Sparkling pixels</option>
@@ -39,6 +51,15 @@
   const el = (id) => document.getElementById(id);
   const list = el('controller');
   let devices = [];
+  function account() {
+    el('password').value = '';
+    el('access').textContent =
+      el('user').value === 'admin'
+        ? 'Full controller access, including Identify and indicator LEDs.'
+        : 'Control lighting and view readings. Choose Administrator for Identify and indicator LEDs.';
+  }
+  el('user').onchange = account;
+  account();
   function select() {
     const hit = devices[list.value];
     el('address').value = hit?.ip || '';
@@ -46,11 +67,13 @@
     el('password').value = '';
     el('plain').checked = false;
     el('password').disabled = false;
+    el('password').placeholder = '';
   }
   list.onchange = select;
   el('plain').onchange = () => {
     el('password').value = '';
     el('password').disabled = el('plain').checked;
+    el('password').placeholder = el('plain').checked ? 'Turn off HTTP to use a password' : '';
   };
   async function search() {
     el('error').textContent = '';
