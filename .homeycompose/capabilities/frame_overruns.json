@@ -4,6 +4,7 @@
     "en": "Overruns"
   },
   "getable": true,
+  "icon": "/assets/sensors/frame_overruns.svg",
   "setable": false,
   "uiComponent": "sensor"
 }

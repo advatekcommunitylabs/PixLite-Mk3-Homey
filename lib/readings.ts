@@ -1,4 +1,13 @@
-import { State, active, brightness, isA4S, modes, outputs, playbackError } from './pixlite';
+import {
+  State,
+  active,
+  brightness,
+  filename,
+  isA4S,
+  modes,
+  outputs,
+  playbackError,
+} from './pixlite';
 export type Reading = { value: string | number | boolean | null; title?: string };
 
 export function isSensor(id: string) {
@@ -27,6 +36,25 @@ export function readingLabel(id: string, title?: string) {
     aux_level: ' (%)',
   };
   return labels[id] ?? (title ?? 'Output') + (unit[id.split('.')[0]] ?? '');
+}
+
+function showName(file: string) {
+  return (
+    file
+      .replace(/\.(scn|pl)$/i, '')
+      .replace(/^Homey +(?=\S)/, '')
+      .trim() || file
+  );
+}
+
+// Only shorten display labels. Stored Flow arguments and device commands use exact filenames.
+export function showChoices(files: string[]) {
+  const labels = files.map(showName);
+  const counts = new Map<string, number>();
+  for (const name of labels) counts.set(name, (counts.get(name) ?? 0) + 1);
+  return files
+    .map((id, i) => ({ id, name: counts.get(labels[i]) === 1 ? labels[i] : id }))
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 export function readings(
@@ -58,7 +86,11 @@ export function readings(
   add('dim', dim);
   add('onoff', dim === null ? null : dim > 0);
   add('show_mode', mode);
-  add('now_playing', file ? file + (status.state?.paus ? ' (paused)' : '') : 'None');
+  const item = status.state?.file;
+  const inPlaylist =
+    mode === 'Playlist' && !status.state?.err && filename(item) && /\.scn$/i.test(item);
+  const playing = inPlaylist ? showName(item) + ' (' + showName(file) + ')' : showName(file);
+  add('now_playing', file ? playing + (status.state?.paus ? ' (paused)' : '') : 'None');
   add('show_health', playbackError(status) ?? status.status);
   const card = status.store?.find((v: State) => v.typ === 'MicroSD');
   add('show_storage', card?.fs ?? (status.store?.length === 0 ? 'No card' : null));

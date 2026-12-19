@@ -136,6 +136,7 @@ export class PixLite {
   private id = 0;
   private dev: State = {};
   private session?: SecureSession;
+  private subscribed?: string[];
   constructor(
     public connection: Connection,
     private send?: typeof exchange,
@@ -180,8 +181,11 @@ export class PixLite {
     }
     return reply.result;
   }
-  async identity() {
+  async identity(reuse = false) {
+    if (reuse && this.session?.connected && this.dev.macAddr === this.connection.mac)
+      return this.dev;
     if (!this.session?.connected) {
+      this.subscribed = undefined;
       const response = await (this.send ?? exchange)(this.connection);
       if (response?.resp !== 'version' || response.err)
         throw Error('No PixLite version information.');
@@ -224,18 +228,28 @@ export class PixLite {
     if (!s || !Object.hasOwn(modes, s.mode)) throw Error('Invalid controller state.');
     return s;
   }
-  async statistics(config: State = {}) {
+  async statistics(config: State = {}, stream = false) {
     const power = isA4S(this.dev) && (this.dev.pwrOut === true || this.dev.pwrPixVolts === true);
-    const data = (
-      await this.request('statisticRead', {
-        path: [
-          'dev',
-          'pixData',
-          ...(power ? ['pixPwrOuts'] : []),
-          ...(outputs(this.dev, config).length ? ['auxData'] : []),
-        ],
-      })
-    )?.statistic;
+    const path = [
+      'dev',
+      'pixData',
+      ...(power ? ['pixPwrOuts'] : []),
+      ...(outputs(this.dev, config).length ? ['auxData'] : []),
+    ];
+    if (stream && this.session) {
+      if (this.subscribed?.join() !== path.join()) {
+        // Subscription lifetime follows the verified socket. Drop disabled DMX paths too.
+        if (this.subscribed)
+          await this.request('statisticSub', { sub: false, path: this.subscribed });
+        this.session.statistics = undefined;
+        this.subscribed = path;
+        await this.request('statisticSub', { sub: true, period: 2, path }).catch(() => undefined);
+      }
+      const sample = this.session.statistics;
+      if (sample && Date.now() - sample.received < 4500) return sample.data;
+    }
+    // First sample, HTTP controllers and interrupted streams use a direct read.
+    const data = (await this.request('statisticRead', { path }))?.statistic;
     if (!data?.dev) throw Error('Missing statistics.');
     return data;
   }

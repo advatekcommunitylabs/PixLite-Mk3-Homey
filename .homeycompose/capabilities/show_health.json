@@ -4,6 +4,7 @@
     "en": "Controller"
   },
   "getable": true,
+  "icon": "/assets/sensors/show_health.svg",
   "setable": false,
   "uiComponent": "sensor"
 }

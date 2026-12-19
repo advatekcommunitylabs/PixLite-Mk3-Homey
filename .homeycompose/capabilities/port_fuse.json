@@ -4,6 +4,7 @@
     "en": "Output status"
   },
   "getable": true,
+  "icon": "/assets/sensors/port_fuse.svg",
   "setable": false,
   "uiComponent": "sensor"
 }

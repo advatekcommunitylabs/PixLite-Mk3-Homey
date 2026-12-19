@@ -215,6 +215,7 @@ export class SecureSession {
   private stopped = false;
   private retryAfter = 0;
   filesChanged = false;
+  statistics?: { received: number; data: Record<string, unknown> };
 
   constructor(private readonly connect = openSocket) {}
 
@@ -234,6 +235,7 @@ export class SecureSession {
       throw Error('PixLite session closed.');
     }
     this.socket = ws;
+    this.statistics = undefined;
     this.filesChanged = true;
     return new Promise<void>((resolve, reject) => {
       const fail = (err = Error('PixLite connection closed. Check controller status.')) => {
@@ -254,6 +256,10 @@ export class SecureSession {
         if (this.socket !== ws) return;
         try {
           const message = JSON.parse(data.toString());
+          if (message.notify === 'statisticSub' && message.params?.statistic?.dev) {
+            this.statistics = { received: Date.now(), data: message.params.statistic };
+            return;
+          }
           if (message.notify === 'fileChange') {
             this.filesChanged = true;
             return;

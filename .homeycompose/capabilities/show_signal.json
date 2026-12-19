@@ -4,6 +4,7 @@
     "en": "Pixel input"
   },
   "getable": true,
+  "icon": "/assets/sensors/show_signal.svg",
   "setable": false,
   "uiComponent": "sensor",
   "units": {

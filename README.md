@@ -32,7 +32,7 @@ Once the preview is running, add **Advatek PixLite → PixLite Mk3** in Homey. C
 
 | To do this | Use |
 | --- | --- |
-| Start a show immediately | Choose a scene or playlist. Keep the current brightness or restore the last level if switched off. |
+| Start a show immediately | Open the picker and choose a scene. Tap **Play scene** at the top to switch to **Play playlist**. Playback keeps the current brightness or restores the last level when off. |
 | Change the whole installation to one colour | Use the colour picker. This replaces the running show. |
 | Adjust a DMX output | Use its own brightness slider. Only ports set to DMX Output appear. |
 | Freeze, blank or return to live input | Open the device’s maintenance actions or use a Flow. Blank stays blank until you select another source. |

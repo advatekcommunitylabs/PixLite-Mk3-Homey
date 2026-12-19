@@ -4,6 +4,7 @@
     "en": "microSD"
   },
   "getable": true,
+  "icon": "/assets/sensors/show_storage.svg",
   "setable": false,
   "uiComponent": "sensor"
 }

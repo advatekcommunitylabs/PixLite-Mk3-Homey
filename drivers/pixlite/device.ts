@@ -12,7 +12,7 @@ import {
   solid,
 } from '../../lib/pixlite';
 import { Connection, AccessError } from '../../lib/transport';
-import { change, isSensor, readings, readingLabel, Reading } from '../../lib/readings';
+import { change, isSensor, readings, readingLabel, Reading, showChoices } from '../../lib/readings';
 
 const maintenance = {
   identify: [
@@ -191,14 +191,19 @@ class Device extends Homey.Device {
       if (!this.stopped) await this.connection(false);
     } finally {
       if (!this.stopped)
-        this.timer = this.homey.setTimeout(() => this.poll(), this.online ? 5000 : 30000);
+        this.timer = this.homey.setTimeout(
+          () => this.poll(),
+          this.online ? (this.api.connection.https ? 2000 : 5000) : 30000,
+        );
     }
   }
   private async refresh(force = false) {
     const now = Date.now();
-    this.dev = await this.api.identity();
     const reload = force || now - this.lastConfig >= 60000;
+    this.dev = await this.api.identity(!reload);
     if (reload) {
+      if (this.dev.prodName && this.getSetting('model') !== this.dev.prodName)
+        await this.setSettings({ model: this.dev.prodName });
       this.config = await this.api.config();
       this.lastConfig = now;
       this.lastStats = 0;
@@ -211,8 +216,8 @@ class Device extends Homey.Device {
       s.store?.length !== this.status.store?.length
     )
       await this.loadFiles(s);
-    if (force || now - this.lastStats >= 10000) {
-      this.stats = await this.api.statistics(this.config).catch(() => ({}));
+    if (force || now - this.lastStats >= 2000) {
+      this.stats = await this.api.statistics(this.config, true).catch(() => ({}));
       this.lastStats = now;
     }
     const capabilities = this.getCapabilities();
@@ -278,34 +283,39 @@ class Device extends Homey.Device {
     const key = JSON.stringify([this.fileError, this.files]);
     for (const type of ['scene', 'playlist']) {
       const id = 'show_' + type;
-      const items = this.fileChoices(type);
       if (key !== this.pickerKey) {
+        const items = this.fileChoices(type);
         const values = [
           {
             id: 'none',
             title: {
-              en: this.fileError || (items.length ? 'Select file' : 'No ' + type + 's available'),
+              en:
+                this.fileError || (items.length ? 'Choose ' + type : 'No ' + type + 's available'),
             },
           },
-          ...items.map((item, i) => ({
+          ...items.map((item) => ({
             id: item.id,
-            title: { en: i + 1 + '. ' + item.name.slice(0, 26) },
+            title: { en: item.name },
           })),
         ];
         await this.setCapabilityOptions(id, { values });
       }
-      const selected = items.find((item) => item.id === active(this.status))?.id ?? 'none';
+      const file = active(this.status);
+      const selected =
+        (type === 'scene' ? /\.scn$/i : /\.pl$/i).test(file) && this.files.includes(file)
+          ? file
+          : 'none';
       if (this.getCapabilityValue(id) !== selected) await this.setCapabilityValue(id, selected);
     }
     this.pickerKey = key;
   }
 
   private fileChoices(type: string) {
-    return this.files
-      .filter(
+    return showChoices(
+      this.files.filter(
         (f) => type === 'playing' || (type.includes('playlist') ? /\.pl$/i : /\.scn$/i).test(f),
-      )
-      .map((id) => ({ id, name: id }));
+      ),
+    );
   }
   choices(id: string, query: string) {
     const options = id.endsWith('dmx')
@@ -315,7 +325,11 @@ class Device extends Homey.Device {
             .filter(([, r]) => typeof r.value === 'number')
             .map(([id, r]) => ({ id, name: readingLabel(id, r.title) }))
         : this.fileChoices(id);
-    return options.filter((v) => v.name.toLowerCase().includes(query.toLowerCase()));
+    return options.filter(
+      (v) =>
+        v.name.toLowerCase().includes(query.toLowerCase()) ||
+        v.id.toLowerCase().includes(query.toLowerCase()),
+    );
   }
 
   private async control(task: () => Promise<void>) {

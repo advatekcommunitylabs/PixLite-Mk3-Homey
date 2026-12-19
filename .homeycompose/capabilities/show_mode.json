@@ -4,6 +4,7 @@
     "en": "Mode"
   },
   "getable": true,
+  "icon": "/assets/sensors/show_mode.svg",
   "setable": false,
   "uiComponent": "sensor"
 }

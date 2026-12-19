@@ -4,6 +4,7 @@
     "en": "Now playing"
   },
   "getable": true,
+  "icon": "/assets/sensors/now_playing.svg",
   "setable": false,
   "uiComponent": "sensor"
 }

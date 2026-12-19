@@ -47,6 +47,25 @@ test('reuse a connection and ignore notifications and unrelated replies', async 
   await assert.rejects(session.open(target), /unavailable/);
 });
 
+test('statistics notifications never complete a pending command or survive reconnect', async (t) => {
+  const session = await fixture(t, (ws, id) => {
+    if (id === 2) return ws.terminate();
+    ws.send(
+      JSON.stringify({
+        notify: 'statisticSub',
+        id,
+        params: { statistic: { dev: { bankVolt: [12000] } } },
+      }),
+    );
+    ws.send(JSON.stringify({ resp: 'statusRead', id }));
+  });
+  assert.deepEqual(await session.request(request), { resp: 'statusRead', id: 1 });
+  assert.deepEqual(session.statistics?.data.dev, { bankVolt: [12000] });
+  await assert.rejects(session.request({ ...request, id: 2 }), /closed/);
+  await session.open(target);
+  assert.equal(session.statistics, undefined);
+});
+
 test('file updates during a listing survive until the next listing', async (t) => {
   const session = await fixture(t, (ws, id) => {
     if (id === 1) ws.send(JSON.stringify({ notify: 'fileChange', id }));

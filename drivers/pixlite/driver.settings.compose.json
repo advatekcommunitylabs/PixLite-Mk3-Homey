@@ -77,5 +77,11 @@
     "hint": {
       "en": "Restore brightness when live input holds the pixels at zero. Use the Yield pixel brightness to live input Flow to return control."
     }
+  },
+  {
+    "id": "model",
+    "type": "label",
+    "label": { "en": "Controller model" },
+    "value": ""
   }
 ]

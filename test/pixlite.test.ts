@@ -11,7 +11,27 @@ import {
   solid,
   validateVersion,
 } from '../lib/pixlite';
-import { readings, change, readingLabel } from '../lib/readings';
+import { readings, change, readingLabel, showChoices } from '../lib/readings';
+
+test('short show names preserve file IDs and distinguish duplicates', () => {
+  assert.deepEqual(showChoices(['Homey Sunset.scn', 'Dusk.scn']), [
+    { id: 'Dusk.scn', name: 'Dusk' },
+    { id: 'Homey Sunset.scn', name: 'Sunset' },
+  ]);
+  for (const item of showChoices(['Dusk.scn', 'Dusk.pl', 'Homey Dusk.scn']))
+    assert.equal(item.name, item.id);
+});
+
+test('show the current scene within a playlist while keeping the playlist selected', () => {
+  const status = {
+    ...scene,
+    params: { op: 'File', file: 'Homey Garden.pl' },
+    state: { file: 'Homey Dusk.scn', paus: true },
+  };
+  assert.equal(readings({}, {}, status, {}).now_playing.value, 'Dusk (Garden) (paused)');
+  assert.equal(active(status), 'Homey Garden.pl');
+  assert.equal(readings({}, {}, scene, {}).now_playing.value, 'Garden');
+});
 import { exchange } from '../lib/transport';
 
 test('Flow choices describe the reading and its units', () => {

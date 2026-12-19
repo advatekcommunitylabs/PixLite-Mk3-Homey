@@ -4,6 +4,7 @@
     "en": "Dropped frames"
   },
   "getable": true,
+  "icon": "/assets/sensors/frame_drops.svg",
   "setable": false,
   "uiComponent": "sensor"
 }
