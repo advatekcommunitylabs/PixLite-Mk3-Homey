@@ -4,7 +4,7 @@ import { PixLite, State, actions, active, level, playback, solid } from '../../l
 import { Connection, AccessError } from '../../lib/transport';
 import { change, outputs, readings, readingLabel, Reading } from '../../lib/readings';
 
-export default class Device extends Homey.Device {
+class Device extends Homey.Device {
   private api!: PixLite;
   private dev: State = {};
   private config: State = {};
@@ -295,3 +295,5 @@ export default class Device extends Homey.Device {
     this.onUninit();
   }
 }
+
+export = Device;

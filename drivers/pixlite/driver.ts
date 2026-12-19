@@ -1,12 +1,12 @@
 import Homey from 'homey';
 import type PairSession from 'homey/lib/PairSession';
 import { createHash } from 'node:crypto';
-import { discover } from '../../lib/discovery';
+import { discover, deviceIcon } from '../../lib/discovery';
 import { actions, PixLite } from '../../lib/pixlite';
 import type { Connection } from '../../lib/transport';
 import type Device from './device';
 
-export default class Driver extends Homey.Driver {
+class Driver extends Homey.Driver {
   async onInit() {
     const flow = this.homey.flow;
     for (const id of [
@@ -87,7 +87,14 @@ export default class Driver extends Homey.Driver {
         await existing.reconnect(connection);
         return null;
       }
-      return { name: info.prodName, data: { id: mac }, store: { connection } };
+      return {
+        name: info.prodName,
+        icon: deviceIcon(info.prodName),
+        data: { id: mac },
+        store: { connection },
+      };
     });
   }
 }
+
+export = Driver;

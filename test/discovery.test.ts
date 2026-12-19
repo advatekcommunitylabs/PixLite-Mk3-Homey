@@ -3,7 +3,16 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import dgram from 'node:dgram';
 import os from 'node:os';
-import { discover, MK3 } from '../lib/discovery';
+import { discover, deviceIcon, MK3 } from '../lib/discovery';
+
+test('pairing selects the controller outline and falls back to the default', () => {
+  assert.equal(deviceIcon('PixLite A4-S Mk3'), '/icon.svg');
+  assert.equal(deviceIcon('PixLite E4-S Mk3'), '/e4-s.svg');
+  assert.equal(deviceIcon('PixLite E16-S Mk3'), '/e16-s.svg');
+  assert.equal(deviceIcon('PixLite T8-S Mk3'), '/transmitter.svg');
+  assert.equal(deviceIcon('PixLite T16X-S Mk3'), '/transmitter.svg');
+  assert.equal(deviceIcon('Unknown Mk3'), '/icon.svg');
+});
 
 test('the socket that joins the reply group also sends the scan and closes on cancellation', async (t) => {
   const socket = Object.assign(new EventEmitter(), {
