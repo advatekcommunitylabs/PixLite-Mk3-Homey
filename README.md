@@ -18,7 +18,10 @@ Keep a garden playlist running while a movie starts in the home cinema. Each Pix
 
 ## Create your scenes
 
-Design a lighting effect in Advatek's free, browser-based [SHOWTime Studio](https://www.advateklighting.com/tools/showtime-studio), or use [SHOWTime](https://www.advateklighting.com/software/showtime) on your PixLite to record a scene from a lighting console, media server or pixel mapping app. Save your scenes and playlists on the controller's microSD card. Homey starts the show and the PixLite plays it locally.
+1. Insert a microSD card into your PixLite. You can pair and adjust brightness and colour without a card.
+2. Create a scene in Advatek's free [SHOWTime Studio](https://www.advateklighting.com/tools/showtime-studio) and upload it to your PixLite. Already use another lighting app? Open [SHOWTime](https://www.advateklighting.com/software/showtime) in the PixLite web interface to record its effects.
+3. Save the scene to the card. To play several scenes in sequence, create a playlist in SHOWTime.
+4. Open your PixLite in Homey and select a saved scene or playlist to start playback.
 
 ## What you need
 

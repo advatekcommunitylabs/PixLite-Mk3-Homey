@@ -276,9 +276,10 @@ class Device extends Homey.Device {
   }
 
   private async loadFiles(status: State) {
+    const missingCard = 'Insert microSD card in PixLite';
     if (status.store?.length === 0) {
       this.files = [];
-      this.fileError = 'No memory card';
+      this.fileError = missingCard;
       return;
     }
     try {
@@ -286,7 +287,7 @@ class Device extends Homey.Device {
       this.fileError = '';
     } catch (error) {
       this.files = [];
-      this.fileError = error instanceof MissingCard ? error.message : 'Unable to load content';
+      this.fileError = error instanceof MissingCard ? missingCard : 'Unable to load content';
     }
   }
 
@@ -303,7 +304,7 @@ class Device extends Homey.Device {
           {
             id: 'none',
             title: {
-              en: this.fileError || (items.length ? prompt : 'No ' + type + 's available'),
+              en: this.fileError || (items.length ? prompt : 'No saved ' + type + 's'),
             },
           },
           ...items.map((item) => ({
