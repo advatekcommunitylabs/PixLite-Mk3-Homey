@@ -33,12 +33,17 @@ export const actions: Record<string, Command> = {
   yield_live: { req: 'progInt', params: { item: [{ out: 'Pix', op: 'Lo' }] } },
 };
 
-export function level(value: number, out = 'Pix'): Command {
+export function level(
+  value: number,
+  out = 'Pix',
+  durMs = 0,
+  op: 'Set' | 'HiSet' = 'HiSet',
+): Command {
   if (!Number.isFinite(value) || value < 0 || value > 1)
     throw Error('Choose a brightness from 0 to 100%.');
   return {
     req: 'progInt',
-    params: { item: [{ out, op: 'HiSet', fc: Math.round(value * 255), durMs: 0 }] },
+    params: { item: [{ out, op, fc: Math.round(value * 255), durMs }] },
   };
 }
 
@@ -66,15 +71,21 @@ export function active(s: State): string {
   // state.file is the playlist item, not the selected playlist.
   return s.mode === 'playback' && s.params?.op === 'File' ? s.params.file : '';
 }
-export function playback(file: string, amount?: number): Command[] {
+export function playback(file: string, amount?: number, fadeMs = 0): Command[] {
   if (!filename(file)) throw Error('Choose a stored scene or playlist.');
-  const play = { req: 'modePlayback', params: { op: 'File', file, cnt: 0, fadeMs: 0 } };
+  const play = { req: 'modePlayback', params: { op: 'File', file, cnt: 0, fadeMs } };
   if (amount === undefined) return [play];
   // Mute before starting at zero to avoid showing a frame at the previous level.
   return amount === 0 ? [level(0), play] : [play, level(amount)];
 }
 
-export function solid(h: number, s: number, type: string, previous: number[] = []): Command {
+export function solid(
+  h: number,
+  s: number,
+  type: string,
+  previous: number[] = [],
+  fadeMs = 0,
+): Command {
   if (
     !['RGB', 'RGBW', 'RGBWX'].includes(type) ||
     ![h, s].every((v) => Number.isFinite(v) && v >= 0 && v <= 1)
@@ -87,7 +98,7 @@ export function solid(h: number, s: number, type: string, previous: number[] = [
   for (let i = 3; i < type.length; i++) color.push(previous[i] ?? 0);
   return {
     req: 'modePlayback',
-    params: { op: 'Color', color, colorRes: '16Bit', durMs: 0, fadeMs: 0 },
+    params: { op: 'Color', color, colorRes: '16Bit', durMs: 0, fadeMs },
   };
 }
 
@@ -112,6 +123,8 @@ export function validateVersion(v: State, c: Connection) {
     throw new AccessError('A password is required.');
 }
 
+export class MissingCard extends Error {}
+
 export class PixLite {
   private id = 0;
   private dev: State = {};
@@ -128,6 +141,7 @@ export class PixLite {
       throw new AccessError('Check PixLite permissions.');
     if ('err' in reply) {
       const code = Number(reply.err?.code);
+      if (code === 14) throw new MissingCard('No memory card');
       const hint: Record<number, string> = {
         7: 'The controller is busy. Try again when the current operation finishes.',
         10: 'Check the operating mode and account permissions.',
@@ -188,7 +202,50 @@ export class PixLite {
       .filter(filename)
       .sort();
   }
+  // Never infer a blackout from missing intensity or stale live-input statistics.
+  private async mutedSource(status: State) {
+    const pix = status.outInt?.find((item: State) => item.out === 'Pix');
+    if (pix?.progPri === 'Hi') return brightness(status, {}) === 0 ? 'programmed' : null;
+    if (pix?.progPri !== 'Lo') return null;
+    const stats = await this.request('statisticRead', { path: ['pixData.liveIntAv'] })
+      .then((r) => r?.statistic)
+      .catch(() => null);
+    if (!stats || brightness(status, stats) !== 0) return null;
+    return stats.pixData.liveIntAv ? 'live' : 'fallback';
+  }
+
+  async recall(
+    file: string,
+    before: State,
+    options: {
+      fadeMs: number;
+      restore: number;
+      override: boolean;
+      amount?: number;
+      fadingOff?: boolean;
+    },
+  ) {
+    const { fadeMs, restore, override, amount } = options;
+    if (amount !== undefined) {
+      await this.run(playback(file, amount, fadeMs));
+      return;
+    }
+    // Finish an interrupted Off before recall so the new file cannot fade to zero.
+    const interrupt = options.fadingOff && (brightness(before, {}) ?? 0) > 0;
+    const source = interrupt ? 'programmed' : await this.mutedSource(before);
+    const confirmed = await this.run(playback(file, interrupt ? 0 : undefined, fadeMs));
+    if (!source || (source === 'live' && !override)) return;
+    // The desk or another client may have changed priority while the file loaded.
+    if ((await this.mutedSource(confirmed)) !== source) return;
+    try {
+      await this.run([level(restore, 'Pix', 0, source === 'fallback' ? 'Set' : 'HiSet')]);
+    } catch {
+      throw Error('Playback started. Check pixel brightness before retrying.');
+    }
+  }
+
   async run(commands: Command[]) {
+    let confirmed: State = {};
     for (const [index, cmd] of commands.entries()) {
       try {
         await this.identity();
@@ -198,6 +255,7 @@ export class PixLite {
           const s = await this.status();
           if (active(s) !== cmd.params.file || s.state?.err)
             throw Error('Playback could not be confirmed.');
+          confirmed = s;
         }
         if (
           cmd.req === 'progInt' &&
@@ -213,5 +271,6 @@ export class PixLite {
         throw e;
       }
     }
+    return confirmed;
   }
 }

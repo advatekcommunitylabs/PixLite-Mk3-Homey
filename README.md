@@ -32,11 +32,15 @@ Once the preview is running, add **Advatek PixLite → PixLite Mk3** in Homey. C
 
 | To do this | Use |
 | --- | --- |
-| Start a show immediately | Choose a scene or playlist. The current brightness stays in effect, even at zero. |
+| Start a show immediately | Choose a scene or playlist. Keep the current brightness or restore the last level if switched off. |
 | Change the whole installation to one colour | Use the colour picker. This replaces the running show. |
 | Adjust a DMX output | Use its own brightness slider. Only ports set to DMX Output appear. |
 | Freeze, blank or return to live input | Open the device’s maintenance actions or use a Flow. Blank stays blank until you select another source. |
 | Return brightness control to a live source | Use **Yield pixel brightness to live input**. This is separate from switching to Live Data. |
+
+In **Advanced settings**, each PixLite has its own switch-off fade (2 seconds), content V-fade (1 second) and colour fade (1 second). Set any fade to zero for an instant change. The V-fade applies to scene and playlist selection, Next and Previous. Saved playlist timings stay intact.
+
+If there is no saved brightness, Homey uses **Default brightness** (100%). Scene and playlist recall respect a live input holding brightness at zero unless you enable **Override live blackout on recall**. A Flow with an explicit brightness always uses that level, including 0%.
 
 Homey shows what’s playing, along with temperature and dropped frames when available. Only the A4-S Mk3 shows voltage, current in amps and per-port fuse status.
 

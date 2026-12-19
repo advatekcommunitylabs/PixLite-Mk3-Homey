@@ -1,0 +1,81 @@
+[
+  {
+    "id": "default_brightness",
+    "type": "number",
+    "label": {
+      "en": "Default brightness"
+    },
+    "value": 100,
+    "hint": {
+      "en": "Used when no previous brightness is saved."
+    },
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "units": {
+      "en": "%"
+    }
+  },
+  {
+    "id": "off_fade",
+    "type": "number",
+    "label": {
+      "en": "Switch-off fade"
+    },
+    "value": 2,
+    "hint": {
+      "en": "Fade pixel brightness to zero. Set to 0 for instant Off."
+    },
+    "min": 0,
+    "max": 60,
+    "step": 0.1,
+    "units": {
+      "en": "s"
+    }
+  },
+  {
+    "id": "content_fade",
+    "type": "number",
+    "label": {
+      "en": "Content V-fade"
+    },
+    "value": 1,
+    "hint": {
+      "en": "Fade through black on scene or playlist recall, Next and Previous."
+    },
+    "min": 0,
+    "max": 60,
+    "step": 0.1,
+    "units": {
+      "en": "s"
+    }
+  },
+  {
+    "id": "colour_fade",
+    "type": "number",
+    "label": {
+      "en": "Colour fade"
+    },
+    "value": 1,
+    "hint": {
+      "en": "Transition between solid colours. Set to 0 for immediate changes."
+    },
+    "min": 0,
+    "max": 60,
+    "step": 0.1,
+    "units": {
+      "en": "s"
+    }
+  },
+  {
+    "id": "override_blackout",
+    "type": "checkbox",
+    "label": {
+      "en": "Override live blackout on recall"
+    },
+    "value": false,
+    "hint": {
+      "en": "Restore brightness when live input holds the pixels at zero. Use the Yield pixel brightness to live input Flow to return control."
+    }
+  }
+]

@@ -18,7 +18,7 @@
         }
       ],
       "hint": {
-        "en": "Start the saved scene immediately at the current brightness, even if it is zero."
+        "en": "Start the saved scene at the current brightness. If switched off, restore the last brightness unless live input holds it at zero."
       }
     },
     {
@@ -73,7 +73,7 @@
         }
       ],
       "hint": {
-        "en": "Start the saved playlist immediately at the current brightness, even if it is zero."
+        "en": "Start the saved playlist at the current brightness. If switched off, restore the last brightness unless live input holds it at zero."
       }
     },
     {

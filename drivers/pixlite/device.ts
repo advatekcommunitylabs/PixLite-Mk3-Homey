@@ -1,13 +1,14 @@
 import Homey from 'homey';
 import { discover } from '../../lib/discovery';
 import {
+  MissingCard,
   PixLite,
   State,
   actions,
   active,
+  brightness,
   level,
   outputs,
-  playback,
   solid,
 } from '../../lib/pixlite';
 import { Connection, AccessError } from '../../lib/transport';
@@ -21,10 +22,13 @@ class Device extends Homey.Device {
   private stats: State = {};
   private values: Record<string, Reading> = {};
   private files: string[] = [];
+  private fileError = '';
   private pickerKey?: string;
   private lastConfig = 0;
   private lastStats = 0;
-  private lastLevel = 1;
+  private lastLevel?: number;
+  private fadeUntil = 0;
+
   private online?: boolean;
   private stopped = false;
   private needsRepair = false;
@@ -33,9 +37,33 @@ class Device extends Homey.Device {
   private scan = new AbortController();
   private sliders = new Set<string>();
 
+  private fade(id: 'content_fade' | 'off_fade' | 'colour_fade') {
+    const seconds = this.getSetting(id) ?? (id === 'off_fade' ? 2 : 1);
+    return Math.round(seconds * 1000);
+  }
+
+  private restoreLevel() {
+    return this.lastLevel ?? (this.getSetting('default_brightness') ?? 100) / 100;
+  }
+
+  private async remember(value: number | null, sampledAt = Date.now()) {
+    if (value && value !== this.lastLevel && sampledAt >= this.fadeUntil) {
+      await this.setStoreValue('lastLevel', value);
+      this.lastLevel = value;
+    }
+  }
+
+  private async markFade(duration: number) {
+    const until = duration ? Date.now() + duration : 0;
+    if (this.fadeUntil === until) return;
+    this.fadeUntil = until;
+    await this.setStoreValue('fadeUntil', until);
+  }
+
   async onInit() {
     this.api = new PixLite(this.getStoreValue('connection'));
-    this.lastLevel = this.getStoreValue('lastLevel') || 1;
+    this.lastLevel = this.getStoreValue('lastLevel') || undefined;
+    this.fadeUntil = this.getStoreValue('fadeUntil') || 0;
     this.registerMultipleCapabilityListener(
       ['onoff', 'dim', 'light_hue', 'light_saturation'],
       async (v) => this.control(() => this.light(v)),
@@ -123,13 +151,15 @@ class Device extends Homey.Device {
   private async refresh(force = false) {
     const now = Date.now();
     this.dev = await this.api.identity();
-    if (force || now - this.lastConfig >= 60000) {
+    const reload = force || now - this.lastConfig >= 60000;
+    if (reload) {
       this.config = await this.api.config();
       this.lastConfig = now;
       this.lastStats = 0;
-      this.files = await this.api.files().catch(() => []);
     }
     const s = await this.api.status();
+    if (reload || this.fileError || s.store?.length !== this.status.store?.length)
+      await this.loadFiles(s);
     if (force || now - this.lastStats >= 10000) {
       this.stats = await this.api.statistics(this.config).catch(() => ({}));
       this.lastStats = now;
@@ -166,22 +196,39 @@ class Device extends Homey.Device {
     if (!initial && previous !== active(s))
       await this.trigger('file_changed', 'SHOWTime', active(s) || 'None');
     this.values = next;
-    const dim = next.dim.value;
-    if (typeof dim === 'number' && dim > 0 && dim !== this.lastLevel) {
-      this.lastLevel = dim;
-      await this.setStoreValue('lastLevel', dim);
-    }
+    // Only remember stable programmed brightness. Live input belongs to the desk.
+    await this.remember(brightness(s, {}), now);
     await this.connection(true);
   }
 
+  private async loadFiles(status: State) {
+    if (status.store?.length === 0) {
+      this.files = [];
+      this.fileError = 'No memory card';
+      return;
+    }
+    try {
+      this.files = await this.api.files();
+      this.fileError = '';
+    } catch (error) {
+      this.files = [];
+      this.fileError = error instanceof MissingCard ? error.message : 'Unable to load content';
+    }
+  }
+
   private async pickers() {
-    const key = JSON.stringify(this.files);
+    const key = JSON.stringify([this.fileError, this.files]);
     for (const type of ['scene', 'playlist']) {
       const id = 'show_' + type;
       const items = this.fileChoices(type);
       if (key !== this.pickerKey) {
         const values = [
-          { id: 'none', title: { en: items.length ? 'Select file' : 'No files' } },
+          {
+            id: 'none',
+            title: {
+              en: this.fileError || (items.length ? 'Select file' : 'No ' + type + 's available'),
+            },
+          },
           ...items.map((item, i) => ({
             id: item.id,
             title: { en: i + 1 + '. ' + item.name.slice(0, 26) },
@@ -248,14 +295,22 @@ class Device extends Homey.Device {
           v.light_saturation ?? this.getCapabilityValue('light_saturation') ?? 1,
           this.config.pix.colorType,
           previous,
+          this.fade('colour_fade'),
         ),
       );
     }
     // Off and dim only change intensity, even during Blank.
-    if (v.onoff === false) commands.push(level(0));
-    else if (v.dim !== undefined) commands.push(level(v.dim));
-    else if (v.onoff === true) commands.push(level(this.lastLevel));
+    const off = v.onoff === false;
+    const duration = off ? this.fade('off_fade') : 0;
+    if (off) {
+      await this.remember(brightness(this.status, {}));
+      commands.push(level(0, 'Pix', duration));
+    } else if (v.dim !== undefined) commands.push(level(v.dim));
+    else if (v.onoff === true) commands.push(level(this.restoreLevel()));
     await this.api.run(commands);
+    if (off || v.dim !== undefined || v.onoff === true) {
+      await this.markFade(duration);
+    }
   }
 
   async flow(id: string, args: State) {
@@ -278,12 +333,18 @@ class Device extends Homey.Device {
     }
     await this.control(async () => {
       if (id.startsWith('play_')) {
-        this.files = await this.api.files();
+        await this.loadFiles(this.status);
+        if (this.fileError) throw Error(this.fileError);
         if (!this.fileChoices(id).some((f) => f.id === args.file.id))
           throw Error('File missing. Check the microSD card.');
-        await this.api.run(
-          playback(args.file.id, id.endsWith('_level') ? args.level / 100 : undefined),
-        );
+        await this.api.recall(args.file.id, this.status, {
+          fadeMs: this.fade('content_fade'),
+          restore: this.restoreLevel(),
+          override: this.getSetting('override_blackout') === true,
+          amount: id.endsWith('_level') ? args.level / 100 : undefined,
+          fadingOff: Date.now() < this.fadeUntil,
+        });
+        await this.markFade(0);
       } else if (id === 'dmx') {
         const n = Number(args.port.id);
         if (!outputs(this.dev, this.config).includes(n))
@@ -294,7 +355,12 @@ class Device extends Homey.Device {
           throw Error('Start a playlist first.');
         if (['pause', 'resume'].includes(id) && !active(this.status))
           throw Error('Start a scene or playlist first.');
-        await this.api.run([actions[id]]);
+        const command = actions[id];
+        if (id === 'next' || id === 'previous') {
+          await this.api.run([
+            { ...command, params: { ...command.params, fadeMs: this.fade('content_fade') } },
+          ]);
+        } else await this.api.run([command]);
       }
     });
     return true;

@@ -271,3 +271,68 @@ test('stale or unconfirmed intensity blocks recall at zero', async () => {
   await assert.rejects(client.run(playback('Garden.scn', 0)), /Mute/);
   assert.ok(!calls.includes('modePlayback'));
 });
+const recallOptions = { fadeMs: 1000, restore: 0.6, override: false };
+function intensity(progPri: string, fc: number) {
+  return { ...scene, outInt: [{ out: 'Pix', progPri, fc: [0, fc] }] };
+}
+
+test('native fade parameters leave explicit mute and DMX instant', () => {
+  assert.deepEqual(level(0, 'Pix', 2000).params.item, [
+    { out: 'Pix', op: 'HiSet', fc: 0, durMs: 2000 },
+  ]);
+  assert.equal(solid(0, 1, 'RGB', [], 750).params.fadeMs, 750);
+  const [mute, play] = playback('Garden.scn', 0, 1000);
+  assert.deepEqual(mute, level(0));
+  assert.equal(play.params.fadeMs, 1000);
+  assert.deepEqual(level(1, 'Aux:2').params.item, [
+    { out: 'Aux:2', op: 'HiSet', fc: 255, durMs: 0 },
+  ]);
+});
+
+test('restore only after confirming the file and unchanged mute priority', async () => {
+  const before = intensity('Hi', 0);
+  for (const after of [before, intensity('Hi', 25), intensity('Lo', 0), scene]) {
+    const { client, calls } = mock({ statusRead: { result: { status: after } } });
+    await client.recall('Garden.scn', before, recallOptions);
+    assert.equal(calls.includes('progInt'), after === before);
+    if (after === before) assert.ok(calls.indexOf('statusRead') < calls.indexOf('progInt'));
+  }
+  const { client, calls } = mock();
+  await assert.rejects(client.recall('Other.scn', before, recallOptions), /confirmed/);
+  assert.ok(!calls.includes('progInt'));
+});
+
+test('a live blackout requires explicit override or a Flow level', async () => {
+  const before = intensity('Lo', 0);
+  for (const override of [false, true]) {
+    for (const liveIntAv of [true, false, undefined]) {
+      const { client, calls } = mock({
+        statusRead: { result: { status: before } },
+        statisticRead: { result: { statistic: { pixData: { liveIntAv } } } },
+      });
+      await client.recall('Garden.scn', before, { ...recallOptions, override });
+      assert.equal(
+        calls.includes('progInt'),
+        liveIntAv === false || (liveIntAv === true && override),
+      );
+    }
+  }
+  const { client, calls } = mock();
+  await client.recall('Garden.scn', before, { ...recallOptions, amount: 0.4 });
+  assert.ok(calls.includes('progInt'));
+});
+
+test('recall during switch-off finishes muting before starting the new scene', async () => {
+  const { client, calls } = mock({ statusRead: { result: { status: intensity('Hi', 0) } } });
+  await client.recall('Garden.scn', intensity('Hi', 70), { ...recallOptions, fadingOff: true });
+  assert.deepEqual(
+    calls.filter((c) => c === 'modePlayback' || c === 'progInt'),
+    ['progInt', 'modePlayback', 'progInt'],
+  );
+});
+
+test('a missing card, unreadable response and empty card are distinct', async () => {
+  await assert.rejects(mock({ fileList: { err: { code: 14 } } }).client.files(), /No memory card/);
+  await assert.rejects(mock().client.files(), /unavailable/);
+  assert.deepEqual(await mock({ fileList: { result: { files: [] } } }).client.files(), []);
+});
