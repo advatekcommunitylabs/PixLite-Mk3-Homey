@@ -4,7 +4,17 @@ import { Connection, exchange, AccessError } from './transport';
 export type Command = { req: string; params: Record<string, unknown> };
 export type State = Record<string, any>;
 export function isA4S(dev: State) {
-  return /^(?:PixLite\s+)?A4-S(?:\s+Mk3)?$/i.test(dev.prodName?.trim() ?? '');
+  return (
+    typeof dev.prodName === 'string' &&
+    /^(?:PixLite\s+)?A4-S(?:\s+Mk3)?$/i.test(dev.prodName.trim())
+  );
+}
+
+// outInt lists every port, including disabled ports and DMX inputs.
+export function outputs(dev: State, config: State): number[] {
+  const modes = config.auxPort?.mode;
+  if (!Number.isInteger(dev.auxPorts) || dev.auxPorts <= 0 || !Array.isArray(modes)) return [];
+  return modes.slice(0, dev.auxPorts).flatMap((mode, i) => (mode === 'DMX512Out' ? [i + 1] : []));
 }
 export const modes = {
   live: 'Live Data',
@@ -36,7 +46,11 @@ export function brightness(s: State, stats: State, out = 'Pix') {
   const target = s.outInt?.find((t: State) => t.out === out);
   const live =
     out === 'Pix' ? stats.pixData?.liveIntAv : stats.auxData?.liveIntAv?.[Number(out.slice(4)) - 1];
-  if (!target || (target.progPri !== 'Hi' && typeof live !== 'boolean')) return null;
+  if (
+    !Array.isArray(target?.fc) ||
+    (target.progPri !== 'Hi' && (target.progPri !== 'Lo' || typeof live !== 'boolean'))
+  )
+    return null;
   const fc = target.fc?.[target.progPri === 'Lo' && live ? 0 : 1];
   return Number.isInteger(fc) && fc >= 0 && fc <= 255 ? fc / 255 : null;
 }
@@ -100,8 +114,7 @@ export function validateVersion(v: State, c: Connection) {
 
 export class PixLite {
   private id = 0;
-  private hasAux = false;
-  private hasPowerStats = false;
+  private dev: State = {};
   constructor(
     public connection: Connection,
     private send = exchange,
@@ -137,13 +150,12 @@ export class PixLite {
     const dev = (await this.request('constantRead', { path: ['dev'] }))?.constant?.dev;
     if (typeof dev?.macAddr !== 'string' || dev.macAddr.toUpperCase() !== this.connection.mac)
       throw Error('Controller identity changed. Check the MAC address.');
-    this.hasAux = dev.auxPorts > 0;
-    this.hasPowerStats = isA4S(dev) && (dev.pwrOut === true || dev.pwrPixVolts === true);
+    this.dev = dev;
     return dev;
   }
   async config() {
     const result = await this.request('configRead', {
-      path: this.hasAux ? ['pix.colorType', 'auxPort.mode'] : ['pix.colorType'],
+      path: this.dev.auxPorts > 0 ? ['pix.colorType', 'auxPort.mode'] : ['pix.colorType'],
     });
     if (!result?.config?.pix) throw Error('Missing PixLite configuration.');
     return result.config;
@@ -153,14 +165,15 @@ export class PixLite {
     if (!s || !Object.hasOwn(modes, s.mode)) throw Error('Invalid controller state.');
     return s;
   }
-  async statistics() {
+  async statistics(config: State = {}) {
+    const power = isA4S(this.dev) && (this.dev.pwrOut === true || this.dev.pwrPixVolts === true);
     const data = (
       await this.request('statisticRead', {
         path: [
           'dev',
           'pixData',
-          ...(this.hasPowerStats ? ['pixPwrOuts'] : []),
-          ...(this.hasAux ? ['auxData'] : []),
+          ...(power ? ['pixPwrOuts'] : []),
+          ...(outputs(this.dev, config).length ? ['auxData'] : []),
         ],
       })
     )?.statistic;

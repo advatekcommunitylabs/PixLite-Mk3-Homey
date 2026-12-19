@@ -1,8 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MK3, parseReply, query } from '../lib/discovery';
-import { active, level, playback, actions, PixLite, solid, validateVersion } from '../lib/pixlite';
-import { outputs, readings, change, readingLabel } from '../lib/readings';
+import {
+  active,
+  outputs,
+  level,
+  playback,
+  actions,
+  PixLite,
+  solid,
+  validateVersion,
+} from '../lib/pixlite';
+import { readings, change, readingLabel } from '../lib/readings';
 import { exchange } from '../lib/transport';
 
 test('Flow choices describe the reading and its units', () => {
@@ -91,9 +100,10 @@ test('solid colour preserves extra channels and does not set brightness', () => 
   assert.throws(() => solid(0, 1, 'unknown'));
 });
 test('power, DMX and live intensity follow hardware capabilities', () => {
-  const cfg = { auxPort: { mode: ['DMX512In', 'DMX512Out', 'Disabled'] } };
+  const cfg = { auxPort: { mode: ['DMX512In', 'DMX512Out', 'Off'] } };
   const dev = {
     prodName: 'PixLite A4-S Mk3',
+    auxPorts: 3,
     pixPorts: 2,
     pwrBanksIn: 1,
     pwrOut: true,
@@ -112,7 +122,7 @@ test('power, DMX and live intensity follow hardware capabilities', () => {
     pixPwrOuts: { stat: ['Inactv', 'OvrCur'], current: [0, 1200] },
   };
   const data = readings(dev, cfg, status, stats);
-  assert.deepEqual(outputs(cfg), [2]);
+  assert.deepEqual(outputs(dev, cfg), [2]);
   assert.equal(data.dim.value, 0.2);
   assert.equal(data['aux_level.2'].value, 80);
   assert.equal(data['aux_level.1'], undefined);
@@ -147,9 +157,9 @@ test('voltage, current and fuse readings are exclusive to A4-S even with unexpec
   assert.equal(data['measure_voltage.pixel2'], undefined);
 });
 
-test('only the A4-S requests pixel power statistics', async () => {
+test('model and port mode gate statistics requests and DMX readings', async () => {
   for (const model of ['A4-S', 'E4-S', 'E16-S', 'T8-S', 'T16X-S', 'Unknown']) {
-    const dev = { prodName: 'PixLite ' + model + ' Mk3', macAddr: mac, pwrOut: true };
+    const dev = { prodName: 'PixLite ' + model + ' Mk3', macAddr: mac, auxPorts: 1, pwrOut: true };
     let paths: string[] = [];
     const client = new PixLite(connection, async (_, body) => {
       if (!body) return { resp: 'version', result: version };
@@ -157,13 +167,46 @@ test('only the A4-S requests pixel power statistics', async () => {
       return { resp: body.req, id: body.id, result: { constant: { dev }, statistic: { dev: {} } } };
     });
     await client.identity();
-    await client.statistics();
-    assert.equal(paths.includes('pixPwrOuts'), model === 'A4-S');
+    for (const mode of ['Off', 'DMX512In', 'DMX512Out']) {
+      const config = { auxPort: { mode: [mode, 'DMX512Out'] } };
+      const enabled = mode === 'DMX512Out';
+      await client.statistics(config);
+      assert.equal(paths.includes('pixPwrOuts'), model === 'A4-S');
+      assert.equal(paths.includes('auxData'), enabled);
+      assert.deepEqual(outputs(dev, config), enabled ? [1] : []);
+      assert.deepEqual(outputs({ ...dev, auxPorts: 0 }, config), []);
+      const status = { outInt: [{ out: 'Aux:1', progPri: 'Hi', fc: [0, 0] }] };
+      const stats = { auxData: { overrun: [0], overrunDrop: [0] } };
+      const data = readings(dev, config, status, stats);
+      for (const id of ['aux_level.1', 'frame_drops.1', 'frame_overruns.1'])
+        assert.equal(data[id]?.value, enabled ? 0 : undefined);
+      const outage = readings({ ...dev, pixPorts: 4 }, config, {}, {}, [
+        'frame_drops.1',
+        'port_fuse.pixel1',
+      ]);
+      assert.equal(outage['frame_drops.1']?.value, enabled ? null : undefined);
+      assert.equal(outage['port_fuse.pixel1']?.value, model === 'A4-S' ? null : undefined);
+    }
   }
 });
 
+test('missing storage and unresolved live priority never imply no card or zero brightness', () => {
+  const status = { outInt: [{ out: 'Pix', progPri: 'Lo', fc: [0, 255] }] };
+  const data = readings({}, {}, status, {});
+  assert.equal(data.show_storage.value, null);
+  assert.equal(data.dim.value, null);
+  assert.equal(data.onoff.value, null);
+  assert.equal(readings({}, {}, { store: [] }, {}).show_storage.value, 'No card');
+});
+
 test('optional sensors require real samples, including DMX counters', () => {
-  const dev = { prodName: 'PixLite A4-S Mk3', pwrOut: true, pixPorts: 4, pwrBanksIn: 1 };
+  const dev = {
+    prodName: 'PixLite A4-S Mk3',
+    auxPorts: 1,
+    pwrOut: true,
+    pixPorts: 4,
+    pwrBanksIn: 1,
+  };
   const config = { auxPort: { mode: ['DMX512Out'] } };
   const data = readings(dev, config, scene, {
     dev: { bankVolt: null },

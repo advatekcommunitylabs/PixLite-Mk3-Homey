@@ -1,8 +1,17 @@
 import Homey from 'homey';
 import { discover } from '../../lib/discovery';
-import { PixLite, State, actions, active, level, playback, solid } from '../../lib/pixlite';
+import {
+  PixLite,
+  State,
+  actions,
+  active,
+  level,
+  outputs,
+  playback,
+  solid,
+} from '../../lib/pixlite';
 import { Connection, AccessError } from '../../lib/transport';
-import { change, isSensor, outputs, readings, readingLabel, Reading } from '../../lib/readings';
+import { change, isSensor, readings, readingLabel, Reading } from '../../lib/readings';
 
 class Device extends Homey.Device {
   private api!: PixLite;
@@ -117,24 +126,23 @@ class Device extends Homey.Device {
     if (force || now - this.lastConfig >= 60000) {
       this.config = await this.api.config();
       this.lastConfig = now;
+      this.lastStats = 0;
       this.files = await this.api.files().catch(() => []);
     }
     const s = await this.api.status();
     if (force || now - this.lastStats >= 10000) {
-      this.stats = await this.api.statistics().catch(() => ({}));
+      this.stats = await this.api.statistics(this.config).catch(() => ({}));
       this.lastStats = now;
     }
-    const next = readings(this.dev, this.config, s, this.stats);
+    const capabilities = this.getCapabilities();
+    const next = readings(this.dev, this.config, s, this.stats, this.stats.dev ? [] : capabilities);
     const previous = active(this.status);
     const initial = this.online !== true;
     this.status = s;
     await this.pickers();
-    for (const id of this.getCapabilities()) {
+    for (const id of capabilities) {
       if (id in next) continue;
-      if (isSensor(id) && !this.stats.dev) {
-        // A failed statistics request is not a hardware change. Keep existing Flow bindings.
-        if (this.getCapabilityValue(id) != null) await this.setCapabilityValue(id, null);
-      } else if (id.startsWith('aux_level.') || isSensor(id)) {
+      if (id.startsWith('aux_level.') || isSensor(id)) {
         await this.removeCapability(id);
         this.sliders.delete(id);
       }
@@ -196,7 +204,7 @@ class Device extends Homey.Device {
   }
   choices(id: string, query: string) {
     const options = id.endsWith('dmx')
-      ? outputs(this.config).map((n) => ({ id: String(n), name: 'DMX ' + n }))
+      ? outputs(this.dev, this.config).map((n) => ({ id: String(n), name: 'DMX ' + n }))
       : id === 'reading'
         ? Object.entries(this.values)
             .filter(([, r]) => typeof r.value === 'number')
@@ -209,7 +217,7 @@ class Device extends Homey.Device {
     await this.queue(async () => {
       if (!this.online) throw Error('PixLite is offline.');
       try {
-        await this.api.identity();
+        this.dev = await this.api.identity();
         this.config = await this.api.config();
         this.status = await this.api.status();
         if (this.status.mode === 'record') throw Error('Recording in progress.');
@@ -261,7 +269,7 @@ class Device extends Homey.Device {
       case 'fault':
         return this.status.status === 'Error' || !!this.status.state?.err;
       case 'has_dmx':
-        return outputs(this.config).includes(Number(args.port.id));
+        return outputs(this.dev, this.config).includes(Number(args.port.id));
       case 'reading': {
         const v = this.values[args.metric.id]?.value;
         if (typeof v !== 'number') throw Error('Reading unavailable.');
@@ -278,7 +286,8 @@ class Device extends Homey.Device {
         );
       } else if (id === 'dmx') {
         const n = Number(args.port.id);
-        if (!outputs(this.config).includes(n)) throw Error('This port is no longer a DMX output.');
+        if (!outputs(this.dev, this.config).includes(n))
+          throw Error('This port is no longer a DMX output.');
         await this.api.run([level(args.level / 100, 'Aux:' + n)]);
       } else {
         if (['previous', 'next'].includes(id) && !/\.pl$/i.test(active(this.status)))

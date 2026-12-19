@@ -1,4 +1,4 @@
-import { State, active, brightness, isA4S, modes } from './pixlite';
+import { State, active, brightness, isA4S, modes, outputs } from './pixlite';
 export type Reading = { value: string | number | boolean | null; title?: string };
 
 export function isSensor(id: string) {
@@ -29,16 +29,17 @@ export function readingLabel(id: string, title?: string) {
   return labels[id] ?? (title ?? 'Output') + (unit[id.split('.')[0]] ?? '');
 }
 
-export function outputs(config: State): number[] {
-  return (config.auxPort?.mode ?? []).flatMap((mode: string, i: number) =>
-    mode === 'DMX512Out' ? [i + 1] : [],
-  );
-}
-
-export function readings(dev: State, config: State, status: State, stats: State) {
+export function readings(
+  dev: State,
+  config: State,
+  status: State,
+  stats: State,
+  retain: string[] = [],
+) {
   const result: Record<string, Reading> = {};
   const add = (id: string, value: Reading['value'], title?: string) => {
-    if (value == null && isSensor(id)) return;
+    // A failed poll can clear a supported sensor without breaking its Flow bindings.
+    if (value == null && isSensor(id) && !retain.includes(id)) return;
     result[id] = { value: value ?? null, title };
   };
   const number = (v: unknown, divisor = 1) =>
@@ -59,14 +60,16 @@ export function readings(dev: State, config: State, status: State, stats: State)
   add('show_mode', mode);
   add('now_playing', file ? file + (status.state?.paus ? ' (paused)' : '') : 'None');
   add('show_health', status.state?.err ? 'Playback error' : status.status);
-  add('show_storage', status.store?.find((v: State) => v.typ === 'MicroSD')?.fs ?? 'No card');
+  const card = status.store?.find((v: State) => v.typ === 'MicroSD');
+  add('show_storage', card?.fs ?? (status.store?.length === 0 ? 'No card' : null));
   add('show_signal', number(stats.pixData?.inFrmRate));
   add('measure_temperature.cpu', number(stats.dev?.temp?.current));
   add('frame_overruns', number(stats.pixData?.overrun));
   add('frame_drops', number(stats.pixData?.overrunDrop));
-  for (const n of outputs(config)) {
+  for (const n of outputs(dev, config)) {
     const fc = brightness(status, stats, 'Aux:' + n);
-    add('aux_level.' + n, fc === null ? null : Math.round(fc * 100), 'DMX ' + n + ' brightness');
+    if (fc !== null || retain.includes('aux_level.' + n))
+      add('aux_level.' + n, fc === null ? null : Math.round(fc * 100), 'DMX ' + n + ' brightness');
     add('frame_drops.' + n, number(stats.auxData?.overrunDrop?.[n - 1]), 'DMX ' + n + ' drops');
     add('frame_overruns.' + n, number(stats.auxData?.overrun?.[n - 1]), 'DMX ' + n + ' overruns');
   }

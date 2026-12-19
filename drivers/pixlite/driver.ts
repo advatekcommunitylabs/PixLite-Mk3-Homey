@@ -3,6 +3,7 @@ import type PairSession from 'homey/lib/PairSession';
 import { createHash } from 'node:crypto';
 import { discover, deviceIcon } from '../../lib/discovery';
 import { actions, PixLite } from '../../lib/pixlite';
+import { readings, isSensor } from '../../lib/readings';
 import type { Connection } from '../../lib/transport';
 import type Device from './device';
 
@@ -82,13 +83,18 @@ class Driver extends Homey.Driver {
       };
       const client = new PixLite(connection);
       const info = await client.identity();
-      await client.status();
+      const status = await client.status();
       if (existing) {
         await existing.reconnect(connection);
         return null;
       }
+      // Homey evaluates capability filters for Flow cards at pairing time.
+      const config = await client.config();
+      const stats = await client.statistics(config).catch(() => ({}));
+      const sensors = Object.keys(readings(info, config, status, stats)).filter(isSensor);
       return {
         name: info.prodName,
+        capabilities: [...this.manifest.capabilities, ...sensors],
         icon: deviceIcon(info.prodName, input.icon),
         data: { id: mac },
         store: { connection },
