@@ -1,62 +1,67 @@
-# Control pixel LEDs with Homey Pro and Advatek PixLite Mk3
+# Advatek PixLite® Mk3 for Homey Pro
 
-![Recall pixel LED scenes with Homey Pro.](docs/pixlite.png)
+![Control pixel LEDs with Homey Pro and Advatek PixLite Mk3](docs/pixlite.png)
 
-Use Homey Pro to start a scene or playlist, adjust brightness or automate your pixel LEDs with a Flow. One PixLite Mk3 is enough to run a show.
+Start a garden light show at sunset, dim it later and let it fade out at midnight. Homey Pro sets the timing. Your PixLite plays the scene locally, so your computer can stay off.
 
-> **Development preview.** Testing on Homey Pro is pending. Athom has not certified this app. It is not available in the Homey App Store.
-
-## Example with one PixLite
-
-![Play the Garden scene at 70% at sunset, dim to 35% at 9:30 pm and turn the lights off at midnight.](docs/flow.png)
-
-Create three Homey Flows with a time or sunset trigger. For the first, choose **Play a scene at brightness** and select your saved scene and starting level. Use **Dim** and **Turn off** for the other two. Both leave playback running.
-
-## Example with two PixLites
-
-Keep a garden playlist running while a movie starts in the home cinema. Each PixLite plays one scene or playlist at a time, so use a second controller for the cinema scene. Add each controller to its own room in Homey to control the two shows independently.
-
-## Create your scenes
-
-1. Insert a microSD card into your PixLite. You can pair and adjust brightness and colour without a card.
-2. Create a scene in Advatek's free [SHOWTime Studio](https://www.advateklighting.com/tools/showtime-studio) and upload it to your PixLite. Already use another lighting app? Open [SHOWTime](https://www.advateklighting.com/software/showtime) in the PixLite web interface to record its effects.
-3. Save the scene to the card. To play several scenes in sequence, create a playlist in SHOWTime.
-4. Open your PixLite in Homey and select a saved scene or playlist to start playback.
+> **Developer preview.** [Run the preview](#run-the-preview) on Homey Pro using the Homey CLI. The app isn’t available in the Homey App Store.
 
 ## What you need
 
-- Homey Pro running Homey 12.9.0 or later and a PixLite Mk3 on the same local network.
-- PixLite firmware 4.0.0 or later with API v1.10. Available readings depend on the model.
-- A microSD card in each controller for saved shows.
+- **Homey Pro** running Homey 12.9.0 or later, on the same network as your controller.
+- **[PixLite® Mk3](https://www.advateklighting.com/pixlite-product-comparison)** with firmware 4.0.0 or later and API v1.10. Designed for all five models. We’ve tested development builds on the A4-S and E16-S. The E4-S, T8-S and T16X-S still need hardware testing.
+- **An industrial microSD card** for saved scenes and playlists. You can pair, dim and set a solid colour without a card.
 
-## Connect and control
+## Play your first scene
 
-Once the preview is running, add **Advatek PixLite → PixLite Mk3** in Homey. Choose the discovered controller, compare its MAC address with the label and use Operator for lighting or Administrator for additional maintenance controls. Leave the password blank unless you set one for that account on the PixLite. Homey checks the controller over HTTPS and reuses one secure WebSocket for commands and monitoring. Passwords require a secure connection. Use plain HTTP only for a passwordless controller on a trusted network.
+1. **Create or record.** Insert the card in your PixLite. Design an effect in Advatek’s free [SHOWTime™ Studio](https://www.advateklighting.com/tools/showtime-studio) and upload it to your PixLite. If you already use lighting software, record its output with [SHOWTime™](https://www.advateklighting.com/software/showtime) in the PixLite web interface. Save your scene to the card.
+2. **Connect.** With the preview running, add **Advatek PixLite → PixLite Mk3** in Homey. Match the MAC address to the controller label. Choose **Operator** for lighting control. Only enter a password if you set one. Passwords require HTTPS.
+3. **Play.** Open the light in Homey and select a name under **Scenes and playlists**. Scenes appear first. For a sequence, create a playlist in SHOWTime and select it from the same list.
 
-| To do this | Use |
-| --- | --- |
-| Start a show immediately | Open the picker and choose a scene. Playlists appear below the scenes, marked **Playlist**. Playback keeps the current brightness or restores the last level when off. |
-| Change the whole installation to one colour | Use the colour picker. This replaces the running show. |
-| Adjust a DMX output | Use its own brightness slider. Only ports set to DMX Output appear. |
-| Freeze, blank or return to live input | Open the device’s maintenance actions or use a Flow. Blank stays blank until you select another source. |
-| Find a controller | In Maintenance, choose **Identify PixLite** to flash its status LED for 10 seconds. This stops Identify on other PixLites on the subnet. |
-| Show or hide the controller LEDs | Use the indicator buttons in Maintenance. They affect the status and Ethernet link LEDs without changing pixel output. |
-| Return brightness control to a live source | Use **Yield pixel brightness to live input**. This is separate from switching to Live Data. |
+## Automate an evening
 
-Identify and indicator buttons require Administrator access. Use **Repair** to change accounts. Homey applies LED changes without saving the controller configuration. A restart restores the last saved settings.
+![Sunset, play Garden at 70%. At 9:30 pm, dim to 35%. At midnight, turn the lights off.](docs/flow.png)
 
-In **Advanced settings**, each PixLite has its own switch-off fade (2 seconds), content V-fade (1 second) and colour fade (1 second). Set any fade to zero for an instant change. The V-fade applies to scene and playlist selection, Next and Previous. Saved playlist timings stay intact.
+Create three Homey Flows using **Play a scene at brightness**, **Dim** and **Turn off**. Replace *Garden* with your scene name, or use **Play a playlist at brightness** for a sequence.
 
-If there is no saved brightness, Homey uses **Default brightness** (100%). Scene and playlist recall respect a live input holding brightness at zero unless you enable **Override live blackout on recall**. A Flow with an explicit brightness always uses that level, including 0%.
-
-Homey shows what’s playing, along with temperature and dropped frames when available. The A4-S Mk3 also shows supply voltage, fuse status and current per output. Total output current sums all four outputs and excludes separately powered LEDs.
-
-Homey timestamps show when values changed. Use **Pixel output power status changed** in a Flow and check for **Overcurrent trip** to send a fuse alert. Frame counters are cumulative. Use the Flow triggers for new overruns or drops to detect recent problems.
+**Two rooms at once?** Each PixLite plays one scene or playlist at a time. Add a second PixLite to the same Homey Pro to start a cinema scene while the garden playlist keeps running.
 
 <details>
-<summary>Run the preview or contribute</summary>
+<summary>Brightness, colour and fades</summary>
 
-Use Node.js 22.12+ and the [Homey CLI](https://apps.developer.homey.app/the-basics/getting-started/homey-cli). From the repository root, run
+- Recall keeps the current brightness or restores the last level when off. If there’s no saved level, **Default brightness** starts at 100%.
+- A live blackout takes priority unless you enable **Override live blackout on recall** or specify a brightness in a Flow.
+- Dimming keeps playback running. Choosing a solid colour replaces the show. Only DMX ports configured as outputs have separate brightness sliders.
+- In **Advanced settings**, switch-off defaults to 2 seconds. Solid colours fade directly over 1 second. Scene and playlist changes fade through black over 1 second, including Next and Previous. Set a fade to zero for an instant change.
+
+</details>
+
+<details>
+<summary>Monitoring and fault alerts</summary>
+
+Check what’s playing, controller status, temperature and frame counters where available. Timestamps show when a value changed. Use **Overrun count increased** or **Dropped frame count increased** in a Flow to catch new problems.
+
+The **A4-S** also reports voltage, current and fuse status. Its total current excludes separately powered LEDs. For a fuse alert, start a Flow with **Pixel output power status changed**, check whether **New value** equals **Overcurrent trip**, then send a notification.
+
+</details>
+
+<details>
+<summary>Live input and maintenance</summary>
+
+Use **Return to Live Data**, **Freeze outputs** or **Blank outputs** from Maintenance or a Flow. After blanking, select a source to resume. To let the live source set brightness too, use **Yield pixel brightness to live input**.
+
+Use **Repair** to switch to **Administrator** for **Identify PixLite** and the indicator LED controls. Indicator changes leave pixel output alone and revert to the saved configuration on restart.
+
+</details>
+
+## Run the preview
+
+The public preview is **0.1.0**. A simpler setup, a shared pixel-grid icon and extra Insights charts are in local testing. These charts cover brightness, frame rate, new overruns and dropped frames, plus estimated LED power on the A4-S.
+
+<details>
+<summary>Developer setup and tests</summary>
+
+Tested with [Node.js 24](https://nodejs.org/) and [Homey CLI](https://apps.developer.homey.app/the-basics/getting-started/homey-cli) 4.6.4. From the repository root, run
 
 ```sh
 npm ci
@@ -64,19 +69,26 @@ npm run setup
 npm run check
 npm test
 homey app validate --level verified
+```
+
+Sign in, select your test Homey Pro and run the app directly on it for local discovery.
+
+```sh
+homey login
+homey select
 homey app run --remote
 ```
 
-Remote mode runs discovery on the Homey Pro itself. For a first test, pair one controller and recall a known scene on a test installation. Check the filename and brightness separately. If discovery fails, check multicast access before trying manual entry.
+If discovery misses your controller, enter its IPv4 and MAC addresses manually. For a first test, recall a known scene and check its name and brightness.
 
-Edit the manifests in `.homeycompose/` and `drivers/pixlite/`. Follow **Play a scene** from [the device handler](drivers/pixlite/device.ts) to [the playback request](lib/pixlite.ts) and [its tests](test/pixlite.test.ts).
+To contribute, follow **Play a scene** from the [Flow cards](drivers/pixlite/driver.flow.compose.json) through the [device handler](drivers/pixlite/device.ts) to the [PixLite client](lib/pixlite.ts) and [tests](test/pixlite.test.ts).
 
 </details>
 
-[Report an issue](https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey/issues) with your model, firmware and Homey version. Leave out passwords, network addresses and device identifiers.
+[Report an issue](https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey/issues) with your controller model, firmware and Homey version. Leave out passwords, network addresses and device identifiers.
 
-## Licence
+## Licence and trademarks
 
-The app source code is licensed under [Apache 2.0](LICENSE). Artwork, icons, product renders and trademarks are excluded. The sensor icons are [Material Design Icons](https://github.com/Templarian/MaterialDesign) by Pictogrammers, distributed under Apache 2.0.
+The app code is licensed under [Apache 2.0](LICENSE). Artwork, icons, product renders and trademarks are excluded from that grant. The sensor icons are [Material Design Icons by Pictogrammers](https://github.com/Templarian/MaterialDesign), distributed under Apache 2.0.
 
-The [PixLite® A4-S Mk3](https://www.advateklighting.com/en-us/products/a4-s-mk3) render and Advatek marks belong to Advatek Lighting. Homey and the Homey logo belong to Athom B.V. Use of the logo identifies the intended platform and does not imply endorsement.
+PixLite and the Advatek marks belong to [Advatek Lighting](https://www.advateklighting.com/). Homey and the Homey logo belong to Athom B.V. Their use identifies the intended platform and does not imply endorsement or certification.
