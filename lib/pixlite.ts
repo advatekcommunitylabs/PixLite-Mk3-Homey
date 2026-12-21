@@ -5,11 +5,15 @@ import { Connection, exchange, AccessError, SecureSession } from './transport';
 
 export type Command = { req: string; params: Record<string, unknown> };
 export type State = Record<string, any>;
+
+// Firmware can report a short model code or the full product name.
+export function modelCode(dev: State) {
+  if (typeof dev.prodName !== 'string') return;
+  return /^(?:PixLite\s+)?([A-Z0-9-]+)(?:\s+Mk3)?$/i.exec(dev.prodName.trim())?.[1].toUpperCase();
+}
+
 export function isA4S(dev: State) {
-  return (
-    typeof dev.prodName === 'string' &&
-    /^(?:PixLite\s+)?A4-S(?:\s+Mk3)?$/i.test(dev.prodName.trim())
-  );
+  return modelCode(dev) === 'A4-S';
 }
 
 // outInt lists every port, including disabled ports and DMX inputs.
@@ -264,7 +268,7 @@ export class PixLite {
       if (!(result?.status?.identify > 0)) throw Error('Identify could not be confirmed.');
       return;
     }
-    const e16 = /^(?:PixLite\s+)?E16-S(?:\s+Mk3)?$/i.test(this.dev.prodName?.trim() ?? '');
+    const e16 = modelCode(this.dev) === 'E16-S';
     const path = e16
       ? ['net', 'dev.nickname', 'dev.indsEn', 'dev.usrTags']
       : ['dev.indsEn', 'dev.nickname'];
