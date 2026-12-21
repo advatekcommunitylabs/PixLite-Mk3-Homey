@@ -66,6 +66,18 @@ test('statistics notifications never complete a pending command or survive recon
   assert.equal(session.statistics, undefined);
 });
 
+test('configuration changes invalidate the pixel format without increasing idle polling', async (t) => {
+  const session = await fixture(t, (ws, id) => {
+    if (id === 2) ws.send(JSON.stringify({ notify: 'configChange', params: { saved: false } }));
+    ws.send(JSON.stringify({ resp: 'configRead', id }));
+  });
+  assert.equal(session.configChanged, true);
+  for (const id of [1, 2, 3]) {
+    await session.request({ req: 'configRead', params: {}, id });
+    assert.equal(session.configChanged, id === 2);
+  }
+});
+
 test('file updates during a listing survive until the next listing', async (t) => {
   const session = await fixture(t, (ws, id) => {
     if (id === 1) ws.send(JSON.stringify({ notify: 'fileChange', id }));
