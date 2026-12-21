@@ -1,9 +1,10 @@
 {
   "type": "number",
   "title": {
-    "en": "Pixel input"
+    "en": "Pixel input frame rate"
   },
   "getable": true,
+  "insights": true,
   "icon": "/assets/sensors/show_signal.svg",
   "setable": false,
   "uiComponent": "sensor",

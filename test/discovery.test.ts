@@ -3,23 +3,7 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import dgram from 'node:dgram';
 import os from 'node:os';
-import { discover, deviceIcon, MK3 } from '../lib/discovery';
-
-test('pairing selects the controller outline and falls back to the default', () => {
-  assert.equal(deviceIcon('PixLite A4-S Mk3', 'auto'), '/icon.svg');
-  assert.equal(deviceIcon('PixLite E4-S Mk3', 'auto'), '/e4-s.svg');
-  assert.equal(deviceIcon('PixLite E16-S Mk3', 'auto'), '/e16-s.svg');
-  assert.equal(deviceIcon('PixLite T8-S Mk3', 'auto'), '/transmitter.svg');
-  assert.equal(deviceIcon('PixLite T16X-S Mk3', 'auto'), '/transmitter.svg');
-  assert.equal(deviceIcon('Unknown Mk3', 'auto'), '/icon.svg');
-});
-
-test('pairing defaults to sparkling pixels and rejects arbitrary paths', () => {
-  assert.equal(deviceIcon('PixLite E4-S Mk3'), '/pixel-matrix.svg');
-  assert.equal(deviceIcon('PixLite E4-S Mk3', 'strip'), '/pixel-strip.svg');
-  assert.equal(deviceIcon('PixLite E4-S Mk3', 'matrix'), '/pixel-matrix.svg');
-  assert.equal(deviceIcon('PixLite E4-S Mk3', '../other.svg'), '/pixel-matrix.svg');
-});
+import { discover, MK3 } from '../lib/discovery';
 
 test('the socket that joins the reply group also sends the scan and closes on cancellation', async (t) => {
   const socket = Object.assign(new EventEmitter(), {

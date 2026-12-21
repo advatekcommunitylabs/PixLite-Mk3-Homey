@@ -37,11 +37,11 @@
     "id": "content_fade",
     "type": "number",
     "label": {
-      "en": "Content V-fade"
+      "en": "Fade between scenes"
     },
     "value": 1,
     "hint": {
-      "en": "Fade through black on scene or playlist recall, Next and Previous."
+      "en": "Fade through black when changing scenes or playlists, including Next and Previous."
     },
     "min": 0,
     "max": 60,
@@ -76,6 +76,30 @@
     "value": false,
     "hint": {
       "en": "Restore brightness when live input holds the pixels at zero. Use the Yield pixel brightness to live input Flow to return control."
+    }
+  },
+  {
+    "id": "show_diagnostics",
+    "type": "checkbox",
+    "label": { "en": "Show detailed readings" },
+    "value": true,
+    "hint": {
+      "en": "Show frame rates, faults, microSD and output details. Insights and Flows stay active. For a new device, select Today in Insights."
+    }
+  },
+  {
+    "id": "power_note",
+    "type": "label",
+    "label": { "en": "Power estimate" },
+    "value": ""
+  },
+  {
+    "id": "indicator_leds",
+    "type": "checkbox",
+    "label": { "en": "Enable indicator LEDs" },
+    "value": true,
+    "hint": {
+      "en": "Go back and tap ✓ in Advanced Settings to save the status and Ethernet LEDs on PixLite. Requires Administrator access and no unsaved controller changes."
     }
   },
   {

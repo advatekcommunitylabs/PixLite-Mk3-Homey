@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Pixel brightness"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "insights": true,
+  "icon": "/assets/sensors/brightness.svg",
+  "chartType": "stepLine",
+  "min": 0,
+  "units": {
+    "en": "%"
+  },
+  "max": 100
+}

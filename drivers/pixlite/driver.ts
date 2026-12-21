@@ -1,8 +1,9 @@
 import Homey from 'homey';
 import type PairSession from 'homey/lib/PairSession';
 import { createHash } from 'node:crypto';
-import { discover, deviceIcon } from '../../lib/discovery';
-import { actions, PixLite } from '../../lib/pixlite';
+import { controls } from '../../lib/white';
+import { discover } from '../../lib/discovery';
+import { actions, adminActions, PixLite } from '../../lib/pixlite';
 import { readings, isSensor } from '../../lib/readings';
 import type { Connection } from '../../lib/transport';
 import type Device from './device';
@@ -16,7 +17,9 @@ class Driver extends Homey.Driver {
       'play_playlist',
       'play_scene_level',
       'play_playlist_level',
+      'white_brightness',
       'dmx',
+      'yield_dmx',
       'is_mode',
       'playing',
       'online',
@@ -60,8 +63,8 @@ class Driver extends Homey.Driver {
 
   private setup(session: PairSession, existing?: Device) {
     const scan = new AbortController();
-    if (existing)
-      session.setHandler('account', async () => existing.getStoreValue('connection').user);
+    // Pair and Repair share the same view. Repair is locked to the original controller.
+    session.setHandler('account', async () => existing?.getStoreValue('connection').user ?? null);
     session.setHandler('disconnect', () => scan.abort());
     session.setHandler('scan', async () => {
       const results = await this.onPairListDevices(scan.signal);
@@ -94,18 +97,26 @@ class Driver extends Homey.Driver {
           return null;
         }
         // Homey evaluates capability filters for Flow cards at pairing time.
-        const config = await client.config();
+        const config = await client.config(true);
         const stats = await client.statistics(config).catch(() => ({}));
         const sensors = Object.keys(readings(info, config, status, stats)).filter(
           (id) => isSensor(id) || id === 'show_health' || id === 'show_storage',
         );
         return {
-          name: info.prodName,
+          name: config.dev?.nickname?.trim() || info.prodName,
+          ...(typeof config.dev?.indsEn === 'boolean' && {
+            settings: { indicator_leds: config.dev.indsEn },
+          }),
           capabilities: [
-            ...this.manifest.capabilities.filter((id) => !sensors.includes(id)),
+            ...this.manifest.capabilities.filter(
+              (id) =>
+                !sensors.includes(id) &&
+                (connection.user === 'admin' ||
+                  !adminActions.some((action) => id === 'button.' + action)),
+            ),
+            ...controls(config.pix.colorType, 'independent'),
             ...sensors,
           ],
-          icon: deviceIcon(info.prodName, input.icon),
           data: { id: mac },
           store: { connection },
         };

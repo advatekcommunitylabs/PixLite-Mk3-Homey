@@ -1,3 +1,5 @@
+import { isIPv4 } from 'node:net';
+import { isDeepStrictEqual } from 'node:util';
 import { MK3 } from './discovery';
 import { Connection, exchange, AccessError, SecureSession } from './transport';
 
@@ -16,6 +18,22 @@ export function outputs(dev: State, config: State): number[] {
   if (!Number.isInteger(dev.auxPorts) || dev.auxPorts <= 0 || !Array.isArray(modes)) return [];
   return modes.slice(0, dev.auxPorts).flatMap((mode, i) => (mode === 'DMX512Out' ? [i + 1] : []));
 }
+
+// A configured source can be silent. Lo waits for it while using the programmed level.
+export function auxLiveState(config: State, status: State, stats: State, port: number) {
+  const source = config.auxPort?.liveIntSrc?.[port - 1];
+  if (
+    config.auxPort?.mode?.[port - 1] !== 'DMX512Out' ||
+    typeof source !== 'string' ||
+    !/^(Art-Net|sACN|Aux(?::[1-9][0-9]*)?)$/.test(source)
+  )
+    return;
+  const priority = status.outInt?.find((v: State) => v.out === 'Aux:' + port)?.progPri;
+  const available = stats.auxData?.liveIntAv?.[port - 1];
+  if (priority === 'Hi') return available === false ? 'manualSilent' : 'manual';
+  if (priority === 'Lo' && typeof available === 'boolean') return available ? 'live' : 'waiting';
+}
+
 export const modes = {
   live: 'Live Data',
   playback: 'Playback',
@@ -32,6 +50,13 @@ export const actions: Record<string, Command> = {
   previous: { req: 'playbackCtrl', params: { op: 'Prv' } },
   yield_live: { req: 'progInt', params: { item: [{ out: 'Pix', op: 'Lo' }] } },
 };
+
+// The Flow editor sets the initial value. A missing tag must never turn lights on or off.
+export function flowBrightness(percent: unknown) {
+  if (typeof percent !== 'number' || !Number.isFinite(percent) || percent < 0 || percent > 100)
+    throw Error('Choose a brightness from 0 to 100%.');
+  return percent / 100;
+}
 
 export function level(
   value: number,
@@ -130,7 +155,26 @@ export function validateVersion(v: State, c: Connection) {
     throw new AccessError('A password is required.');
 }
 
+export const adminActions = ['indicators_off', 'indicators_on', 'identify'] as const;
+
 export class MissingCard extends Error {}
+
+// Match the E16-S System page. Never copy dev.user or send static addresses on DHCP.
+function systemLedChange(config: State, indsEn: boolean) {
+  const { nickname, usrTags } = config.dev;
+  const { ipMode, staticIpAddr, staticNetmask, staticGateway } = config.net ?? {};
+  if (
+    typeof nickname !== 'string' ||
+    !Array.isArray(usrTags) ||
+    !['Static', 'DHCP/AutoIP'].includes(ipMode) ||
+    (ipMode === 'Static' && ![staticIpAddr, staticNetmask, staticGateway].every(isIPv4))
+  )
+    throw Error('Cannot verify PixLite System settings. Check the controller before saving.');
+  return {
+    net: ipMode === 'Static' ? { ipMode, staticIpAddr, staticNetmask, staticGateway } : { ipMode },
+    dev: { nickname, indsEn, usrTags },
+  };
+}
 
 export class PixLite {
   private id = 0;
@@ -148,6 +192,9 @@ export class PixLite {
     this.session?.close();
   }
 
+  get configChanged() {
+    return this.session?.configChanged;
+  }
   get filesChanged() {
     return this.session?.filesChanged;
   }
@@ -198,29 +245,71 @@ export class PixLite {
     this.dev = dev;
     return dev;
   }
-  async config() {
+  async config(pairing = false) {
     const result = await this.request('configRead', {
-      path: this.dev.auxPorts > 0 ? ['pix.colorType', 'auxPort.mode'] : ['pix.colorType'],
+      path: [
+        'pix.colorType',
+        'dev.indsEn',
+        ...(pairing ? ['dev.nickname'] : []),
+        ...(this.dev.auxPorts > 0 ? ['auxPort.mode', 'auxPort.liveIntSrc'] : []),
+      ],
     });
     if (!result?.config?.pix) throw Error('Missing PixLite configuration.');
     return result.config;
   }
-  async maintenance(action: 'identify' | 'indicators_on' | 'indicators_off') {
+  async maintenance(action: (typeof adminActions)[number]) {
     if (this.connection.user !== 'admin') throw Error('Administrator access is required.');
     if (action === 'identify') {
       const result = await this.request('identify', { duration: 10 });
       if (!(result?.status?.identify > 0)) throw Error('Identify could not be confirmed.');
       return;
     }
-    const read = async () =>
-      (await this.request('configRead', { path: ['dev.indsEn'] }))?.config?.dev?.indsEn;
+    const e16 = /^(?:PixLite\s+)?E16-S(?:\s+Mk3)?$/i.test(this.dev.prodName?.trim() ?? '');
+    const path = e16
+      ? ['net', 'dev.nickname', 'dev.indsEn', 'dev.usrTags']
+      : ['dev.indsEn', 'dev.nickname'];
+    const read = async () => {
+      const result = await this.request('configRead', { path });
+      const enabled = result?.config?.dev?.indsEn;
+      if (typeof enabled !== 'boolean' || typeof result.saved !== 'boolean')
+        throw Error('Cannot verify the indicator setting. Check PixLite.');
+      return { enabled, saved: result.saved, config: result.config };
+    };
     const current = await read();
-    if (typeof current !== 'boolean') throw Error('Indicator setting unavailable.');
+    // PixLite saves the entire running configuration, even for a one-field change.
+    if (!current.saved)
+      throw Error('PixLite has unsaved changes. Save or discard them in PixLite first.');
     const enabled = action === 'indicators_on';
-    if (current === enabled) return;
-    // Saving would also commit unrelated configuration changes from other clients.
-    await this.request('configChange', { action: 'apply', config: { dev: { indsEn: enabled } } });
-    if ((await read()) !== enabled) throw Error('Indicator change could not be confirmed.');
+    if (current.enabled === enabled) return;
+    const config = e16 ? systemLedChange(current.config, enabled) : { dev: { indsEn: enabled } };
+    if (e16) {
+      if ((await this.status()).mode === 'record') throw Error('Recording in progress.');
+      // Refuse to overwrite edits from another client between the reads.
+      if (!isDeepStrictEqual(current, await read()))
+        throw Error('PixLite settings changed. Check them before saving.');
+    }
+    await this.request('configChange', {
+      action: 'save',
+      config,
+    }).catch((error) => {
+      if (/closed|timed out|did not respond|unavailable/i.test(error.message))
+        throw Error('Connection lost during save. Check the PixLite settings before trying again.');
+      throw error;
+    });
+    // Allow time for a delayed saved flag. Never repeat a write.
+    for (const delay of [0, 150, 350]) {
+      if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
+      const confirmed = await read();
+      if (
+        confirmed.config.dev.nickname !== current.config.dev.nickname ||
+        (e16 &&
+          (!isDeepStrictEqual(confirmed.config.net, current.config.net) ||
+            !isDeepStrictEqual(confirmed.config.dev.usrTags, current.config.dev.usrTags)))
+      )
+        throw Error('PixLite configuration changed during save. Check the controller settings.');
+      if (confirmed.saved && confirmed.enabled === enabled) return;
+    }
+    throw Error('Could not confirm the saved indicator setting. Check PixLite.');
   }
 
   async status() {
@@ -259,6 +348,15 @@ export class PixLite {
     const data = (await this.request('statisticRead', { path }))?.statistic;
     if (!data?.dev) throw Error('Missing statistics.');
     return data;
+  }
+  async yieldDmx(port: number) {
+    if (!Number.isSafeInteger(port) || port < 1) throw Error('Choose a DMX output.');
+    const out = 'Aux:' + port;
+    // Lo releases priority without changing the programmed fallback level.
+    await this.run([{ req: 'progInt', params: { item: [{ out, op: 'Lo' }] } }]);
+    const status = await this.status();
+    if (status.outInt?.find((v: State) => v.out === out)?.progPri !== 'Lo')
+      throw Error('DMX priority change could not be confirmed.');
   }
   async files(): Promise<string[]> {
     const r = await this.request('fileList', { pattern: ['*.scn', '*.pl'] });

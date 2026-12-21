@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "CPU usage"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "insights": true,
+  "min": 0,
+  "max": 100,
+  "units": {
+    "en": "%"
+  },
+  "icon": "/assets/sensors/show_health.svg"
+}

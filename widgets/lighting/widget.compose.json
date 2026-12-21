@@ -1,0 +1,21 @@
+{
+  "name": {
+    "en": "PixLite® scenes & playlists"
+  },
+  "height": 490,
+  "devices": {
+    "type": "app",
+    "singular": true
+  },
+  "settings": [],
+  "api": {
+    "state": {
+      "method": "GET",
+      "path": "/state/:device/:instance"
+    },
+    "control": {
+      "method": "POST",
+      "path": "/control/:device/:instance"
+    }
+  }
+}

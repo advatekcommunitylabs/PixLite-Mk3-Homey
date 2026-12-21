@@ -27,7 +27,7 @@
         "en": "Play a scene at brightness"
       },
       "titleFormatted": {
-        "en": "Play scene [[file]] at [[level]]"
+        "en": "Play scene [[file]] at [[level]] brightness"
       },
       "args": [
         {
@@ -43,16 +43,17 @@
           "min": 0,
           "max": 100,
           "step": 1,
-          "units": {
-            "en": "%"
-          },
+          "value": 100,
+          "label": "%",
+          "labelMultiplier": 1,
+          "labelDecimals": 0,
           "title": {
             "en": "Brightness"
           }
         }
       ],
       "hint": {
-        "en": "Start the scene and set the pixel brightness as a percentage."
+        "en": "Play the scene at this brightness. At 0%, playback continues with the pixels off."
       }
     },
     {
@@ -82,7 +83,7 @@
         "en": "Play a playlist at brightness"
       },
       "titleFormatted": {
-        "en": "Play playlist [[file]] at [[level]]"
+        "en": "Play playlist [[file]] at [[level]] brightness"
       },
       "args": [
         {
@@ -98,16 +99,17 @@
           "min": 0,
           "max": 100,
           "step": 1,
-          "units": {
-            "en": "%"
-          },
+          "value": 100,
+          "label": "%",
+          "labelMultiplier": 1,
+          "labelDecimals": 0,
           "title": {
             "en": "Brightness"
           }
         }
       ],
       "hint": {
-        "en": "Start the playlist and set the pixel brightness as a percentage."
+        "en": "Play the playlist at this brightness. At 0%, playback continues with the pixels off."
       }
     },
     {
@@ -171,12 +173,54 @@
       }
     },
     {
+      "id": "yield_dmx",
+      "title": {
+        "en": "Yield DMX brightness to live input"
+      },
+      "titleFormatted": {
+        "en": "Yield [[port]] brightness to live input"
+      },
+      "args": [
+        {
+          "name": "port",
+          "type": "autocomplete",
+          "title": {
+            "en": "DMX output"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Use live brightness when available. Otherwise keep the last brightness set for this output."
+      }
+    },
+    {
+      "id": "white_brightness",
+      "$filter": "capabilities=white_level",
+      "title": { "en": "Set white brightness" },
+      "titleFormatted": { "en": "Set white brightness to [[level]]" },
+      "hint": { "en": "Uses a solid colour, replacing any scene or live input. Master brightness stays the same." },
+      "args": [
+        {
+          "name": "level",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "value": 100,
+          "label": "%",
+          "labelMultiplier": 1,
+          "labelDecimals": 0,
+          "title": { "en": "White brightness" }
+        }
+      ]
+    },
+    {
       "id": "dmx",
       "title": {
         "en": "Set DMX output brightness"
       },
       "titleFormatted": {
-        "en": "Set [[port]] to [[level]]"
+        "en": "Set [[port]] to [[level]] brightness"
       },
       "args": [
         {
@@ -192,9 +236,10 @@
           "min": 0,
           "max": 100,
           "step": 1,
-          "units": {
-            "en": "%"
-          },
+          "value": 100,
+          "label": "%",
+          "labelMultiplier": 1,
+          "labelDecimals": 0,
           "title": {
             "en": "Brightness"
           }

@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Power · All LEDs (est.)"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "insights": true,
+  "min": 0,
+  "decimals": 2,
+  "units": {
+    "en": "W"
+  },
+  "icon": "/assets/sensors/power.svg"
+}

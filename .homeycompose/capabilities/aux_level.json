@@ -5,6 +5,8 @@
   },
   "getable": true,
   "setable": true,
+  "insights": true,
+  "icon": "/assets/sensors/brightness.svg",
   "uiComponent": "slider",
   "min": 0,
   "max": 100,

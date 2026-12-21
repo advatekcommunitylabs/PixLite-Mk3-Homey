@@ -1,15 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
-  <g fill="none" stroke="#000" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
-    <g transform="matrix(1.07 -.154 .18 .95 -6 118)">
-      <path d="M27 251Q27 220 49 198L83 165Q103 146 133 146H602Q634 146 655 166L690 197Q712 217 712 250V593Q712 623 690 645L654 678Q633 698 605 698H131Q102 698 82 679L47 644Q27 625 27 592Z M27 592V770Q27 800 47 820L82 855Q102 874 131 874H605Q633 874 654 854L690 820Q712 800 712 770V593 M115 146V89Q115 58 146 58H592Q623 58 623 89V146"/>
-      <g stroke-width="20">
-        <rect x="128" y="252" width="480" height="322" rx="35"/>
-        <path d="M104 696V865 M634 695V866 M242 58V146M369 58V146M496 58V146"/>
-      </g>
-      <path fill="#000" stroke="none" transform="translate(292 337) scale(0.16)" d="M388 0H572L203 960H0Z M633 151L535 401 752 960H960Z"/>
-    </g>
-    <g stroke-width="20">
-      <path d="M290 804 L397 789 L411 864 L304 879 Z M397 789 L504 774 L518 849 L411 864 Z M579 781 L587 825 M665 746 L746 734 L762 817 L681 829 Z"/>
-    </g>
-  </g>
+  <circle cx="65" cy="119" r="33"/>
+  <circle cx="65" cy="305" r="39"/>
+  <circle cx="65" cy="491" r="45"/>
+  <circle cx="65" cy="677" r="39"/>
+  <circle cx="65" cy="863" r="33"/>
+  <circle cx="272" cy="165" r="39"/>
+  <circle cx="272" cy="351" r="45"/>
+  <circle cx="272" cy="537" r="41"/>
+  <circle cx="272" cy="909" r="29"/>
+  <circle cx="479" cy="107" r="39"/>
+  <circle cx="479" cy="293" r="45"/>
+  <circle cx="479" cy="479" r="51"/>
+  <circle cx="479" cy="665" r="45"/>
+  <circle cx="479" cy="851" r="39"/>
+  <circle cx="686" cy="49" r="22"/>
+  <circle cx="686" cy="421" r="34"/>
+  <circle cx="686" cy="607" r="45"/>
+  <circle cx="686" cy="793" r="39"/>
+  <circle cx="893" cy="95" r="33"/>
+  <circle cx="893" cy="281" r="39"/>
+  <circle cx="893" cy="467" r="45"/>
+  <circle cx="893" cy="653" r="39"/>
+  <circle cx="893" cy="839" r="33"/>
+  <path d="M686 105 Q708 213 816 235 Q708 257 686 365 Q664 257 556 235 Q664 213 686 105Z"/>
+  <path d="M272 613 Q291 704 382 723 Q291 742 272 833 Q253 742 162 723 Q253 704 272 613Z"/>
 </svg>

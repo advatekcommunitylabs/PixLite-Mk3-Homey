@@ -1,128 +1,293 @@
-<form class="homey-form" id="pair">
-  <h1 class="homey-title">Connect a PixLite Mk3</h1>
-  <p>For scenes and playlists, insert a microSD card into your PixLite. You can pair without one.</p>
-  <details>
-    <summary>How to add your first scene</summary>
-    <p>
-      Create a scene in Advatek’s free SHOWTime Studio and upload it to your PixLite.
-      To record effects from another lighting app, enter the PixLite’s IP address in a browser
-      and open SHOWTime.
-    </p>
-    <p>
-      Save the scene to the card. You can group scenes into playlists in SHOWTime.
-      Choose a saved scene or playlist in Homey to play it.
-    </p>
+<meta charset="utf-8" />
+<style>
+  /* Homey supplies the sheet and close button. Fill the remaining web view. */
+  html:has(#pixlite), body:has(#pixlite) {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+  #pixlite {
+    color-scheme: light;
+    --ink: #353436;
+    --muted: #656368;
+    --line: #d5d4d7;
+    --field: #fff;
+    --surface: #f5f5f7;
+    --inset: clamp(16px, 5vw, 24px);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: calc(100vh - 16px);
+    min-height: calc(100dvh - 16px);
+    width: 100%;
+    max-width: 490px;
+    margin: 0 auto 8px;
+    color: var(--ink);
+    background: var(--surface);
+    border-radius: 18px;
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 0 var(--inset) max(24px, env(safe-area-inset-bottom));
+  }
+  @media (prefers-color-scheme: dark) {
+    #pixlite {
+      color-scheme: dark;
+      --surface: #222226;
+      --ink: #fafafa;
+      --muted: #cdccd2;
+      --line: #59595f;
+      --field: #323236;
+    }
+  }
+  #pixlite [hidden] { display: none; }
+  #pixlite header {
+    position: relative;
+    overflow: hidden;
+    margin: 0 calc(-1 * var(--inset));
+    border-radius: 18px 18px 0 0;
+    padding: var(--inset);
+    background: linear-gradient(115deg, #29282b, #3c3b3e);
+  }
+  #pixlite header img { position: relative; display: block; }
+  #pixlite .wordmark { width: 112px; margin-left: -5px; }
+  /* Keep the oversized Mk3 mark subtle behind the product name. */
+  #pixlite header .brand-mark {
+    position: absolute;
+    top: -28%;
+    right: -3%;
+    height: 165%;
+    max-width: none;
+    filter: brightness(0) invert(1);
+    opacity: 0.058;
+  }
+  #pixlite h1 { position: relative; margin: 22px 0 0; padding: 0; }
+  #pixlite h1 img { width: min(190px, 75%); }
+  #pixlite p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  #pixlite label, #pixlite summary {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  #pixlite label { display: block; margin: 16px 0 5px; }
+  #pixlite .row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  #pixlite .row label { margin: 0; }
+  #pixlite button, #pixlite select, #pixlite input { font: inherit; cursor: pointer; min-width: 0; margin: 0; }
+  #pixlite input::placeholder { color: var(--muted); opacity: 1; }
+  #pixlite select, #pixlite input:not([type=checkbox]) {
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    background-color: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+    color: inherit;
+  }
+  /* An embedded WebKit view can paint native selects in the host theme. */
+  #pixlite select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 34px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                      linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: right 18px center, right 12px center;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+  #pixlite option { color: var(--ink); background: var(--field); }
+  #pixlite input:not([type=checkbox]) { cursor: text; }
+  #pixlite details { margin-top: 8px; }
+  #pixlite summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    cursor: pointer;
+    list-style: none;
+  }
+  #pixlite summary::-webkit-details-marker { display: none; }
+  #pixlite summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid var(--muted);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin: 0 5px 4px auto;
+    flex: none;
+  }
+  #pixlite details[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+  #pixlite #account { margin: 16px 0 22px; border-block: 1px solid var(--line); }
+  #pixlite #account[open] { padding-bottom: 8px; }
+  #pixlite #account:not([open]) > summary::after { margin-left: 0; }
+  #pixlite #role { margin-left: auto; color: var(--muted); font-size: 14px; font-weight: 400; }
+  #pixlite #account[open] #role { display: none; }
+  @media (max-width: 350px) {
+    #pixlite #account:not([open]) .password-label { display: none; }
+  }
+  #pixlite #account label[for=user] { margin-top: 0; }
+  #pixlite #status:empty, #pixlite #error:empty { display: none; }
+  #pixlite #status { font-variant-numeric: tabular-nums; }
+  #pixlite #scenes { margin-top: 0; border-bottom: 1px solid var(--line); }
+  #pixlite #scenes summary { color: var(--muted); font-size: 14px; font-weight: 500; }
+  #pixlite #scenes svg { width: 20px; height: 20px; flex: none; }
+  #pixlite #scenes ol { padding-left: 22px; font-size: 15px; margin: 4px 0; }
+  #pixlite #scenes li { margin: 10px 0; }
+  #pixlite #scenes a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+  #pixlite #scenes p { margin: 12px 0 16px; }
+  #pixlite #http-note { margin-bottom: 10px; }
+  #pixlite #http-note, #pixlite #error:not(:empty) { color: var(--ink); font-weight: 500; }
+  #pixlite #plain-label { display: flex; align-items: center; gap: 8px; font-weight: 400; margin-top: 0; }
+  #pixlite #scan { min-height: 44px; background: none; border: 0; padding: 0 3px; color: var(--ink); font-size: 14px; font-weight: 500; }
+  #pixlite #connect { width: 100%; border-radius: 12px; border: 0; min-height: 48px; background: var(--ink); color: var(--field); font-weight: 600; }
+  #pixlite #scan::before { content: "↻"; display: inline-block; margin-right: 5px; font-size: 18px; vertical-align: -1px; }
+  #pixlite button:disabled { opacity: 0.55; cursor: default; }
+  #pixlite #error:not(:empty) { border-left: 3px solid #f15a2c; padding: 4px 10px; color: inherit; margin-bottom: 10px; }
+  #pixlite .actions { margin-top: auto; }
+</style>
+<form id="pixlite">
+  <header>
+    <img class="brand-mark" src="connect.assets/advatek-a.svg" alt="" />
+    <img class="wordmark" src="connect.assets/advatek.png" alt="Advatek" />
+    <h1><img src="connect.assets/pixlite.svg" alt="PixLite® Mk3" /></h1>
+  </header>
+  <details id="scenes">
+    <summary>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18ZM12 11v6m0-10v2"/>
+      </svg>
+      Configure PixLite before pairing
+    </summary>
+    <ol>
+      <li>Connect PixLite to Homey Pro’s network. On a computer, use
+        <a href="https://www.advateklighting.com/downloads/software" target="_blank" rel="noopener noreferrer">Advatek Assistant 3</a>
+        to find your controller. Double-click it to open its settings.</li>
+      <li>In <strong>Pixel Outputs</strong>, match the pixel type and count to your LEDs. Save and test your lights.</li>
+      <li><strong>For scenes and playlists,</strong> insert a microSD card in PixLite.
+        Create effects in the free <a href="https://www.advateklighting.com/tools/showtime-studio" target="_blank" rel="noopener noreferrer">SHOWTime™ Studio</a>
+        web app and upload them as scenes, or record another app’s effects on PixLite.</li>
+    </ol>
+    <p>You can pair without a card. Match the MAC address on the label and tap <strong>Connect</strong>.</p>
   </details>
-  <p id="status" role="status">Looking for controllers on your network…</p>
-  <label class="homey-form-label" for="controller">Controller</label>
-  <select id="controller" class="homey-form-select"></select>
-  <button type="button" class="homey-button-secondary" id="scan">Search again</button>
-  <p>
-    Connect Homey and the controller to the same network. Check the MAC address against the
-    controller label. If search fails, enter both the IPv4 and MAC addresses below.
-  </p>
-  <label class="homey-form-label" for="address">IPv4 address</label>
-  <input class="homey-form-input" id="address" required />
-  <label class="homey-form-label" for="mac">MAC address</label>
-  <input class="homey-form-input" id="mac" required />
-  <label class="homey-form-label" for="user">PixLite account</label>
-  <select id="user" class="homey-form-select" aria-describedby="access">
-    <option value="oper">Operator</option>
-    <option value="admin">Administrator</option>
-  </select>
-  <p id="access" aria-live="polite"></p>
-  <label class="homey-form-label" for="password">PixLite password (optional)</label>
-  <input
-    class="homey-form-input"
-    type="password"
-    id="password"
-    autocomplete="off"
-    aria-describedby="hint"
-  />
-  <p id="hint">
-    Leave blank if this PixLite account has no password. Use the controller password, not your Homey
-    password.
-  </p>
-  <details>
-    <summary>Connection options</summary>
-    <p>Homey uses HTTPS and secure WebSockets by default.</p>
-    <label
-      ><input type="checkbox" id="plain" /> Use unencrypted HTTP only on a trusted network with no
-      PixLite passwords.</label
-    >
+  <div class="row">
+    <label for="controller">Controller</label>
+    <button type="button" id="scan" disabled>Search again</button>
+  </div>
+  <select id="controller" disabled aria-describedby="status"></select>
+  <p id="status" role="status">Searching…</p>
+  <div id="manual" hidden>
+    <label for="address">IPv4 address</label>
+    <input id="address" placeholder="192.168.1.10" inputmode="decimal" autocomplete="off" required disabled />
+    <label for="mac">MAC address on label</label>
+    <input id="mac" placeholder="AA:BB:CC:DD:EE:FF" autocapitalize="characters" autocomplete="off" required disabled />
+  </div>
+  <details id="account">
+    <summary><span>Account<span class="password-label"> &amp; password</span></span> <span id="role">Administrator</span></summary>
+    <label for="user">PixLite account</label>
+    <select id="user" aria-describedby="access">
+      <option value="admin">Administrator</option>
+      <option value="oper">Operator</option>
+    </select>
+    <p id="access" aria-live="polite"></p>
+    <label for="password">PixLite password (optional)</label>
+    <input type="password" id="password" autocomplete="off" placeholder="Leave blank if none is set" />
+    <details id="advanced">
+      <summary>Connection options</summary>
+      <label id="plain-label"><input type="checkbox" id="plain" /> Use unencrypted HTTP</label>
+      <p>Only on a trusted network without a PixLite password.</p>
+    </details>
   </details>
-  <label class="homey-form-label" for="tile-icon">Device icon</label>
-  <select id="tile-icon" class="homey-form-select">
-    <option value="matrix">Sparkling pixels</option>
-    <option value="strip">Pixel strip</option>
-    <option value="auto">PixLite controller (automatic)</option>
-  </select>
-  <button class="homey-button-primary-full" id="connect" disabled>Connect</button>
-  <p role="alert" id="error"></p>
+  <div class="actions">
+    <p id="http-note" hidden>Unencrypted HTTP enabled</p>
+    <p id="error" role="alert"></p>
+    <button type="submit" id="connect" disabled>Connect</button>
+  </div>
 </form>
 <script>
   const el = (id) => document.getElementById(id);
   const list = el('controller');
+  const submit = el('connect');
   let devices = [];
+  let repair = false;
+
   function account() {
     el('password').value = '';
-    el('access').textContent =
-      el('user').value === 'admin'
-        ? 'Full controller access, including Identify and indicator LEDs.'
-        : 'Control lighting and view readings. Choose Administrator for Identify and indicator LEDs.';
+    el('role').textContent = el('user').selectedOptions[0].text;
+    el('access').textContent = el('user').value === 'admin'
+      ? 'Full access, including Identify and indicator LEDs.'
+      : 'Lighting and readings. Admin adds Identify and LED settings.';
   }
-  el('user').onchange = account;
-  account();
+  function security() {
+    const plain = el('plain').checked;
+    el('password').value = '';
+    el('password').disabled = plain;
+    el('http-note').hidden = !plain;
+    el('password').placeholder = plain ? 'Turn off HTTP to use a password' : 'Leave blank if none is set';
+  }
   function select() {
     const hit = devices[list.value];
-    el('address').value = hit?.ip || '';
-    el('mac').value = hit?.mac || '';
-    el('password').value = '';
-    el('plain').checked = false;
-    el('password').disabled = false;
-    el('password').placeholder = '';
-  }
-  list.onchange = select;
-  el('plain').onchange = () => {
-    el('password').value = '';
-    el('password').disabled = el('plain').checked;
-    el('password').placeholder = el('plain').checked ? 'Turn off HTTP to use a password' : '';
-  };
-  async function search() {
+    const manual = list.value === 'manual';
+    submit.disabled = !hit && !manual;
+    el('manual').hidden = !manual;
+    el('address').disabled = el('mac').disabled = !manual;
+    el('address').value = el('mac').value = '';
+    el('status').textContent = hit ? 'MAC  ' + hit.mac.match(/../g).join(':') : '';
     el('error').textContent = '';
-    devices = [];
-    list.replaceChildren();
-    select();
-    el('scan').disabled = true;
-    el('connect').disabled = true;
+    el('plain').checked = false;
+    security();
+  }
+  async function search() {
+    // Discovery order can change between scans. Never silently switch controllers.
+    const previous = devices[list.value]?.mac;
+    el('scan').disabled = submit.disabled = list.disabled = true;
+    el('manual').hidden = true;
+    el('error').textContent = el('password').value = '';
     el('status').textContent = 'Searching…';
+    list.replaceChildren();
+    devices = [];
     try {
       devices = await Homey.emit('scan');
-      list.replaceChildren(
-        ...devices.map((d, i) => new Option(d.name + ' · ' + d.ip, i)),
-        new Option('Enter address manually', 'manual'),
-      );
-      select();
-      el('status').textContent = devices.length
-        ? 'Choose your controller.'
-        : 'No controller found. Check the network or enter its address.';
-    } catch (e) {
-      el('status').textContent = e.message;
-    } finally {
-      el('scan').disabled = false;
-      el('connect').disabled = false;
+    } catch {
+      // Manual entry is available even if multicast discovery fails.
     }
+    const selected = devices.findIndex((d) => d.mac === previous);
+    const choose = selected < 0 && (devices.length > 1 || (previous && devices.length));
+    list.replaceChildren(
+      ...(choose ? [new Option('Choose a PixLite', '')] : []),
+      ...devices.map((d, i) => new Option(d.name + ' · ' + d.ip, i)),
+      new Option('Enter addresses manually', 'manual'),
+    );
+    if (selected >= 0) list.value = String(selected);
+    select();
+    if (!devices.length) el('status').textContent = 'No PixLite found. Check the network or enter its addresses.';
+    el('scan').disabled = list.disabled = false;
+  }
+  // Keep the pairing form open while the user views Advatek's setup tools.
+  for (const link of el('scenes').querySelectorAll('a')) {
+    link.onclick = (event) => {
+      if (typeof Homey.popup !== 'function') return;
+      event.preventDefault();
+      Homey.popup(link.href);
+    };
   }
   el('scan').onclick = search;
-  el('pair').onsubmit = async (e) => {
+  el('user').onchange = account;
+  el('plain').onchange = security;
+  list.onchange = select;
+  el('pixlite').onsubmit = async (e) => {
     e.preventDefault();
+    if (submit.disabled) return;
     el('error').textContent = '';
-    el('connect').disabled = true;
+    const fields = [...el('pixlite').querySelectorAll('select:enabled, input:enabled')];
+    for (const field of fields) field.disabled = true;
+    submit.disabled = el('scan').disabled = true;
+    submit.textContent = 'Connecting…';
+    const selected = devices[list.value];
     try {
       const device = await Homey.emit('connect', {
-        icon: el('tile-icon').value,
-        ip: el('address').value.trim(),
-        mac: el('mac').value,
+        ip: selected?.ip ?? el('address').value.trim(),
+        mac: selected?.mac ?? el('mac').value.trim(),
         user: el('user').value,
         password: el('password').value,
         https: !el('plain').checked,
@@ -130,12 +295,32 @@
       if (device) await Homey.createDevice(device);
       Homey.done();
     } catch (err) {
-      el('error').textContent = err.message;
-      el('connect').disabled = false;
+      el('error').textContent = err.message || 'Could not connect. Check your network.';
+      if (/password|account|operator|permission|HTTPS is required/i.test(err.message)) {
+        el('account').open = true;
+      }
+      if (/requires HTTPS/i.test(err.message)) {
+        el('account').open = el('advanced').open = true;
+      }
+      submit.textContent = repair ? 'Save connection' : 'Connect';
+      for (const field of fields) field.disabled = false;
+      submit.disabled = el('scan').disabled = false;
     } finally {
       el('password').value = '';
     }
   };
   Homey.ready();
-  search();
+  Homey.emit('account').then((user) => {
+    repair = !!user;
+    if (repair) {
+      el('user').value = user;
+      el('scenes').hidden = true;
+      el('account').open = true;
+      submit.textContent = 'Save connection';
+    }
+    account();
+    return search();
+  }).catch(() => {
+    el('error').textContent = 'Unable to load this connection. Close this screen and try again.';
+  });
 </script>

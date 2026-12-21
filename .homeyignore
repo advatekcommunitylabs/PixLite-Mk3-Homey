@@ -1,4 +1,5 @@
 test/
+scripts/
 docs/
 *.md
 .git/
