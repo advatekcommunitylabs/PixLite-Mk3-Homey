@@ -66,7 +66,7 @@ Use **Repair** to switch to **Administrator** for Identify and the indicator LED
 
 ## Run the preview
 
-The public preview is **0.1.0**. A simpler setup, a shared pixel-grid icon and extra Insights charts are in local testing. These charts cover brightness, frame rate, new overruns and dropped frames, plus estimated LED power on the A4-S.
+The [app manifest](.homeycompose/app.json) lists the current preview version. Insights charts include brightness, frame rates and new faults per minute. On the A4-S, estimated LED power covers only LEDs powered by the controller.
 
 <details>
 <summary>Developer setup and tests</summary>
@@ -91,7 +91,18 @@ homey app run --remote
 
 If discovery misses your controller, enter its IPv4 and MAC addresses manually. For a first test, recall a known scene and check its name and brightness.
 
-To contribute, follow **Play a scene** from the [Flow cards](drivers/pixlite/driver.flow.compose.json) through the [device handler](drivers/pixlite/device.ts) to the [PixLite client](lib/pixlite.ts) and [tests](test/pixlite.test.ts).
+</details>
+
+<details>
+<summary>Contributing</summary>
+
+Start a branch from current `main`. Keep changes small and add a regression test in [test](test) for each fix.
+
+- **Scene playback** follows the [Flow cards](drivers/pixlite/driver.flow.compose.json) through the [device handler](drivers/pixlite/device.ts) to the [PixLite client](lib/pixlite.ts). The [scene wheel](lib/scene-wheel.ts) handles scrolling.
+- **Monitoring** lives in [readings](lib/readings.ts). Check both supported and missing readings.
+- **Pairing** and Repair share [one form](drivers/pixlite/pair/connect.html). Edit the source and [Homey Compose files](.homeycompose), leaving generated `app.json` and `.homeybuild` out of Git.
+
+Run the checks above and `homey app build` before opening a PR. Use fictional device details in tests. Keep bench scripts and controller backups outside the checkout.
 
 </details>
 

@@ -543,14 +543,14 @@ test('Identify is temporary and each LED change saves only one field and reads i
   ]);
 });
 
-function e16TestClient(ipMode = 'DHCP/AutoIP', editAt = 0) {
+function e16TestClient(ipMode = 'DHCP/AutoIP', editAt = 0, prodName = 'PixLite E16-S Mk3') {
   let mode = 'playback', enabled = true, reads = 0;
   const writes: object[] = [];
   const net = { ipMode, staticIpAddr: '192.0.2.2', staticNetmask: '255.255.255.0', staticGateway: '192.0.2.1' };
   const usrTags = [{ name: 'Room', type: 'Cinema' }];
   const client = new PixLite({ ...connection, user: 'admin' }, async (_, body) => {
     if (!body) return { resp: 'version', result: version };
-    const dev = { prodName: 'PixLite E16-S Mk3', macAddr: mac };
+    const dev = { prodName, macAddr: mac };
     if (body.req === 'configRead') {
       assert.deepEqual(body.params, { path: ['net', 'dev.nickname', 'dev.indsEn', 'dev.usrTags'] });
       reads++;
@@ -566,6 +566,19 @@ function e16TestClient(ipMode = 'DHCP/AutoIP', editAt = 0) {
   });
   return {client, writes, net, usrTags, record: () => {mode = 'record';}};
 }
+
+test('short model names use the same indicator safeguards and power limits', async () => {
+  const prodName = ' e16-s ';
+  const { client, writes } = e16TestClient('DHCP/AutoIP', 0, prodName);
+  await client.identity();
+  await client.maintenance('indicators_off');
+  assert.equal(writes.length, 1);
+  assert.equal(powerNote({ prodName }), 'Controller only (3.5 W max)');
+  for (const name of ['E16-S Mk2', 'E16-S Plus', 'A4-SX', null, 16]) {
+    assert.equal(powerNote({ prodName: name }), 'Wattage not specified');
+  }
+  assert.equal(powerNote({ prodName: 'A4-SX', pwrOut: true }), 'Wattage not specified');
+});
 
 test('E16-S saves the System page fields without changing playback or sending users', async () => {
   for (const ipMode of ['DHCP/AutoIP', 'Static']) {

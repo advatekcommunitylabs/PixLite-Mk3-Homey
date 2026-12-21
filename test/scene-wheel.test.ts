@@ -53,3 +53,25 @@ test('a failed selection releases feedback', async () => {
   );
   assert.equal(wheel.pending, false);
 });
+
+test('a stale playback failure cannot reject the next playlist selection', async () => {
+  const wheel = new SceneWheel();
+  let firstStarted!: () => void;
+  const started = new Promise<void>((resolve) => { firstStarted = resolve; });
+  let release!: () => void;
+  const blocked = new Promise<void>((resolve) => { release = resolve; });
+  const first = wheel.select('Garden.scn', async () => {
+    firstStarted();
+    await blocked;
+    throw Error('Superseded');
+  });
+  await started;
+  let played = false;
+  const last = wheel.select('Evening.pl', async (current) => {
+    played = current();
+  });
+  release();
+  await Promise.all([first, last]);
+  assert.equal(played, true);
+  assert.equal(wheel.pending, false);
+});

@@ -4,6 +4,7 @@ import {
   brightness,
   filename,
   isA4S,
+  modelCode,
   modes,
   outputs,
   playbackError,
@@ -117,9 +118,10 @@ export function pickerSelection(type: string, files: string[], status: State) {
 // Advatek data sheets, 26 February 2026, p. 3. These are controller maxima,
 // independent of pixel brightness. The T-series manuals specify VA only.
 function controllerWatts(dev: State) {
-  if (dev.pwrOut === true || typeof dev.prodName !== 'string') return;
-  const model = /^(?:PixLite\s+)?(E4-S|E16-S)(?:\s+Mk3)?$/i.exec(dev.prodName.trim());
-  if (model) return model[1].toUpperCase() === 'E4-S' ? 2.5 : 3.5;
+  if (dev.pwrOut === true) return;
+  const model = modelCode(dev);
+  if (model === 'E4-S') return 2.5;
+  if (model === 'E16-S') return 3.5;
 }
 
 export function powerNote(dev: State) {
