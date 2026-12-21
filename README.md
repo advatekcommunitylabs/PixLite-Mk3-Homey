@@ -14,9 +14,16 @@ Start a garden light show at sunset, dim it later and let it fade out at midnigh
 
 ## Play your first scene
 
-1. **Create or record.** Insert the card in your PixLite. Design an effect in Advatek’s free [SHOWTime™ Studio](https://www.advateklighting.com/tools/showtime-studio) and upload it to your PixLite. If you already use lighting software, record its output with [SHOWTime™](https://www.advateklighting.com/software/showtime) in the PixLite web interface. Save your scene to the card.
-2. **Connect.** With the preview running, add **Advatek PixLite → PixLite Mk3** in Homey. Match the MAC address to the controller label. Choose **Operator** for lighting control. Only enter a password if you set one. Passwords require HTTPS.
-3. **Play.** Open the light in Homey and select a name under **Scenes and playlists**. Scenes appear first. For a sequence, create a playlist in SHOWTime and select it from the same list.
+1. **Configure your lights.** Find the controller with [Advatek Assistant 3](https://www.advateklighting.com/downloads/software). Double-click it, set the pixel type and count under **Pixel Outputs**, then save and test your lights.
+2. **Create or record.** Insert the microSD card. Create effects in Advatek’s free [SHOWTime™ Studio](https://www.advateklighting.com/tools/showtime-studio) or record your lighting software’s output using [SHOWTime™](https://www.advateklighting.com/software/showtime) on PixLite. Save the scenes to the card.
+3. **Connect.** With the preview running, add **Advatek → PixLite® Mk3** in Homey. Match the MAC address to the label. Choose **Operator** for everyday lighting or **Administrator** for maintenance. Passwords are optional and require HTTPS.
+4. **Play.** Choose a scene or playlist from the light in Homey. Scenes appear first. Playback starts when you stop scrolling.
+
+## Control a room from your dashboard
+
+<img src="widgets/lighting/preview-dark.png" width="250" alt="Garden lighting widget showing scenes, a playlist, brightness and A4-S readings">
+
+Add **PixLite® scenes & playlists** to a Homey dashboard and select a controller. Switch between artwork and a list of names. The artwork is illustrative. Live readings depend on your model.
 
 ## Automate an evening
 
@@ -32,6 +39,7 @@ Create three Homey Flows using **Play a scene at brightness**, **Dim** and **Tur
 - Recall keeps the current brightness or restores the last level when off. If there’s no saved level, **Default brightness** starts at 100%.
 - A live blackout takes priority unless you enable **Override live blackout on recall** or specify a brightness in a Flow.
 - Dimming keeps playback running. Choosing a solid colour replaces the show. Only DMX ports configured as outputs have separate brightness sliders.
+- RGBW and RGBWX lights have a white brightness control. For warm and cool whites on RGBWX, match W and X to your strip in the Advatek app settings to enable colour temperature.
 - In **Advanced settings**, switch-off defaults to 2 seconds. Solid colours fade directly over 1 second. Scene and playlist changes fade through black over 1 second, including Next and Previous. Set a fade to zero for an instant change.
 
 </details>
@@ -50,7 +58,9 @@ The **A4-S** also reports voltage, current and fuse status. Its total current ex
 
 Use **Return to Live Data**, **Freeze outputs** or **Blank outputs** from Maintenance or a Flow. After blanking, select a source to resume. To let the live source set brightness too, use **Yield pixel brightness to live input**.
 
-Use **Repair** to switch to **Administrator** for **Identify PixLite** and the indicator LED controls. Indicator changes leave pixel output alone and revert to the saved configuration on restart.
+Use **Repair** to switch to **Administrator** for Identify and the indicator LEDs. Changing the status and Ethernet LEDs saves the setting on PixLite. Resolve any unsaved changes in PixLite first.
+
+**E16-S preview note.** Save indicator changes while idle. During playlist tests we observed overruns and a dropped frame around saves.
 
 </details>
 
