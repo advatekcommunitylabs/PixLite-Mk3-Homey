@@ -1,18 +1,22 @@
 {
   "id": "com.advateklighting.pixlite",
   "name": {
-    "en": "Advatek PixLite"
+    "en": "Advatek"
   },
   "description": {
-    "en": "Bring your outdoor lights to life at dusk"
+    "en": "From the world’s biggest stages to your home"
   },
-  "version": "0.1.0",
+  "version": "0.1.30",
   "compatibility": ">=12.9.0",
   "sdk": 3,
   "platforms": ["local"],
   "category": ["lights"],
   "permissions": [],
-  "brandColor": "#11263E",
+  "api": {
+    "whiteDevices": { "method": "GET", "path": "/white" },
+    "mapWhite": { "method": "PUT", "path": "/white/:id" }
+  },
+  "brandColor": "#353436",
   "images": {
     "small": "/assets/images/small.png",
     "large": "/assets/images/large.png",

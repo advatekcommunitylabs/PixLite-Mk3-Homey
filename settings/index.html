@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="/homey.js" data-origin="settings"></script>
+  <style>
+    body { margin: 0; padding: 18px; font: 16px/1.45 system-ui,sans-serif; color: var(--homey-text-color, #303035); background: var(--homey-background-color,white) }
+    h1 { margin: 0; font-size: 21px; letter-spacing: -.4px }
+    h1::before { content: ''; display: block; width: 32px; height: 3px; background: #f15a2c; margin-bottom: 12px }
+    p,output { font-size: 14px; margin: 7px 0 16px; display: block }
+    label { display: block; font-weight: 600; overflow-wrap: anywhere }
+    select { width: 100%; min-height: 48px; font: inherit; color: inherit; background: transparent; padding: 8px; border: 1px solid #8888; border-radius: 10px; margin-top: 7px }
+    @media (prefers-color-scheme:dark){ body{color-scheme:dark; background:var(--homey-background-color,#222226); color:var(--homey-text-color,#fafafa)} }
+  </style>
+</head>
+<body>
+<h1>Advanced settings</h1>
+<p id="intro" role="status">Checking controllers…</p>
+<main></main>
+<script>
+  function onHomeyReady(Homey) {
+    Homey.ready();
+    const intro = document.getElementById('intro');
+    Homey.api('GET', '/white', null, (err, devices) => {
+      if (err) { intro.textContent = 'Could not load controllers. Reopen settings to try again.'; return; }
+      intro.textContent = devices.length
+        ? 'Match W and X to your RGBWX strip to enable colour temperature. If unsure, leave X independent.'
+        : 'No RGBWX controllers found. White channel mapping appears here for five-channel pixels.';
+      for (const device of devices) {
+        const label = document.createElement('label');
+        label.textContent = device.name;
+        const select = document.createElement('select');
+        for (const [key, title] of [['independent','W white, X independent'],['w_warm','W warm, X cool'],['x_warm','W cool, X warm']])
+          select.add(new Option(title,key));
+        select.value = device.order;
+        select.disabled = !device.online;
+        const status = document.createElement('output');
+        status.textContent = device.online ? '' : 'Controller offline';
+        select.onchange = () => {
+          select.disabled = true;
+          status.textContent = 'Saving…';
+          Homey.api('PUT', '/white/' + encodeURIComponent(device.id), {order:select.value}, (error, saved) => {
+            if (error || !saved) {
+              select.value = device.order;
+              status.textContent = 'Could not confirm the change. Reopen settings and check the controller.';
+              return;
+            }
+            device.order = saved.order;
+            select.value = saved.order;
+            status.textContent = 'Saved in Homey';
+            select.disabled = false;
+          });
+        };
+        label.append(select);
+        document.querySelector('main').append(label,status);
+      }
+    });
+  }
+</script>
+</body></html>

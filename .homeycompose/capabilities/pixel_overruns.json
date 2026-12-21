@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Pixel faults · Overruns"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "insights": true,
+  "chartType": "stepLine",
+  "min": 0,
+  "units": {
+    "en": "/min"
+  },
+  "icon": "/assets/sensors/frame_overruns.svg"
+}

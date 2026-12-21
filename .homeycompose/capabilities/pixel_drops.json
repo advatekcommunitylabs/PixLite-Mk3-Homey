@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Pixel faults · Dropped frames"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "insights": true,
+  "chartType": "stepLine",
+  "min": 0,
+  "units": {
+    "en": "/min"
+  },
+  "icon": "/assets/sensors/frame_drops.svg"
+}

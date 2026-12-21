@@ -1,0 +1,13 @@
+{
+  "type": "number",
+  "title": { "en": "White brightness" },
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "icon": "/assets/sensors/brightness.svg",
+  "uiComponent": "slider",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "units": { "en": "%" }
+}

@@ -1,6 +1,6 @@
 {
   "name": {
-    "en": "PixLite Mk3"
+    "en": "PixLite® Mk3"
   },
   "class": "light",
   "connectivity": ["lan"],
@@ -16,11 +16,41 @@
     "light_saturation",
     "show_health",
     "show_storage",
+    "button.indicators_off",
+    "button.indicators_on",
+    "button.identify",
     "button.live",
     "button.freeze",
     "button.blank"
   ],
   "capabilitiesOptions": {
+    "button.indicators_off": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Disable indicator LEDs and save"
+      },
+      "desc": {
+        "en": "Turn off the status and Ethernet LEDs and save this setting on PixLite."
+      }
+    },
+    "button.indicators_on": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Enable indicator LEDs and save"
+      },
+      "desc": {
+        "en": "Turn on the status and Ethernet LEDs and save this setting on PixLite."
+      }
+    },
+    "button.identify": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Identify PixLite"
+      },
+      "desc": {
+        "en": "Flash the status LED for 10 seconds. This ends Identify on other PixLites on the same subnet."
+      }
+    },
     "button.live": {
       "maintenanceAction": true,
       "title": {

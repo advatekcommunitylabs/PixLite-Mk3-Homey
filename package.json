@@ -1,11 +1,11 @@
 {
   "name": "com.advateklighting.pixlite",
-  "version": "0.1.0",
+  "version": "0.1.30",
   "private": true,
   "scripts": {
     "check": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
-    "build": "tsc",
+    "build": "tsc && node scripts/build-assets.cjs",
     "setup": "node -e \"require('node:fs').copyFileSync('.homeycompose/app.json','app.json')\""
   },
   "dependencies": {

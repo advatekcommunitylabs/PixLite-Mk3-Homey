@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Output frame rate"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "insights": true,
+  "min": 0,
+  "units": {
+    "en": "fps"
+  },
+  "icon": "/assets/sensors/show_signal.svg"
+}

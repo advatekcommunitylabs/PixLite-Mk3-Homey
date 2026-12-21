@@ -5,16 +5,6 @@ import { isIPv4 } from 'node:net';
 export const MK3 = 0x50697833;
 export type Found = { mac: string; ip: string; name: string };
 
-// Use the verified product name, never the editable controller nickname.
-export function deviceIcon(product: string, choice?: string) {
-  if (choice === 'strip') return '/pixel-strip.svg';
-  if (choice !== 'auto') return '/pixel-matrix.svg';
-  if (/\bE16-S\b/i.test(product)) return '/e16-s.svg';
-  if (/\bE4-S\b/i.test(product)) return '/e4-s.svg';
-  if (/\b(T8|T16X)-S\b/i.test(product)) return '/transmitter.svg';
-  return '/icon.svg';
-}
-
 // ADAR discovery only. Exclude previous replies to keep subsequent rounds small.
 export function query(known: string[]) {
   const ids = known.slice(0, 50);
