@@ -76,7 +76,7 @@ export function level(
   };
 }
 
-export function brightness(s: State, stats: State, out = 'Pix') {
+export function intensityState(s: State, stats: State, out = 'Pix') {
   const target = s.outInt?.find((t: State) => t.out === out);
   const live =
     out === 'Pix' ? stats.pixData?.liveIntAv : stats.auxData?.liveIntAv?.[Number(out.slice(4)) - 1];
@@ -85,8 +85,14 @@ export function brightness(s: State, stats: State, out = 'Pix') {
     (target.progPri !== 'Hi' && (target.progPri !== 'Lo' || typeof live !== 'boolean'))
   )
     return null;
-  const fc = target.fc?.[target.progPri === 'Lo' && live ? 0 : 1];
-  return Number.isInteger(fc) && fc >= 0 && fc <= 255 ? fc / 255 : null;
+  const useLive = target.progPri === 'Lo' && live;
+  const fc = target.fc[useLive ? 0 : 1];
+  if (!Number.isInteger(fc) || fc < 0 || fc > 255) return null;
+  return { dim: fc / 255, source: useLive ? 'Live input' : 'Programmed' };
+}
+
+export function brightness(s: State, stats: State, out = 'Pix') {
+  return intensityState(s, stats, out)?.dim ?? null;
 }
 
 export function filename(file: string) {

@@ -257,6 +257,8 @@ function readings() {
     row('Mode', v.show_mode) +
     row('Playlist', state.playlists.find((p) => p.id === state.active)?.name) +
     row('Scene', state.scenes.find((p) => p.id === (state.item || state.active))?.name) +
+    row('Pixel brightness', number(v.dim) ? Math.round(v.dim * 100) : null, '%') +
+    row('Brightness source', state.intensitySource) +
     row('CPU temperature', temp, ' °C') +
     row('CPU load', v.controller_cpu, '%') +
     row('Pixel input', v.show_signal, ' fps') +

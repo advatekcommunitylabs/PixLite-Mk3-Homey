@@ -12,6 +12,7 @@ import {
   active,
   auxLiveState,
   brightness,
+  intensityState,
   flowBrightness,
   level,
   outputs,
@@ -335,6 +336,20 @@ class Device extends Homey.Device {
       this.lastStats = 0;
     }
     const s = await this.api.status();
+    if (force || now - this.lastStats >= this.api.sampleSeconds * 1000) {
+      this.stats = await this.api.statistics(this.config, !force).catch(() => ({}));
+      this.lastStats = now;
+    }
+    // On connection, reflect the actual output before waiting for the SD card.
+    // A capability update reports state to Homey without issuing a lighting command.
+    if (force) {
+      const dim = brightness(s, this.stats);
+      if (dim !== null && !(now < this.fadeUntil && brightness(s, {}) !== null)) {
+        if (this.getCapabilityValue('dim') !== dim) await this.setCapabilityValue('dim', dim);
+        if (this.getCapabilityValue('onoff') !== (dim > 0))
+          await this.setCapabilityValue('onoff', dim > 0);
+      }
+    }
     if (
       reload ||
       this.api.filesChanged ||
@@ -342,10 +357,6 @@ class Device extends Homey.Device {
       s.store?.length !== this.status.store?.length
     )
       await this.loadFiles(s);
-    if (force || now - this.lastStats >= this.api.sampleSeconds * 1000) {
-      this.stats = await this.api.statistics(this.config, true).catch(() => ({}));
-      this.lastStats = now;
-    }
     const type = this.config.pix.colorType;
     const mapping = this.getStoreValue('white_order');
     await this.syncLight(type, mapping);
@@ -697,6 +708,7 @@ class Device extends Homey.Device {
           : undefined,
       paused: this.status.state?.paus === true,
       fileError: this.fileError,
+      intensitySource: intensityState(this.status, this.stats)?.source,
       health: this.health.summary(values, Date.now()),
       auxLive,
       values,

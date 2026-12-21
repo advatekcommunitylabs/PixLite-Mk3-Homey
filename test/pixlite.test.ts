@@ -5,6 +5,7 @@ import {
   active,
   auxLiveState,
   flowBrightness,
+  intensityState,
   outputs,
   level,
   playback,
@@ -331,6 +332,23 @@ test('model and port mode gate statistics requests and DMX readings', async () =
       assert.equal(outage['frame_drops.1']?.value, enabled ? null : undefined);
       assert.equal(outage['port_fuse.pixel1']?.value, model === 'A4-S' ? null : undefined);
     }
+  }
+});
+
+test('initial intensity follows the active source, including a live blackout', () => {
+  for (const [progPri, liveIntAv, live, expected, source] of [
+    ['Lo', true, 51, 0.2, 'Live input'],
+    ['Lo', true, 0, 0, 'Live input'],
+    ['Lo', false, 51, 0.8, 'Programmed'],
+    ['Hi', true, 51, 0.8, 'Programmed'],
+    ['Hi', undefined, 51, 0.8, 'Programmed'],
+  ] as const) {
+    const status = { outInt: [{ out: 'Pix', progPri, fc: [live, 204] }] };
+    const stats = { pixData: { liveIntAv } };
+    assert.deepEqual(intensityState(status, stats), { dim: expected, source });
+    const data = readings({}, {}, status, stats);
+    assert.equal(data.dim.value, expected);
+    assert.equal(data.onoff.value, expected > 0);
   }
 });
 
