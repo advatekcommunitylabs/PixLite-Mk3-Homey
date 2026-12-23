@@ -19,11 +19,13 @@ Start a garden light show at sunset, dim it later and let it fade out at midnigh
 3. **Connect.** With the preview running, add **Advatek → PixLite® Mk3** in Homey. Match the MAC address to the label. Choose **Operator** for everyday lighting or **Administrator** for maintenance. Passwords are optional and require HTTPS.
 4. **Play.** Choose a scene or playlist from the light in Homey. Scenes appear first. Playback starts when you stop scrolling.
 
+To change the tile after pairing, open the device in Homey and choose **Settings → Icon**. Repair leaves your icon choice alone.
+
 ## Control a room from your dashboard
 
-<img src="widgets/lighting/preview-dark.png" width="250" alt="Garden lighting widget showing scenes, a playlist, brightness and A4-S readings">
+<img src="widgets/lighting/preview-dark.png" width="250" alt="PixLite player preview with a power button and brightness slider">
 
-Add **PixLite® scenes & playlists** to a Homey dashboard and select a controller. Switch between artwork and a list of names. The artwork is illustrative. Live readings depend on your model.
+Add **PixLite® player** to a Homey dashboard and select a controller. Open **Scenes and playlists** and tap a name to play it. The list closes once playback is confirmed. While a playlist runs, the player shows the current scene and the playlist it belongs to. Tap a shortened title to read it in full. Expand **Live readings** for measurements available on your model.
 
 ## Automate an evening
 
@@ -56,9 +58,9 @@ The **A4-S** also reports voltage, current and fuse status. Its total current ex
 <details>
 <summary>Live input and maintenance</summary>
 
-Use **Return to Live Data**, **Freeze outputs** or **Blank outputs** from Maintenance or a Flow. After blanking, select a source to resume. To let the live source set brightness too, use **Yield pixel brightness to live input**.
+Use **Return to Live Data**, **Freeze outputs** or **Blank outputs** from Maintenance or a Flow. After blanking, select a source to resume. To let the live source set brightness too, use **Return pixel brightness to live input**.
 
-Use **Repair** to switch to **Administrator** for Identify and the indicator LEDs. Changing the status and Ethernet LEDs saves the setting on PixLite. Resolve any unsaved changes in PixLite first.
+Use **Repair** to switch to **Administrator** for Identify and the indicator LEDs. Use **Advanced Settings → Enable indicator LEDs** to save the status and Ethernet LED setting on PixLite. Resolve any unsaved changes in PixLite first.
 
 **E16-S preview note.** Save indicator changes while idle. During playlist tests we observed overruns and a dropped frame around saves.
 

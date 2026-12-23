@@ -1,8 +1,8 @@
 {
   "name": {
-    "en": "PixLite® scenes & playlists"
+    "en": "PixLite® player"
   },
-  "height": 490,
+  "height": 282,
   "devices": {
     "type": "app",
     "singular": true

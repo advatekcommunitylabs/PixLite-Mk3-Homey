@@ -6,7 +6,7 @@
   "description": {
     "en": "From the world’s biggest stages to your home"
   },
-  "version": "0.1.31",
+  "version": "0.1.38",
   "compatibility": ">=12.9.0",
   "sdk": 3,
   "platforms": ["local"],
@@ -30,5 +30,5 @@
     "url": "https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey/issues"
   },
   "support": "https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey/issues",
-  "homepage": "https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey"
+  "homepage": "https://www.advateklighting.com/"
 }

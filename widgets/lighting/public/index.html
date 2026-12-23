@@ -14,29 +14,25 @@
           <h1 id="room">PixLite® Mk3</h1>
           <small id="model">Connecting…</small>
         </div>
-        <button class="all" id="layout" aria-label="List view" hidden></button
-        ><button
+        <button
           role="switch"
           aria-label="Power"
           aria-checked="false"
-          class="switch"
+          class="power-key"
           id="power"
           disabled
-        ></button>
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v9M6.6 5.8a8.5 8.5 0 1 0 10.8 0" />
+          </svg>
+        </button>
       </header>
       <p id="feedback" role="status" hidden></p>
       <section id="panel" hidden>
-        <section aria-label="Scenes">
-          <h2>Scenes</h2>
-          <div class="shows" id="scenes"></div>
-        </section>
-        <section aria-label="Playlists">
-          <h2>Playlists</h2>
-          <div class="shows" id="playlists"></div>
-        </section>
-        <p id="empty" hidden></p>
         <div class="row">
-          <div class="track"><span id="playIcon"></span><span id="playing"></span></div>
+          <button type="button" class="track" disabled>
+            <span id="playIcon"></span><span id="playing"></span>
+          </button>
           <div class="controls">
             <button id="previous" aria-label="Previous"></button
             ><button class="pause" id="pause" aria-label="Pause"></button
@@ -44,17 +40,32 @@
           </div>
         </div>
         <div id="levels"></div>
+        <details id="library">
+          <summary>Scenes and playlists</summary>
+          <section aria-label="Scenes">
+            <h2>Scenes</h2>
+            <div class="shows" id="scenes"></div>
+          </section>
+          <section aria-label="Playlists">
+            <h2>Playlists</h2>
+            <div class="shows" id="playlists"></div>
+          </section>
+          <p id="empty" hidden></p>
+        </details>
         <details id="white" hidden>
           <summary>White light</summary>
           <p class="note">White light replaces the current scene or live input.</p>
           <div id="whiteLevels"></div>
         </details>
-        <button class="fault" id="warning" aria-controls="details" aria-expanded="false" hidden></button>
-        <button class="foot" aria-expanded="false" aria-controls="details">
-          <span class="meter"></span
-          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
-        </button>
-        <div id="details" hidden></div>
+        <button class="fault" id="warning" aria-controls="readings details" aria-expanded="false" hidden></button>
+        <details id="readings">
+          <summary>Live readings</summary>
+          <button class="foot" aria-expanded="false" aria-controls="details">
+            <span class="meter"></span
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+          <div id="details" hidden></div>
+        </details>
       </section>
     </main>
     <script src="widget.js"></script>
