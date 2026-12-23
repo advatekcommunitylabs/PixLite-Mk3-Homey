@@ -129,6 +129,30 @@
   #pixlite #account label[for=user] { margin-top: 0; }
   #pixlite #status:empty, #pixlite #error:empty { display: none; }
   #pixlite #status { font-variant-numeric: tabular-nums; }
+  /* Reserve the track so the account controls stay put as results arrive. */
+  #pixlite .discovery {
+    flex: none;
+    height: 3px;
+    margin: 5px 4px 0;
+    border-radius: 3px;
+    overflow: hidden;
+    visibility: hidden;
+    background: var(--line);
+  }
+  #pixlite #controller[aria-busy="true"] + .discovery { visibility: visible; }
+  #pixlite #controller[aria-busy="true"] + .discovery::before {
+    content: "";
+    display: block;
+    height: 100%;
+    width: 40%;
+    border-radius: inherit;
+    background: #f15a2c;
+    animation: pixlite-search 1s ease-in-out infinite alternate;
+  }
+  @keyframes pixlite-search { to { transform: translateX(150%); } }
+  @media (prefers-reduced-motion: reduce) {
+    #pixlite #controller[aria-busy="true"] + .discovery::before { animation: none; margin: auto; }
+  }
   #pixlite #scenes { margin-top: 0; border-bottom: 1px solid var(--line); }
   #pixlite #scenes summary { color: var(--muted); font-size: 14px; font-weight: 500; }
   #pixlite #scenes svg { width: 20px; height: 20px; flex: none; }
@@ -172,10 +196,13 @@
   </details>
   <div class="row">
     <label for="controller">Controller</label>
-    <button type="button" id="scan" disabled>Search again</button>
+    <button type="button" id="scan" disabled>Refresh</button>
   </div>
-  <select id="controller" disabled aria-describedby="status"></select>
-  <p id="status" role="status">Searching…</p>
+  <select id="controller" disabled aria-describedby="status" aria-busy="true">
+    <option value="">Searching for PixLites…</option>
+  </select>
+  <div class="discovery" role="progressbar" aria-label="Searching for PixLites"></div>
+  <p id="status" role="status"></p>
   <div id="manual" hidden>
     <label for="address">IPv4 address</label>
     <input id="address" placeholder="192.168.1.10" inputmode="decimal" autocomplete="off" required disabled />
@@ -207,6 +234,8 @@
 <script>
   const el = (id) => document.getElementById(id);
   const list = el('controller');
+  const refresh = el('scan');
+  let refreshQueued = false;
   const submit = el('connect');
   let devices = [];
   let repair = false;
@@ -228,7 +257,7 @@
   function select() {
     const hit = devices[list.value];
     const manual = list.value === 'manual';
-    submit.disabled = !hit && !manual;
+    submit.disabled = !manual && (!hit || hit.paired);
     el('manual').hidden = !manual;
     el('address').disabled = el('mac').disabled = !manual;
     el('address').value = el('mac').value = '';
@@ -240,28 +269,45 @@
   async function search() {
     // Discovery order can change between scans. Never silently switch controllers.
     const previous = devices[list.value]?.mac;
-    el('scan').disabled = submit.disabled = list.disabled = true;
+    submit.disabled = list.disabled = true;
+    refresh.disabled = false;
     el('manual').hidden = true;
     el('error').textContent = el('password').value = '';
-    el('status').textContent = 'Searching…';
-    list.replaceChildren();
+    el('status').textContent = '';
+    list.setAttribute('aria-busy', 'true');
+    list.replaceChildren(new Option('Searching for PixLites…', ''));
     devices = [];
-    try {
-      devices = await Homey.emit('scan');
-    } catch {
-      // Manual entry is available even if multicast discovery fails.
-    }
-    const selected = devices.findIndex((d) => d.mac === previous);
-    const choose = selected < 0 && (devices.length > 1 || (previous && devices.length));
+    // Allow one pending refresh without opening concurrent discovery sockets.
+    do {
+      refreshQueued = false;
+      try {
+        const results = await Homey.emit('scan');
+        devices = Array.isArray(results) ? results : [];
+      } catch {
+        devices = []; // Keep manual entry available after a failed scan.
+      }
+      if (refreshQueued) refresh.textContent = 'Refreshing…';
+    } while (refreshQueued);
+    list.removeAttribute('aria-busy');
+    refresh.textContent = 'Refresh';
+    const available = devices.filter((d) => !d.paired);
+    const selected = devices.findIndex((d) => !d.paired && d.mac === previous);
+    const allPaired = devices.length > 0 && !available.length;
+    const choose = selected < 0 && (available.length > 1 || allPaired || (previous && devices.length));
     list.replaceChildren(
-      ...(choose ? [new Option('Choose a PixLite', '')] : []),
-      ...devices.map((d, i) => new Option(d.name + ' · ' + d.ip, i)),
+      ...(choose ? [new Option(allPaired ? 'All found PixLites are paired' : 'Choose a PixLite', '')] : []),
+      ...devices.map((d, i) => {
+        const option = new Option((d.paired ? 'Paired · ' : '') + d.name + ' · ' + d.ip, i);
+        option.disabled = !!d.paired;
+        return option;
+      }),
       new Option('Enter addresses manually', 'manual'),
     );
     if (selected >= 0) list.value = String(selected);
     select();
+    if (allPaired) el('status').textContent = 'To reconnect, open the device in Homey and choose Maintenance > Try to Repair.';
     if (!devices.length) el('status').textContent = 'No PixLite found. Check the network or enter its addresses.';
-    el('scan').disabled = list.disabled = false;
+    refresh.disabled = list.disabled = false;
   }
   // Keep the pairing form open while the user views Advatek's setup tools.
   for (const link of el('scenes').querySelectorAll('a')) {
@@ -271,7 +317,12 @@
       Homey.popup(link.href);
     };
   }
-  el('scan').onclick = search;
+  refresh.onclick = () => {
+    if (!list.hasAttribute('aria-busy')) return search();
+    refreshQueued = true;
+    refresh.disabled = true;
+    refresh.textContent = 'Refresh queued';
+  };
   el('user').onchange = account;
   el('plain').onchange = security;
   list.onchange = select;
@@ -281,7 +332,7 @@
     el('error').textContent = '';
     const fields = [...el('pixlite').querySelectorAll('select:enabled, input:enabled')];
     for (const field of fields) field.disabled = true;
-    submit.disabled = el('scan').disabled = true;
+    submit.disabled = refresh.disabled = true;
     submit.textContent = 'Connecting…';
     const selected = devices[list.value];
     try {
@@ -304,7 +355,7 @@
       }
       submit.textContent = repair ? 'Save connection' : 'Connect';
       for (const field of fields) field.disabled = false;
-      submit.disabled = el('scan').disabled = false;
+      submit.disabled = refresh.disabled = false;
     } finally {
       el('password').value = '';
     }
@@ -321,6 +372,8 @@
     account();
     return search();
   }).catch(() => {
+    list.removeAttribute('aria-busy');
+    list.replaceChildren(new Option('Connection unavailable', ''));
     el('error').textContent = 'Unable to load this connection. Close this screen and try again.';
   });
 </script>

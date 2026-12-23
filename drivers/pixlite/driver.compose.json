@@ -16,32 +16,12 @@
     "light_saturation",
     "show_health",
     "show_storage",
-    "button.indicators_off",
-    "button.indicators_on",
     "button.identify",
     "button.live",
     "button.freeze",
     "button.blank"
   ],
   "capabilitiesOptions": {
-    "button.indicators_off": {
-      "maintenanceAction": true,
-      "title": {
-        "en": "Disable indicator LEDs and save"
-      },
-      "desc": {
-        "en": "Turn off the status and Ethernet LEDs and save this setting on PixLite."
-      }
-    },
-    "button.indicators_on": {
-      "maintenanceAction": true,
-      "title": {
-        "en": "Enable indicator LEDs and save"
-      },
-      "desc": {
-        "en": "Turn on the status and Ethernet LEDs and save this setting on PixLite."
-      }
-    },
     "button.identify": {
       "maintenanceAction": true,
       "title": {

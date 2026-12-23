@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import test, { TestContext } from 'node:test';
 import WebSocket, { WebSocketServer } from 'ws';
-import { AccessError, SecureSession } from '../lib/transport';
+import { AccessError, SecureSession, SessionLost } from '../lib/transport';
 
 const target = {
   ip: '192.0.2.1',
@@ -59,9 +59,12 @@ test('statistics notifications never complete a pending command or survive recon
     );
     ws.send(JSON.stringify({ resp: 'statusRead', id }));
   });
-  assert.deepEqual(await session.request(request), { resp: 'statusRead', id: 1 });
+  assert.deepEqual(await session.request(request), {
+    resp: 'statusRead',
+    id: 1,
+  });
   assert.deepEqual(session.statistics?.data.dev, { bankVolt: [12000] });
-  await assert.rejects(session.request({ ...request, id: 2 }), /closed/);
+  await assert.rejects(session.request({ ...request, id: 2 }), SessionLost);
   await session.open(target);
   assert.equal(session.statistics, undefined);
 });
@@ -115,7 +118,10 @@ test('yield the connection slot when PixLite signals too many clients', async (t
   const session = await fixture(t, (ws) =>
     ws.send(JSON.stringify({ notify: 'disconnect', params: { reason: { code: 0 } } })),
   );
-  await assert.rejects(session.request(request), /closed/);
+  await assert.rejects(
+    session.request(request),
+    (e) => e instanceof Error && !(e instanceof SessionLost) && /closed/.test(e.message),
+  );
   await assert.rejects(session.open(target), /unavailable/);
 });
 

@@ -7,3 +7,4 @@ env.json
 .env*
 coverage/
 .DS_Store
+*.tgz

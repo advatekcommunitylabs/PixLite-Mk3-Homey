@@ -7,6 +7,11 @@ import { actions, adminActions, PixLite } from '../../lib/pixlite';
 import { readings, isSensor } from '../../lib/readings';
 import type { Connection } from '../../lib/transport';
 import type Device from './device';
+import { pairingIcon } from './pairing-icon';
+
+function normaliseMac(value: unknown) {
+  return String(value).replace(/[:\s-]/g, '').toUpperCase();
+}
 
 class Driver extends Homey.Driver {
   async onInit() {
@@ -63,21 +68,32 @@ class Driver extends Homey.Driver {
 
   private setup(session: PairSession, existing?: Device) {
     const scan = new AbortController();
+    const paired = (mac: string) =>
+      this.getDevices().some((device) => normaliseMac(device.getData().id) === mac);
+    const checkPairing = (mac: string) => {
+      if (!existing && paired(mac))
+        throw Error('Already paired. Open the device in Homey and choose Maintenance > Try to Repair.');
+    };
     // Pair and Repair share the same view. Repair is locked to the original controller.
     session.setHandler('account', async () => existing?.getStoreValue('connection').user ?? null);
     session.setHandler('disconnect', () => scan.abort());
     session.setHandler('scan', async () => {
       const results = await this.onPairListDevices(scan.signal);
       return results
-        .filter((d) => !existing || d.data.id === existing.getData().id)
-        .map((d) => ({ mac: d.data.id, name: d.name, ip: d.store.ip }));
+        .filter((d) => !existing || normaliseMac(d.data.id) === normaliseMac(existing.getData().id))
+        .map((d) => ({
+          mac: d.data.id,
+          name: d.name,
+          ip: d.store.ip,
+          paired: !existing && paired(normaliseMac(d.data.id)),
+        }))
+        .sort((a, b) => Number(a.paired) - Number(b.paired));
     });
     session.setHandler('connect', async (input) => {
-      const mac = String(input.mac)
-        .replace(/[:\s-]/g, '')
-        .toUpperCase();
-      if (!/^[0-9A-F]{12}$/.test(mac) || (existing && existing.getData().id !== mac))
+      const mac = normaliseMac(input.mac);
+      if (!/^[0-9A-F]{12}$/.test(mac) || (existing && normaliseMac(existing.getData().id) !== mac))
         throw Error('Check the MAC on the PixLite label.');
+      checkPairing(mac);
       if (input.user !== 'oper' && input.user !== 'admin') throw Error('Choose a PixLite account.');
       if (input.https !== true && input.password) throw Error('Use HTTPS for password access.');
       const connection: Connection = {
@@ -102,8 +118,11 @@ class Driver extends Homey.Driver {
         const sensors = Object.keys(readings(info, config, status, stats)).filter(
           (id) => isSensor(id) || id === 'show_health' || id === 'show_storage',
         );
+        // Another pairing session may have finished during the network reads.
+        checkPairing(mac);
         return {
           name: config.dev?.nickname?.trim() || info.prodName,
+          ...pairingIcon(info),
           ...(typeof config.dev?.indsEn === 'boolean' && {
             settings: { indicator_leds: config.dev.indsEn },
           }),

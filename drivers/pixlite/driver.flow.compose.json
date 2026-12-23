@@ -166,7 +166,7 @@
     {
       "id": "yield_live",
       "title": {
-        "en": "Yield pixel brightness to live input"
+        "en": "Return pixel brightness to live input"
       },
       "hint": {
         "en": "Let a live source control pixel brightness when available. Otherwise the last programmed brightness applies."
@@ -175,10 +175,10 @@
     {
       "id": "yield_dmx",
       "title": {
-        "en": "Yield DMX brightness to live input"
+        "en": "Return DMX brightness to live input"
       },
       "titleFormatted": {
-        "en": "Yield [[port]] brightness to live input"
+        "en": "Return [[port]] brightness to live input"
       },
       "args": [
         {

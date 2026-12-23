@@ -8,21 +8,13 @@ function target(homey, params) {
   return device;
 }
 
-function snapshot(device, instance) {
-  return { ...device.widgetState(), list: device.getStoreValue('list_' + instance) !== false };
-}
-
 module.exports = {
   async state({ homey, params }) {
-    return snapshot(target(homey, params), params.instance);
+    return target(homey, params).widgetState();
   },
   async control({ homey, params, body }) {
     const device = target(homey, params);
-    if (body.action === 'list' && typeof body.value === 'boolean') {
-      await device.setStoreValue('list_' + params.instance, body.value);
-    } else {
-      await device.widgetControl(body.action, body.value);
-    }
-    return snapshot(device, params.instance);
+    await device.widgetControl(body.action, body.value);
+    return device.widgetState();
   },
 };

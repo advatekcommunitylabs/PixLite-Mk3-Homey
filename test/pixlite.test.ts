@@ -5,6 +5,7 @@ import {
   active,
   auxLiveState,
   flowBrightness,
+  intensityState,
   outputs,
   level,
   playback,
@@ -51,6 +52,8 @@ test('compact view keeps playback and essentials without hiding lighting control
     'measure_current.pixel1',
     'port_fuse.pixel1',
     'measure_voltage.pixel1',
+    'output_fps',
+    'output_fps.1',
     'measure_current.outputs',
     'show_health',
     'show_signal',
@@ -331,6 +334,23 @@ test('model and port mode gate statistics requests and DMX readings', async () =
       assert.equal(outage['frame_drops.1']?.value, enabled ? null : undefined);
       assert.equal(outage['port_fuse.pixel1']?.value, model === 'A4-S' ? null : undefined);
     }
+  }
+});
+
+test('initial intensity follows the active source, including a live blackout', () => {
+  for (const [progPri, liveIntAv, live, expected, source] of [
+    ['Lo', true, 51, 0.2, 'Live input'],
+    ['Lo', true, 0, 0, 'Live input'],
+    ['Lo', false, 51, 0.8, 'Programmed'],
+    ['Hi', true, 51, 0.8, 'Programmed'],
+    ['Hi', undefined, 51, 0.8, 'Programmed'],
+  ] as const) {
+    const status = { outInt: [{ out: 'Pix', progPri, fc: [live, 204] }] };
+    const stats = { pixData: { liveIntAv } };
+    assert.deepEqual(intensityState(status, stats), { dim: expected, source });
+    const data = readings({}, {}, status, stats);
+    assert.equal(data.dim.value, expected);
+    assert.equal(data.onoff.value, expected > 0);
   }
 });
 
@@ -693,14 +713,14 @@ test('A4-S groups each output with its fuse and keeps diagnostics last', () => {
     'show_mode',
     'now_playing',
     'measure_temperature.cpu',
-    'measure_voltage.bank1',
-    ...[1, 2, 3, 4].flatMap((n) => ['measure_current.pixel' + n, 'port_fuse.pixel' + n]),
-    'measure_current.outputs',
     'show_health',
-    'show_signal',
-    'show_storage',
+    'measure_voltage.bank1',
+    'measure_current.outputs',
+    ...[1, 2, 3, 4].flatMap((n) => ['measure_current.pixel' + n, 'port_fuse.pixel' + n]),
     'frame_overruns',
     'frame_drops',
+    'show_signal',
+    'show_storage',
     'pixel_watts',
     ...[1, 2, 3, 4].map((n) => 'pixel_watts.pixel' + n),
   ]);
@@ -722,10 +742,10 @@ test('A4-S groups each output with its fuse and keeps diagnostics last', () => {
     'now_playing',
     'measure_temperature.cpu',
     'show_health',
-    'show_signal',
-    'show_storage',
     'frame_overruns',
     'frame_drops',
+    'show_signal',
+    'show_storage',
     'measure_power',
   ]);
 });
@@ -909,4 +929,46 @@ test('DMX handback follows each configured output independently of signal presen
   cfg.auxPort.mode[1] = 'Disabled';
   assert.equal(state(2), undefined);
   assert.equal(auxLiveState({}, status, stats, 2), undefined);
+});
+
+test('detailed readings compare outputs in port order before faults and input', () => {
+  const dev = { auxPorts: 3 };
+  const config = { auxPort: { mode: ['DMX512Out', 'DMX512In', 'DMX512Out'] } };
+  const stats = {
+    pixData: { inFrmRate: 30, outFrmRate: 34, overrun: 2, overrunDrop: 0 },
+    auxData: { outFrmRate: [1, 99, 0], overrun: [0, 8, 1], overrunDrop: [0, 2, 0] },
+  };
+  const data = readings(dev, config, {}, stats);
+  const ids = Object.keys(data);
+  assert.deepEqual(ids.filter(isDetail), [
+    'output_fps',
+    'output_fps.1',
+    'output_fps.3',
+    'frame_overruns',
+    'frame_drops',
+    'frame_overruns.1',
+    'frame_drops.1',
+    'frame_overruns.3',
+    'frame_drops.3',
+    'show_signal',
+    'show_storage',
+  ]);
+  assert.deepEqual(
+    ids.filter((id) => id.startsWith('output_fps')).map((id) => data[id].value),
+    [34, 1, 0],
+  );
+  assert.equal(data.show_signal.value, 30);
+  const missing = readings(dev, config, {}, {}, ids);
+  for (const id of ['output_fps', 'output_fps.1', 'output_fps.3', 'show_signal'])
+    assert.equal(missing[id].value, null);
+  assert.deepEqual(readings(dev, config, {}, stats, ids), data);
+});
+
+test('fault charts log the first quiet minute, a fault and recovery', () => {
+  const counter = new MinuteCounter();
+  for (let second = 0; second <= 180; second += 5) {
+    const sample = counter.sample(second < 75 ? 10 : 11, second * 1000);
+    assert.equal(sample, second < 60 ? null : second >= 120 && second < 180 ? 1 : 0);
+  }
+  assert.equal(counter.sample(12, 195001), null);
 });
