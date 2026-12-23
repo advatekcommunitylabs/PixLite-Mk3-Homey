@@ -97,13 +97,14 @@ async function secure(ip: string, mac: string) {
       ca: root.toString(),
       rejectUnauthorized: false,
     });
-    const fail = () => {
+    const fail = (error = Error('Cannot verify PixLite HTTPS. Check address, MAC and certificate.')) => {
       clearTimeout(timer);
       socket.destroy();
-      reject(Error('Cannot verify PixLite HTTPS. Check address, MAC and certificate.'));
+      reject(error);
     };
-    const timer = setTimeout(fail, 5000);
-    socket.once('error', fail);
+    const lost = () => fail(new SessionLost('PixLite connection interrupted.'));
+    const timer = setTimeout(lost, 5000);
+    socket.once('error', lost);
     socket.once('secureConnect', async () => {
       try {
         if (
@@ -124,6 +125,7 @@ async function secure(ip: string, mac: string) {
   });
 }
 export class AccessError extends Error {}
+export class SessionLost extends Error {}
 export type Connection = {
   ip: string;
   mac: string;
@@ -163,7 +165,7 @@ export async function exchange(c: Connection, body?: Request) {
     const fail = () => {
       clearTimeout(timer);
       request.destroy();
-      reject(Error('PixLite did not respond. Check the local network.'));
+      reject(new SessionLost('PixLite did not respond. Check the local network.'));
     };
     request.once('error', fail).once('response', (res) => {
       let size = 0;
@@ -240,7 +242,7 @@ export class SecureSession {
     this.configChanged = true;
     this.filesChanged = true;
     return new Promise<void>((resolve, reject) => {
-      const fail = (err = Error('PixLite connection closed. Check controller status.')) => {
+      const fail = (err = new SessionLost('PixLite connection closed. Check controller status.')) => {
         reject(err);
         if (this.socket !== ws) return;
         this.socket = undefined;
@@ -272,7 +274,10 @@ export class SecureSession {
           }
           if (message.notify === 'disconnect') {
             const code = message.params?.reason?.code;
-            if (code === 0) this.retryAfter = Date.now() + 60000;
+            if (code === 0) {
+              this.retryAfter = Date.now() + 60000;
+              return fail(Error('PixLite connection closed. Too many clients.'));
+            }
             fail(code === 1 ? new AccessError('Check the PixLite password.') : undefined);
           } else if (
             !message.notify &&
@@ -297,7 +302,8 @@ export class SecureSession {
 
   async request(body: Request) {
     const ws = this.socket;
-    if (!ws || !this.connected || this.pending) throw Error('PixLite session unavailable.');
+    if (!ws || !this.connected) throw new SessionLost('PixLite session unavailable.');
+    if (this.pending) throw Error('PixLite session unavailable.');
     // Clear before sending so notifications during a read survive the response.
     if (body.req === 'configRead') this.configChanged = false;
     if (body.req === 'fileList') this.filesChanged = false;

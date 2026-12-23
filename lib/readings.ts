@@ -16,7 +16,7 @@ export type Reading = {
 
 // Change only the panel. Keep the same capability IDs for history and Flows.
 export function isDetail(id: string) {
-  return /^(show_signal$|output_fps\.|show_storage$|frame_(drops|overruns)(\.|$)|port_fuse\.|measure_(current|voltage)\.pixel)/.test(
+  return /^(show_signal$|output_fps(\.|$)|show_storage$|frame_(drops|overruns)(\.|$)|port_fuse\.|measure_(current|voltage)\.pixel)/.test(
     id,
   );
 }
@@ -30,13 +30,13 @@ export function outputWarning(fuses: Map<string, string>, mode: Reading['value']
 }
 
 export function insightsOnly(id: string) {
-  return /^(controller_cpu$|output_fps$|pixel_watts(\.|$)|measure_power$)/.test(id);
+  return /^(controller_cpu$|pixel_watts(\.|$)|measure_power$)/.test(id);
 }
 
 export function isSensor(id: string) {
   return (
     insightsOnly(id) ||
-    /^(show_signal$|output_fps\.|measure_temperature\.cpu$|frame_(drops|overruns)(\.|$)|measure_(voltage|current)\.|port_fuse\.)/.test(
+    /^(show_signal$|output_fps(\.|$)|measure_temperature\.cpu$|frame_(drops|overruns)(\.|$)|measure_(voltage|current)\.|port_fuse\.)/.test(
       id,
     )
   );
@@ -181,6 +181,7 @@ export function readings(
   const playing = showName(inPlaylist ? item : file);
   add('now_playing', file ? playing + (status.state?.paus ? ' (paused)' : '') : 'None');
   add('measure_temperature.cpu', number(stats.dev?.temp?.current));
+  add('show_health', playbackError(status) ?? status.status);
   const a4 = isA4S(dev);
   for (let i = 0; a4 && i < Math.min(dev.pwrBanksIn, 64); i++) {
     add(
@@ -190,6 +191,15 @@ export function readings(
     );
   }
   const power = stats.pixPwrOuts ?? {};
+  // Total only the measured outputs. Externally powered LEDs are outside the controller.
+  if (a4 && dev.pwrOut && dev.pixPorts === 4) {
+    const amps = [1, 2, 3, 4].map((n) => number(power.current?.[n - 1], 1000));
+    const total = amps.every((v) => typeof v === 'number')
+      ? Math.round(amps.reduce((sum, v) => sum + v, 0) * 1000) / 1000
+      : null;
+    add('measure_current.outputs', total, 'Total output current');
+  }
+
   for (let i = 0; a4 && i < Math.min(dev.pixPorts, 4); i++) {
     const suffix = '.pixel' + (i + 1),
       title = 'Pixel ' + (i + 1);
@@ -209,31 +219,7 @@ export function readings(
       title + ' fuse',
     );
   }
-  // Total only the measured outputs. Externally powered LEDs are outside the controller.
-  if (a4 && dev.pwrOut && dev.pixPorts === 4) {
-    const amps = [1, 2, 3, 4].map((n) => result['measure_current.pixel' + n]?.value);
-    const total = amps.every((v) => typeof v === 'number')
-      ? Math.round(amps.reduce((sum, v) => sum + v, 0) * 1000) / 1000
-      : null;
-    add('measure_current.outputs', total, 'Total output current');
-  }
-  add('show_health', playbackError(status) ?? status.status);
-  add('show_signal', number(stats.pixData?.inFrmRate));
-  const card = status.store?.find((v: State) => v.typ === 'MicroSD');
-  add('show_storage', card?.fs ?? (status.store?.length === 0 ? 'No card' : null));
-  add('frame_overruns', number(stats.pixData?.overrun));
-  add('frame_drops', number(stats.pixData?.overrunDrop));
   const dmx = outputs(dev, config);
-  for (const n of dmx) {
-    const fc = brightness(status, stats, 'Aux:' + n);
-    if (fc !== null || retain.includes('aux_level.' + n))
-      add('aux_level.' + n, fc === null ? null : Math.round(fc * 100), 'DMX ' + n + ' brightness');
-    add('frame_overruns.' + n, number(stats.auxData?.overrun?.[n - 1]), 'DMX ' + n + ' overruns');
-    add('frame_drops.' + n, number(stats.auxData?.overrunDrop?.[n - 1]), 'DMX ' + n + ' drops');
-  }
-  // Never add the individual LED loads to Homey's household total.
-  const cpu = number(stats.dev?.cpu);
-  add('controller_cpu', cpu !== null && cpu >= 0 && cpu <= 100 ? cpu : null, 'CPU usage');
   add('output_fps', number(stats.pixData?.outFrmRate), 'Pixel output frame rate');
   for (const n of dmx)
     add(
@@ -241,6 +227,21 @@ export function readings(
       number(stats.auxData?.outFrmRate?.[n - 1]),
       'DMX ' + n + ' output frame rate',
     );
+  add('frame_overruns', number(stats.pixData?.overrun));
+  add('frame_drops', number(stats.pixData?.overrunDrop));
+  for (const n of dmx) {
+    const fc = brightness(status, stats, 'Aux:' + n);
+    if (fc !== null || retain.includes('aux_level.' + n))
+      add('aux_level.' + n, fc === null ? null : Math.round(fc * 100), 'DMX ' + n + ' brightness');
+    add('frame_overruns.' + n, number(stats.auxData?.overrun?.[n - 1]), 'DMX ' + n + ' overruns');
+    add('frame_drops.' + n, number(stats.auxData?.overrunDrop?.[n - 1]), 'DMX ' + n + ' drops');
+  }
+  add('show_signal', number(stats.pixData?.inFrmRate));
+  const card = status.store?.find((v: State) => v.typ === 'MicroSD');
+  add('show_storage', card?.fs ?? (status.store?.length === 0 ? 'No card' : null));
+  // Never add the individual LED loads to Homey's household total.
+  const cpu = number(stats.dev?.cpu);
+  add('controller_cpu', cpu !== null && cpu >= 0 && cpu <= 100 ? cpu : null, 'CPU usage');
   const watts = controllerWatts(dev);
   if (watts !== undefined) add('measure_power', watts, 'Controller estimate (max)');
   if (a4 && dev.pwrOut === true && dev.pixPorts === 4) {

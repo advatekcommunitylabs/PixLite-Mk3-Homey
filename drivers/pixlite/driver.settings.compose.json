@@ -75,7 +75,7 @@
     },
     "value": false,
     "hint": {
-      "en": "Restore brightness when live input holds the pixels at zero. Use the Yield pixel brightness to live input Flow to return control."
+      "en": "Restore brightness when a scene or playlist starts during a live blackout. To hand control back, use the Flow card “Return pixel brightness to live input”."
     }
   },
   {

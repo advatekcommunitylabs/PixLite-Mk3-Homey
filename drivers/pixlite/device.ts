@@ -1,4 +1,5 @@
 import Homey from 'homey';
+import { setTimeout as delay } from 'node:timers/promises';
 import { colourCommand, controls, orders, whiteIds, whiteState } from '../../lib/white';
 import { WidgetHealth } from '../../lib/widget-health';
 import { SceneWheel } from '../../lib/scene-wheel';
@@ -17,11 +18,10 @@ import {
   level,
   outputs,
 } from '../../lib/pixlite';
-import { Connection, AccessError } from '../../lib/transport';
+import { Connection, AccessError, SessionLost } from '../../lib/transport';
 import {
   change,
   isDetail,
-  insightsOnly,
   powerNote,
   outputWarning,
   isSensor,
@@ -60,6 +60,8 @@ class Device extends Homey.Device {
   private fadeUntil = 0;
 
   private online?: boolean;
+  private offlinePolls = 0;
+  private confirmLoss = false;
   private stopped = false;
   private needsRepair = false;
   private timer?: NodeJS.Timeout;
@@ -217,7 +219,8 @@ class Device extends Homey.Device {
   private async setupMaintenance() {
     for (const action of adminActions) {
       const id = 'button.' + action;
-      if (this.api.connection.user !== 'admin') {
+      // LED changes use the saved switch in Advanced Settings. Retire legacy buttons.
+      if (action !== 'identify' || this.api.connection.user !== 'admin') {
         if (this.hasCapability(id)) await this.removeCapability(id);
         continue;
       }
@@ -226,7 +229,6 @@ class Device extends Homey.Device {
       if (options) await this.setCapabilityOptions(id, options);
       this.registerCapabilityListener(id, async () =>
         this.control(async () => {
-          if (action !== 'identify') this.lastConfig = 0;
           await this.api.maintenance(action);
         }),
       );
@@ -252,9 +254,10 @@ class Device extends Homey.Device {
       .catch(() => this.error('Flow trigger failed: ' + id));
   }
   private async connection(ok: boolean) {
+    this.confirmLoss = false;
+    if (ok) this.offlinePolls = 0;
     if (this.online === ok) return;
     const first = this.online === undefined;
-    this.online = ok;
     if (ok) await this.setAvailable();
     else
       await this.setUnavailable(
@@ -262,6 +265,8 @@ class Device extends Homey.Device {
           ? 'Check the controller account and password in Repair.'
           : 'Check that the controller is powered on and connected to the same network.',
       );
+    // Only cache availability once Homey has accepted it.
+    this.online = ok;
     if (!first) await this.trigger('connection_changed', 'Controller', ok ? 'Online' : 'Offline');
   }
   async reconnect(c: Connection) {
@@ -281,7 +286,8 @@ class Device extends Homey.Device {
     try {
       await this.queue(async () => {
         if (this.needsRepair) return;
-        if (this.online === false) {
+        // Try the verified address first. Rediscover only after a failed recovery poll.
+        if (this.online === false && this.offlinePolls > 0) {
           const c = this.api.connection;
           const hit = (await discover(this.scan.signal).catch(() => [])).find(
             (d) => d.mac === c.mac,
@@ -300,17 +306,24 @@ class Device extends Homey.Device {
             await this.setStoreValue('connection', candidate.connection);
           }
         }
-        await this.refresh(this.online !== true);
+        await this.refreshReadings(this.online !== true);
       });
     } catch (error) {
+      // Confirm a transient transport failure on the next poll, outside the command queue.
+      if (this.online && !this.confirmLoss && error instanceof SessionLost) {
+        this.confirmLoss = true;
+        return;
+      }
       if (error instanceof AccessError) this.needsRepair = true;
+      if (this.online === false) this.offlinePolls++;
       if (!this.stopped) await this.connection(false);
     } finally {
-      if (!this.stopped)
-        this.timer = this.homey.setTimeout(
-          () => this.poll(),
-          this.online ? (this.api.connection.https ? this.api.sampleSeconds * 1000 : 5000) : 30000,
-        );
+      if (!this.stopped) {
+        const normal = this.api.connection.https ? this.api.sampleSeconds * 1000 : 5000;
+        const recovery = this.needsRepair ? 30000 : [3000, 10000][this.offlinePolls] ?? 30000;
+        const next = this.online && !this.confirmLoss ? normal : recovery;
+        this.timer = this.homey.setTimeout(() => this.poll(), next);
+      }
     }
   }
   // Read the actual switch on connection and whenever PixLite reports a change.
@@ -319,6 +332,17 @@ class Device extends Homey.Device {
     const enabled = this.config.dev?.indsEn;
     if (typeof enabled === 'boolean' && this.getSetting('indicator_leds') !== enabled)
       await this.setSettings({ indicator_leds: enabled });
+  }
+
+  // A lost reply can follow a successful command. Retry only the readback.
+  private async refreshReadings(force = false) {
+    try {
+      await this.refresh(force);
+    } catch (error) {
+      if (this.online === false || this.confirmLoss || !(error instanceof SessionLost)) throw error;
+      await delay(1000, undefined, { signal: this.scan.signal });
+      await this.refresh(true);
+    }
   }
 
   private async refresh(force = false) {
@@ -396,23 +420,8 @@ class Device extends Homey.Device {
     const initial = this.online !== true;
     this.status = s;
     await this.pickers();
-    // Homey appends capabilities. Move only custom diagnostics, leaving Insights and fuse IDs in place.
-    const diagnostics = (id: string) =>
-      /^(show_health|show_signal|show_storage|frame_drops|frame_overruns)(\.|$)/.test(id);
-    const order = Object.keys(next).filter(
-      (id) =>
-        !insightsOnly(id) && !id.startsWith('output_fps.') && (isSensor(id) || diagnostics(id)),
-    );
-    const current = capabilities.filter((id) => order.includes(id));
-    const firstMoved = current.findIndex((id, i) => diagnostics(id) && order[i] !== id);
-    const move = new Set(
-      this.stats.dev && firstMoved >= 0 ? current.slice(firstMoved).filter(diagnostics) : [],
-    );
+    // Preserve logged capability IDs and Flow bindings across layout upgrades.
     for (const id of capabilities) {
-      if (move.has(id)) {
-        await this.removeCapability(id);
-        continue;
-      }
       if (id in next) continue;
       if (id.startsWith('aux_level.') || isSensor(id)) {
         await this.removeCapability(id);
@@ -557,7 +566,7 @@ class Device extends Homey.Device {
         try {
           // Keep status and statistics fresh without listing the SD card after every command.
           this.lastStats = 0;
-          await this.refresh();
+          await this.refreshReadings();
         } catch {
           await this.connection(false);
         }
