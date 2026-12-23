@@ -103,6 +103,7 @@ Start a branch from current `main`. Keep changes small and add a regression test
 - **Scene playback** follows the [Flow cards](drivers/pixlite/driver.flow.compose.json) through the [device handler](drivers/pixlite/device.ts) to the [PixLite client](lib/pixlite.ts). The [scene wheel](lib/scene-wheel.ts) handles scrolling.
 - **Monitoring** lives in [readings](lib/readings.ts). Check both supported and missing readings.
 - **Pairing** and Repair share [one form](drivers/pixlite/pair/connect.html). Edit the source and [Homey Compose files](.homeycompose), leaving generated `app.json` and `.homeybuild` out of Git.
+- **Device icons** use the model detected during pairing. Add approved artwork under `drivers/pixlite/assets/` using the lowercase model code, for example `model-a4-s.svg`. Models without artwork use the LED strip.
 
 Run the checks above and `homey app build` before opening a PR. Use fictional device details in tests. Keep bench scripts and controller backups outside the checkout.
 

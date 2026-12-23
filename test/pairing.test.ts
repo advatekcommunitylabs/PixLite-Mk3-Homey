@@ -3,6 +3,19 @@ import test from 'node:test';
 import Module from 'node:module';
 import { existsSync } from 'node:fs';
 import { PixLite } from '../lib/pixlite';
+import { pairingIcon } from '../drivers/pixlite/pairing-icon';
+import { basename } from 'node:path';
+
+test('only matching model artwork replaces the default strip', () => {
+  const fallback = { iconOverride: 'light-led-strip', icon: '/pixel-strip.svg' };
+  for (const model of ['A4-S', 'E4-S', 'E16-S', 'T8-S', 'T16X-S']) {
+    const file = `model-${model.toLowerCase()}.svg`;
+    const info = { prodName: `PixLite ${model} Mk3` };
+    assert.deepEqual(pairingIcon(info, path => basename(String(path)) === file), { icon: '/' + file });
+    assert.deepEqual(pairingIcon(info, () => false), fallback);
+  }
+  assert.deepEqual(pairingIcon({ prodName: 'unknown' }, () => true), fallback);
+});
 
 // Run the real session handlers without a Homey or a controller.
 function pairing(existing = false) {
@@ -58,7 +71,7 @@ test('repair allows only the original controller, including at a new address', a
   await assert.rejects(connect({ mac: '02000000AABB', ip: '192.0.2.99' }), /Choose a PixLite account/);
 });
 
-test('new Mk3 devices request the strip icon, while Repair leaves the tile alone', async (t) => {
+test('new Mk3 devices request the expected icon, while Repair leaves the tile alone', async (t) => {
   const input = { mac: '02000000CCDD', ip: '192.0.2.2', user: 'admin', https: true };
   let model = '';
   t.mock.method(PixLite.prototype, 'identity', async () => ({ prodName: model }));
@@ -72,8 +85,10 @@ test('new Mk3 devices request the strip icon, while Repair leaves the tile alone
     model = `PixLite ${code} Mk3`;
     const device = await connect(input);
     assert.equal(device.name, 'Garden Lights');
-    assert.equal(device.iconOverride, 'light-led-strip');
-    assert.equal(device.icon, '/pixel-strip.svg');
+    const asset = `/model-${code.toLowerCase()}.svg`;
+    const supplied = existsSync('drivers/pixlite/assets' + asset);
+    assert.equal(device.iconOverride, supplied ? undefined : 'light-led-strip');
+    assert.equal(device.icon, supplied ? asset : '/pixel-strip.svg');
     assert.ok(existsSync('drivers/pixlite/assets' + device.icon));
   }
   assert.equal(await pairing(true).connect({ ...input, mac: '02000000AABB' }), null);

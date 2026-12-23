@@ -7,6 +7,7 @@ import { actions, adminActions, PixLite } from '../../lib/pixlite';
 import { readings, isSensor } from '../../lib/readings';
 import type { Connection } from '../../lib/transport';
 import type Device from './device';
+import { pairingIcon } from './pairing-icon';
 
 function normaliseMac(value: unknown) {
   return String(value).replace(/[:\s-]/g, '').toUpperCase();
@@ -121,10 +122,7 @@ class Driver extends Homey.Driver {
         checkPairing(mac);
         return {
           name: config.dev?.nickname?.trim() || info.prodName,
-          // Homey's strip override is a pairing default only. Clients that omit
-          // overrides still have a driver-relative SVG for the device tile.
-          iconOverride: 'light-led-strip',
-          icon: '/pixel-strip.svg',
+          ...pairingIcon(info),
           ...(typeof config.dev?.indsEn === 'boolean' && {
             settings: { indicator_leds: config.dev.indsEn },
           }),
