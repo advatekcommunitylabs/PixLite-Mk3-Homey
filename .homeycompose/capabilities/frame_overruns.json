@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Overruns",
+    "ar": "التجاوزات",
     "ko": "오버런",
     "ru": "Переполнения",
     "da": "Overløb",

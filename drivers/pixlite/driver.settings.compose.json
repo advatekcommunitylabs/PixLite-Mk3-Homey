@@ -4,6 +4,7 @@
     "type": "number",
     "label": {
       "en": "Default brightness",
+      "ar": "السطوع الافتراضي",
       "ko": "기본 밝기",
       "ru": "Яркость по умолчанию",
       "da": "Standardlysstyrke",
@@ -19,6 +20,7 @@
     "value": 100,
     "hint": {
       "en": "Used when no previous brightness is saved.",
+      "ar": "يُستخدم عند عدم حفظ سطوع سابق.",
       "ko": "이전 밝기가 저장되지 않았을 때 사용됩니다.",
       "ru": "Используется, если предыдущее значение яркости не сохранено.",
       "da": "Bruges, når ingen tidligere lysstyrke er gemt.",
@@ -36,6 +38,7 @@
     "step": 1,
     "units": {
       "en": "%",
+      "ar": "%",
       "ko": "%",
       "ru": "%",
       "da": "%",
@@ -54,6 +57,7 @@
     "type": "number",
     "label": {
       "en": "Switch-off fade",
+      "ar": "التلاشي عند الإطفاء",
       "ko": "소등 페이드",
       "ru": "Плавное выключение",
       "da": "Nedtoning ved slukning",
@@ -69,6 +73,7 @@
     "value": 2,
     "hint": {
       "en": "Fade pixel brightness to zero. Set to 0 for instant Off.",
+      "ar": "خفض سطوع البكسلات تدريجيًا إلى الصفر. اضبط على 0 للإطفاء الفوري.",
       "ko": "픽셀 밝기를 서서히 0으로 줄입니다. 즉시 끄려면 0으로 설정하세요.",
       "ru": "Плавно снижает яркость пикселей до нуля. Установите 0 для мгновенного выключения.",
       "da": "Ton pixellysstyrken ned til nul. Indstil til 0 for øjeblikkelig slukning.",
@@ -86,6 +91,7 @@
     "step": 0.1,
     "units": {
       "en": "s",
+      "ar": "s",
       "ko": "s",
       "ru": "s",
       "da": "s",
@@ -104,6 +110,7 @@
     "type": "number",
     "label": {
       "en": "Fade between scenes",
+      "ar": "التلاشي بين المشاهد",
       "ko": "장면 간 페이드",
       "ru": "Плавный переход между сценами",
       "da": "Sceneskift via sort",
@@ -119,6 +126,7 @@
     "value": 1,
     "hint": {
       "en": "Fade through black when changing scenes or playlists, including Next and Previous.",
+      "ar": "الانتقال تدريجيًا عبر اللون الأسود عند تبديل المشاهد أو قوائم التشغيل، بما في ذلك التالي والسابق.",
       "ko": "다음 및 이전을 포함하여 장면 또는 재생 목록을 변경할 때 검은색을 거쳐 전환합니다.",
       "ru": "Плавное гашение до чёрного и включение при смене сцен или плейлистов, в том числе командами «Следующий» и «Предыдущий».",
       "da": "Ton via sort ved skift mellem scener eller afspilningslister, også ved Næste og Forrige.",
@@ -136,6 +144,7 @@
     "step": 0.1,
     "units": {
       "en": "s",
+      "ar": "s",
       "ko": "s",
       "ru": "s",
       "da": "s",
@@ -154,6 +163,7 @@
     "type": "number",
     "label": {
       "en": "Colour fade",
+      "ar": "تلاشي الألوان",
       "ko": "색상 페이드",
       "ru": "Плавный переход цвета",
       "da": "Farveovergang",
@@ -169,6 +179,7 @@
     "value": 1,
     "hint": {
       "en": "Transition between solid colours. Set to 0 for immediate changes.",
+      "ar": "الانتقال بين الألوان الموحدة. اضبط على 0 للتغيير الفوري.",
       "ko": "단색 사이를 전환합니다. 즉시 변경하려면 0으로 설정하세요.",
       "ru": "Переход между сплошными цветами. Установите 0 для мгновенной смены.",
       "da": "Overgang mellem ensfarvede lyseffekter. Indstil til 0 for øjeblikkelige ændringer.",
@@ -186,6 +197,7 @@
     "step": 0.1,
     "units": {
       "en": "s",
+      "ar": "s",
       "ko": "s",
       "ru": "s",
       "da": "s",
@@ -204,6 +216,7 @@
     "type": "checkbox",
     "label": {
       "en": "Override live blackout on recall",
+      "ar": "تجاوز الإظلام المباشر عند الاستدعاء",
       "ko": "장면 호출 시 실시간 블랙아웃 무시",
       "ru": "Переопределить гашение входным сигналом при вызове сцены",
       "da": "Tilsidesæt slukning fra live-input ved start",
@@ -219,6 +232,7 @@
     "value": false,
     "hint": {
       "en": "Restore brightness when a scene or playlist starts during a live blackout. To hand control back, use the Flow card “Return pixel brightness to live input”.",
+      "ar": "استعادة السطوع عند بدء مشهد أو قائمة تشغيل أثناء إظلام ناتج عن الإدخال المباشر. لإعادة التحكم إلى المصدر، استخدم بطاقة Flow «إعادة التحكم في سطوع البكسلات إلى الإدخال المباشر».",
       "ko": "실시간 블랙아웃 중 장면 또는 재생 목록을 시작하면 밝기를 복원합니다. 제어권을 돌려주려면 Flow 카드 \"픽셀 밝기 제어를 실시간 입력으로 복원\"을 사용하세요.",
       "ru": "Восстанавливает яркость при запуске сцены или плейлиста во время гашения входным сигналом. Чтобы вернуть управление, используйте карточку Flow «Вернуть управление яркостью пикселей входному сигналу».",
       "da": "Gendan lysstyrken, når en scene eller afspilningsliste starter, mens live-input holder lyset slukket. Giv styringen tilbage med Flow-kortet »Giv live-input kontrol over pixellysstyrken«.",
@@ -235,10 +249,11 @@
   {
     "id": "show_diagnostics",
     "type": "checkbox",
-    "label": { "en": "Show detailed readings", "ko": "상세 측정값 표시", "ru": "Показать подробные показания", "da": "Vis detaljerede målinger", "no": "Vis detaljerte målinger", "sv": "Visa detaljerade mätvärden", "pl": "Pokaż szczegółowe odczyty", "fr": "Afficher les mesures détaillées", "de": "Detaillierte Messwerte anzeigen", "es": "Mostrar mediciones detalladas", "it": "Mostra misure dettagliate", "nl": "Gedetailleerde meetwaarden weergeven" },
+    "label": { "en": "Show detailed readings", "ar": "إظهار القراءات التفصيلية", "ko": "상세 측정값 표시", "ru": "Показать подробные показания", "da": "Vis detaljerede målinger", "no": "Vis detaljerte målinger", "sv": "Visa detaljerade mätvärden", "pl": "Pokaż szczegółowe odczyty", "fr": "Afficher les mesures détaillées", "de": "Detaillierte Messwerte anzeigen", "es": "Mostrar mediciones detalladas", "it": "Mostra misure dettagliate", "nl": "Gedetailleerde meetwaarden weergeven" },
     "value": true,
     "hint": {
       "en": "Show frame rates, faults, microSD and output details. Insights and Flows stay active. For a new device, select Today in Insights.",
+      "ar": "عرض معدلات الإطارات والأعطال وmicroSD وتفاصيل المخارج. تبقى Insights وFlows نشطة. بالنسبة إلى جهاز جديد، اختر اليوم في Insights.",
       "ko": "프레임률, 오류, microSD 및 출력 세부 정보를 표시합니다. Insights 및 Flow는 계속 활성 상태입니다. 새 장치의 경우 Insights에서 오늘을 선택하세요.",
       "ru": "Показывает частоту кадров, неисправности, microSD и сведения о выходах. Insights и Flows остаются активными. Для нового устройства выберите «Сегодня» в Insights.",
       "da": "Vis billedfrekvenser, fejl, microSD og udgangsdetaljer. Insights og Flows forbliver aktive. For en ny enhed vælger du I dag i Insights.",
@@ -255,16 +270,17 @@
   {
     "id": "power_note",
     "type": "label",
-    "label": { "en": "Power estimate", "ko": "전력 추정값", "ru": "Оценка мощности", "da": "Effektestimat", "no": "Effektanslag", "sv": "Effektuppskattning", "pl": "Szacowanie mocy", "fr": "Estimation de puissance", "de": "Leistungsschätzung", "es": "Estimación de potencia", "it": "Stima potenza", "nl": "Vermogensschatting" },
+    "label": { "en": "Power estimate", "ar": "القدرة التقديرية", "ko": "전력 추정값", "ru": "Оценка мощности", "da": "Effektestimat", "no": "Effektanslag", "sv": "Effektuppskattning", "pl": "Szacowanie mocy", "fr": "Estimation de puissance", "de": "Leistungsschätzung", "es": "Estimación de potencia", "it": "Stima potenza", "nl": "Vermogensschatting" },
     "value": ""
   },
   {
     "id": "indicator_leds",
     "type": "checkbox",
-    "label": { "en": "Enable indicator LEDs", "ko": "표시등 LED 활성화", "ru": "Включить индикаторные светодиоды", "da": "Aktivér indikatorlamper", "no": "Aktiver indikatorlamper", "sv": "Aktivera indikatorlampor", "pl": "Włącz diody sygnalizacyjne", "fr": "Activer les voyants LED", "de": "Anzeige-LEDs aktivieren", "es": "Activar LED indicadores", "it": "Attiva LED indicatori", "nl": "Indicator-leds inschakelen" },
+    "label": { "en": "Enable indicator LEDs", "ar": "تمكين مؤشرات LED", "ko": "표시등 LED 활성화", "ru": "Включить индикаторные светодиоды", "da": "Aktivér indikatorlamper", "no": "Aktiver indikatorlamper", "sv": "Aktivera indikatorlampor", "pl": "Włącz diody sygnalizacyjne", "fr": "Activer les voyants LED", "de": "Anzeige-LEDs aktivieren", "es": "Activar LED indicadores", "it": "Attiva LED indicatori", "nl": "Indicator-leds inschakelen" },
     "value": true,
     "hint": {
       "en": "Go back and tap ✓ in Advanced Settings to save the status and Ethernet LEDs on PixLite. Requires Administrator access and no unsaved controller changes.",
+      "ar": "ارجع واضغط على ✓ في الإعدادات المتقدمة لحفظ إعداد مؤشرات LED للحالة وEthernet في PixLite. يلزم وصول المسؤول وألا تكون هناك تغييرات غير محفوظة في وحدة التحكم.",
       "ko": "뒤로 돌아가 고급 설정에서 ✓를 눌러 PixLite의 상태 LED와 Ethernet LED 설정을 저장하세요. 관리자 접근이 필요하며 컨트롤러에 저장되지 않은 변경 사항이 없어야 합니다.",
       "ru": "Вернитесь назад и нажмите ✓ в расширенных настройках, чтобы сохранить состояние индикаторов и светодиодов Ethernet в PixLite. Требуется доступ администратора и отсутствие несохранённых изменений контроллера.",
       "da": "Gå tilbage, og tryk på ✓ under Avancerede indstillinger for at gemme indstillingerne for status- og Ethernet-lamperne på PixLite. Kræver administratoradgang og ingen ændringer på controlleren, som ikke er gemt.",
@@ -281,7 +297,7 @@
   {
     "id": "model",
     "type": "label",
-    "label": { "en": "Controller model", "ko": "컨트롤러 모델", "ru": "Модель контроллера", "da": "Controllermodel", "no": "Kontrollermodell", "sv": "Styrenhetsmodell", "pl": "Model sterownika", "fr": "Modèle du contrôleur", "de": "Controller-Modell", "es": "Modelo del controlador", "it": "Modello controller", "nl": "Controllermodel" },
+    "label": { "en": "Controller model", "ar": "طراز وحدة التحكم", "ko": "컨트롤러 모델", "ru": "Модель контроллера", "da": "Controllermodel", "no": "Kontrollermodell", "sv": "Styrenhetsmodell", "pl": "Model sterownika", "fr": "Modèle du contrôleur", "de": "Controller-Modell", "es": "Modelo del controlador", "it": "Modello controller", "nl": "Controllermodel" },
     "value": ""
   }
 ]

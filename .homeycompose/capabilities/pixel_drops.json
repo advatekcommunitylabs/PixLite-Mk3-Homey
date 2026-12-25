@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel faults · Dropped frames",
+    "ar": "أخطاء البكسلات · الإطارات المفقودة",
     "ko": "픽셀 오류 · 누락 프레임",
     "ru": "Ошибки пиксельного потока · Пропущенные кадры",
     "da": "Pixelfejl · Tabte billeder",
@@ -22,6 +23,7 @@
   "min": 0,
   "units": {
     "en": "/min",
+    "ar": "/min",
     "ko": "/min",
     "ru": "/min",
     "da": "/min",

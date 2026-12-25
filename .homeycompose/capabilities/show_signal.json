@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel input frame rate",
+    "ar": "معدل إطارات إدخال البكسلات",
     "ko": "픽셀 입력 프레임률",
     "ru": "Частота кадров пиксельного входа",
     "da": "Billedfrekvens for pixelindgang",
@@ -21,6 +22,7 @@
   "uiComponent": "sensor",
   "units": {
     "en": "fps",
+    "ar": "fps",
     "ko": "fps",
     "ru": "fps",
     "da": "fps",

@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Dropped frames",
+    "ar": "الإطارات المفقودة",
     "ko": "누락 프레임",
     "ru": "Пропущенные кадры",
     "da": "Tabte billeder",
