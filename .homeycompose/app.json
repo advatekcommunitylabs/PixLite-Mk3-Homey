@@ -6,7 +6,7 @@
   "description": {
     "en": "From the world’s biggest stages to your home"
   },
-  "version": "0.1.39",
+  "version": "0.1.40",
   "compatibility": ">=12.9.0",
   "sdk": 3,
   "platforms": ["local"],

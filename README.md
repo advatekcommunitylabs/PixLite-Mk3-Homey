@@ -111,6 +111,10 @@ Run the checks above and `homey app build` before opening a PR. Use fictional de
 
 [Report an issue](https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey/issues) with your controller model, firmware and Homey version. Leave out passwords, network addresses and device identifiers.
 
+## Localisation
+
+The app uses Homey SDK translation objects for manifest, capability and Flow metadata and `locales/en.json` for custom views and runtime presentation. Other supported file names are `nl.json`, `de.json`, `fr.json`, `it.json`, `sv.json`, `no.json`, `es.json`, `da.json`, `ru.json`, `pl.json`, `ko.json` and `ar.json`. Add reviewed translations with the same keys and `__token__` placeholders; missing translations fall back to English. Do not translate identifiers, stored Flow argument values, firmware protocol keys, or names created by users. Test longer strings and Arabic right-to-left layouts in real Homey views before publishing each translation. No placeholder translated files are shipped. Run `npm test` for catalogue coverage, interpolation and compatibility. With Playwright WebKit available, run `node scripts/verify-localization.cjs` (set `PLAYWRIGHT_MODULE` if needed) to smoke-test Pair/Repair, Settings and Widget using an English and pseudo-RTL Homey SDK fixture.
+
 ## Licence and trademarks
 
 The app code is licensed under [Apache 2.0](LICENSE). Artwork, icons, product renders and trademarks are excluded from that grant. The five model icons are unchanged [Homey vectors](https://github.com/athombv/homey-vectors-public/commit/ac08fb732a13d9bd7476b7d4c21397d919e7bfed) from Athom B.V., distributed separately under [GPL-3.0](drivers/pixlite/assets/LICENSE.homey-vectors). The sensor icons are [Material Design Icons by Pictogrammers](https://github.com/Templarian/MaterialDesign), distributed under Apache 2.0.

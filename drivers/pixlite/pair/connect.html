@@ -48,12 +48,12 @@
     background: linear-gradient(115deg, #29282b, #3c3b3e);
   }
   #pixlite header img { position: relative; display: block; }
-  #pixlite .wordmark { width: 112px; margin-left: -5px; }
+  #pixlite .wordmark { width: 112px; margin-inline-start: -5px; }
   /* Keep the oversized Mk3 mark subtle behind the product name. */
   #pixlite header .brand-mark {
     position: absolute;
     top: -28%;
-    right: -3%;
+    inset-inline-end: -3%;
     height: 165%;
     max-width: none;
     filter: brightness(0) invert(1);
@@ -73,6 +73,7 @@
   #pixlite .row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
   #pixlite .row label { margin: 0; }
   #pixlite button, #pixlite select, #pixlite input { font: inherit; cursor: pointer; min-width: 0; margin: 0; }
+  #pixlite #address, #pixlite #mac { direction: ltr; }
   #pixlite input::placeholder { color: var(--muted); opacity: 1; }
   #pixlite select, #pixlite input:not([type=checkbox]) {
     width: 100%;
@@ -88,7 +89,7 @@
   #pixlite select {
     -webkit-appearance: none;
     appearance: none;
-    padding-right: 34px;
+    padding-inline-end: 34px;
     background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
                       linear-gradient(135deg, var(--muted) 50%, transparent 50%);
     background-position: right 18px center, right 12px center;
@@ -114,7 +115,7 @@
     border: solid var(--muted);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
-    margin: 0 5px 4px auto;
+    margin-block: 0 4px; margin-inline: auto 5px;
     flex: none;
   }
   #pixlite details[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
@@ -165,9 +166,10 @@
   #pixlite #plain-label { display: flex; align-items: center; gap: 8px; font-weight: 400; margin-top: 0; }
   #pixlite #scan { min-height: 44px; background: none; border: 0; padding: 0 3px; color: var(--ink); font-size: 14px; font-weight: 500; }
   #pixlite #connect { width: 100%; border-radius: 12px; border: 0; min-height: 48px; background: var(--ink); color: var(--field); font-weight: 600; }
-  #pixlite #scan::before { content: "↻"; display: inline-block; margin-right: 5px; font-size: 18px; vertical-align: -1px; }
+  #pixlite:dir(rtl) select { background-position: left 18px center, left 12px center; }
+  #pixlite #scan::before { content: "↻"; display: inline-block; margin-inline-end: 5px; font-size: 18px; vertical-align: -1px; }
   #pixlite button:disabled { opacity: 0.55; cursor: default; }
-  #pixlite #error:not(:empty) { border-left: 3px solid #f15a2c; padding: 4px 10px; color: inherit; margin-bottom: 10px; }
+  #pixlite #error:not(:empty) { border-inline-start: 3px solid #f15a2c; padding: 4px 10px; color: inherit; margin-bottom: 10px; }
   #pixlite .actions { margin-top: auto; }
 </style>
 <form id="pixlite">
@@ -181,57 +183,65 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18ZM12 11v6m0-10v2"/>
       </svg>
-      Configure PixLite before pairing
+      <span data-i18n="pair.configure_pixlite_before_pairing"></span>
     </summary>
     <ol>
-      <li>Connect PixLite to Homey Pro’s network. On a computer, use
-        <a href="https://www.advateklighting.com/downloads/software" target="_blank" rel="noopener noreferrer">Advatek Assistant 3</a>
-        to find your controller. Double-click it to open its settings.</li>
-      <li>In <strong>Pixel Outputs</strong>, match the pixel type and count to your LEDs. Save and test your lights.</li>
-      <li><strong>For scenes and playlists,</strong> insert a microSD card in PixLite.
-        Create effects in the free <a href="https://www.advateklighting.com/tools/showtime-studio" target="_blank" rel="noopener noreferrer">SHOWTime™ Studio</a>
-        web app and upload them as scenes, or record another app’s effects on PixLite.</li>
+      <li><span data-i18n="pair.setup_network"></span>
+        <a href="https://www.advateklighting.com/downloads/software" target="_blank" rel="noopener noreferrer">Advatek Assistant 3</a></li>
+      <li data-i18n="pair.setup_pixels"></li>
+      <li><span data-i18n="pair.setup_scenes"></span>
+        <a href="https://www.advateklighting.com/tools/showtime-studio" target="_blank" rel="noopener noreferrer">SHOWTime Studio</a></li>
     </ol>
-    <p>You can pair without a card. Match the MAC address on the label and tap <strong>Connect</strong>.</p>
+    <p data-i18n="pair.setup_pair"></p>
   </details>
   <div class="row">
-    <label for="controller">Controller</label>
-    <button type="button" id="scan" disabled>Refresh</button>
+    <label for="controller" data-i18n="pair.controller"></label>
+    <button type="button" id="scan" disabled data-i18n="pair.refresh"></button>
   </div>
   <select id="controller" disabled aria-describedby="status" aria-busy="true">
-    <option value="">Searching for PixLites…</option>
+    <option value="" data-i18n="pair.searching_for_pixlites"></option>
   </select>
-  <div class="discovery" role="progressbar" aria-label="Searching for PixLites"></div>
+  <div class="discovery" role="progressbar" data-i18n-aria-label="pair.searching_for_pixlites_2"></div>
   <p id="status" role="status"></p>
   <div id="manual" hidden>
-    <label for="address">IPv4 address</label>
+    <label for="address" data-i18n="pair.ipv4_address"></label>
     <input id="address" placeholder="192.168.1.10" inputmode="decimal" autocomplete="off" required disabled />
-    <label for="mac">MAC address on label</label>
+    <label for="mac" data-i18n="pair.mac_address_on_label"></label>
     <input id="mac" placeholder="AA:BB:CC:DD:EE:FF" autocapitalize="characters" autocomplete="off" required disabled />
   </div>
   <details id="account">
-    <summary><span>Account<span class="password-label"> &amp; password</span></span> <span id="role">Administrator</span></summary>
-    <label for="user">PixLite account</label>
+    <summary><span><span data-i18n="pair.account"></span><span class="password-label" data-i18n="pair.password"></span></span> <span id="role" data-i18n="pair.administrator"></span></summary>
+    <label for="user" data-i18n="pair.pixlite_account"></label>
     <select id="user" aria-describedby="access">
-      <option value="admin">Administrator</option>
-      <option value="oper">Operator</option>
+      <option value="admin" data-i18n="pair.administrator"></option>
+      <option value="oper" data-i18n="pair.operator"></option>
     </select>
     <p id="access" aria-live="polite"></p>
-    <label for="password">PixLite password (optional)</label>
-    <input type="password" id="password" autocomplete="off" placeholder="Leave blank if none is set" />
+    <label for="password" data-i18n="pair.pixlite_password_optional"></label>
+    <input type="password" id="password" autocomplete="off" data-i18n-placeholder="pair.leave_blank_if_none_is_set" />
     <details id="advanced">
-      <summary>Connection options</summary>
-      <label id="plain-label"><input type="checkbox" id="plain" /> Use unencrypted HTTP</label>
-      <p>Only on a trusted network without a PixLite password.</p>
+      <summary data-i18n="pair.connection_options"></summary>
+      <label id="plain-label"><input type="checkbox" id="plain" /> <span data-i18n="pair.use_unencrypted_http"></span></label>
+      <p data-i18n="pair.only_on_a_trusted_network_without_a_pixlite_password"></p>
     </details>
   </details>
   <div class="actions">
-    <p id="http-note" hidden>Unencrypted HTTP enabled</p>
+    <p id="http-note" hidden data-i18n="pair.unencrypted_http_enabled"></p>
     <p id="error" role="alert"></p>
-    <button type="submit" id="connect" disabled>Connect</button>
+    <button type="submit" id="connect" disabled data-i18n="pair.connect"></button>
   </div>
 </form>
 <script>
+  const t = (key, tokens) => Homey.__(key, tokens);
+  const errorKeys = {"this_pixlite_requires_https_repair_the_connection": "https", "operator_access_is_disabled_check_user_management": "account", "a_password_is_required": "account", "check_the_operating_mode_and_account_permissions": "account", "check_pixlite_permissions": "account", "cannot_verify_pixlite_https_check_address_mac_and_certificate": "https", "check_the_pixlite_account_and_password": "account", "check_the_pixlite_password": "account", "choose_a_pixlite_account": "account", "use_https_for_password_access": "https"};
+  function localizeView() {
+    for (const element of document.querySelectorAll('[data-i18n]')) element.textContent = t(element.dataset.i18n);
+    for (const attr of ['aria-label', 'placeholder', 'alt']) {
+      for (const element of document.querySelectorAll('[data-i18n-' + attr + ']'))
+        element.setAttribute(attr, t(element.getAttribute('data-i18n-' + attr)));
+    }
+  }
+
   const el = (id) => document.getElementById(id);
   const list = el('controller');
   const refresh = el('scan');
@@ -244,15 +254,15 @@
     el('password').value = '';
     el('role').textContent = el('user').selectedOptions[0].text;
     el('access').textContent = el('user').value === 'admin'
-      ? 'Full access, including Identify and indicator LEDs.'
-      : 'Lighting and readings. Admin adds Identify and LED settings.';
+      ? t('pair.full_access_including_identify_and_indicator_leds')
+      : t('pair.lighting_and_readings_admin_adds_identify_and_led_settings');
   }
   function security() {
     const plain = el('plain').checked;
     el('password').value = '';
     el('password').disabled = plain;
     el('http-note').hidden = !plain;
-    el('password').placeholder = plain ? 'Turn off HTTP to use a password' : 'Leave blank if none is set';
+    el('password').placeholder = plain ? t('pair.turn_off_http_to_use_a_password') : t('pair.leave_blank_if_none_is_set');
   }
   function select() {
     const hit = devices[list.value];
@@ -261,7 +271,7 @@
     el('manual').hidden = !manual;
     el('address').disabled = el('mac').disabled = !manual;
     el('address').value = el('mac').value = '';
-    el('status').textContent = hit ? 'MAC  ' + hit.mac.match(/../g).join(':') : '';
+    el('status').textContent = hit ? t('pair.mac', { mac: hit.mac.match(/../g).join(':') }) : '';
     el('error').textContent = '';
     el('plain').checked = false;
     security();
@@ -275,7 +285,7 @@
     el('error').textContent = el('password').value = '';
     el('status').textContent = '';
     list.setAttribute('aria-busy', 'true');
-    list.replaceChildren(new Option('Searching for PixLites…', ''));
+    list.replaceChildren(new Option(t('pair.searching_for_pixlites'), ''));
     devices = [];
     // Allow one pending refresh without opening concurrent discovery sockets.
     do {
@@ -286,27 +296,27 @@
       } catch {
         devices = []; // Keep manual entry available after a failed scan.
       }
-      if (refreshQueued) refresh.textContent = 'Refreshing…';
+      if (refreshQueued) refresh.textContent = t('pair.refreshing');
     } while (refreshQueued);
     list.removeAttribute('aria-busy');
-    refresh.textContent = 'Refresh';
+    refresh.textContent = t('pair.refresh');
     const available = devices.filter((d) => !d.paired);
     const selected = devices.findIndex((d) => !d.paired && d.mac === previous);
     const allPaired = devices.length > 0 && !available.length;
     const choose = selected < 0 && (available.length > 1 || allPaired || (previous && devices.length));
     list.replaceChildren(
-      ...(choose ? [new Option(allPaired ? 'All found PixLites are paired' : 'Choose a PixLite', '')] : []),
+      ...(choose ? [new Option(allPaired ? t('pair.all_found_pixlites_are_paired') : t('pair.choose_a_pixlite'), '')] : []),
       ...devices.map((d, i) => {
-        const option = new Option((d.paired ? 'Paired · ' : '') + d.name + ' · ' + d.ip, i);
+        const option = new Option(d.paired ? t('pair.paired_option', { name: d.name, ip: d.ip }) : t('pair.device_option', { name: d.name, ip: d.ip }), i);
         option.disabled = !!d.paired;
         return option;
       }),
-      new Option('Enter addresses manually', 'manual'),
+      new Option(t('pair.enter_addresses_manually'), 'manual'),
     );
     if (selected >= 0) list.value = String(selected);
     select();
-    if (allPaired) el('status').textContent = 'To reconnect, open the device in Homey and choose Maintenance > Try to Repair.';
-    if (!devices.length) el('status').textContent = 'No PixLite found. Check the network or enter its addresses.';
+    if (allPaired) el('status').textContent = t('pair.to_reconnect_open_the_device_in_homey_and_choose_maintenance_try_to_repair');
+    if (!devices.length) el('status').textContent = t('pair.no_pixlite_found_check_the_network_or_enter_its_addresses');
     refresh.disabled = list.disabled = false;
   }
   // Keep the pairing form open while the user views Advatek's setup tools.
@@ -321,7 +331,7 @@
     if (!list.hasAttribute('aria-busy')) return search();
     refreshQueued = true;
     refresh.disabled = true;
-    refresh.textContent = 'Refresh queued';
+    refresh.textContent = t('pair.refresh_queued');
   };
   el('user').onchange = account;
   el('plain').onchange = security;
@@ -333,7 +343,7 @@
     const fields = [...el('pixlite').querySelectorAll('select:enabled, input:enabled')];
     for (const field of fields) field.disabled = true;
     submit.disabled = refresh.disabled = true;
-    submit.textContent = 'Connecting…';
+    submit.textContent = t('pair.connecting');
     const selected = devices[list.value];
     try {
       const device = await Homey.emit('connect', {
@@ -346,20 +356,20 @@
       if (device) await Homey.createDevice(device);
       Homey.done();
     } catch (err) {
-      el('error').textContent = err.message || 'Could not connect. Check your network.';
-      if (/password|account|operator|permission|HTTPS is required/i.test(err.message)) {
-        el('account').open = true;
-      }
-      if (/requires HTTPS/i.test(err.message)) {
+      el('error').textContent = err.message || t('pair.could_not_connect_check_your_network');
+      // Open the relevant controls after known authentication errors, in any locale.
+      const accessKeys = Object.keys(errorKeys).filter((key) => errorKeys[key] !== 'network');
+      if (accessKeys.some((key) => String(err.message).includes(t('errors.' + key)))) el('account').open = true;
+      if (accessKeys.some((key) => errorKeys[key] === 'https' && String(err.message).includes(t('errors.' + key))))
         el('account').open = el('advanced').open = true;
-      }
-      submit.textContent = repair ? 'Save connection' : 'Connect';
+      submit.textContent = repair ? t('pair.save_connection') : t('pair.connect');
       for (const field of fields) field.disabled = false;
       submit.disabled = refresh.disabled = false;
     } finally {
       el('password').value = '';
     }
   };
+  localizeView();
   Homey.ready();
   Homey.emit('account').then((user) => {
     repair = !!user;
@@ -367,13 +377,13 @@
       el('user').value = user;
       el('scenes').hidden = true;
       el('account').open = true;
-      submit.textContent = 'Save connection';
+      submit.textContent = t('pair.save_connection');
     }
     account();
     return search();
   }).catch(() => {
     list.removeAttribute('aria-busy');
-    list.replaceChildren(new Option('Connection unavailable', ''));
-    el('error').textContent = 'Unable to load this connection. Close this screen and try again.';
+    list.replaceChildren(new Option(t('pair.connection_unavailable'), ''));
+    el('error').textContent = t('pair.unable_to_load_this_connection_close_this_screen_and_try_again');
   });
 </script>

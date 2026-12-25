@@ -1,3 +1,4 @@
+import { en, localizeError } from '../../lib/i18n';
 import Homey from 'homey';
 import type PairSession from 'homey/lib/PairSession';
 import { createHash } from 'node:crypto';
@@ -72,7 +73,7 @@ class Driver extends Homey.Driver {
       this.getDevices().some((device) => normaliseMac(device.getData().id) === mac);
     const checkPairing = (mac: string) => {
       if (!existing && paired(mac))
-        throw Error('Already paired. Open the device in Homey and choose Maintenance > Try to Repair.');
+        throw Error(en('errors.already_paired_open_the_device_in_homey_and_choose_maintenance_try_to_repai'));
     };
     // Pair and Repair share the same view. Repair is locked to the original controller.
     session.setHandler('account', async () => existing?.getStoreValue('connection').user ?? null);
@@ -90,12 +91,13 @@ class Driver extends Homey.Driver {
         .sort((a, b) => Number(a.paired) - Number(b.paired));
     });
     session.setHandler('connect', async (input) => {
+      try {
       const mac = normaliseMac(input.mac);
       if (!/^[0-9A-F]{12}$/.test(mac) || (existing && normaliseMac(existing.getData().id) !== mac))
-        throw Error('Check the MAC on the PixLite label.');
+        throw Error(en('errors.check_the_mac_on_the_pixlite_label'));
       checkPairing(mac);
-      if (input.user !== 'oper' && input.user !== 'admin') throw Error('Choose a PixLite account.');
-      if (input.https !== true && input.password) throw Error('Use HTTPS for password access.');
+      if (input.user !== 'oper' && input.user !== 'admin') throw Error(en('errors.choose_a_pixlite_account'));
+      if (input.https !== true && input.password) throw Error(en('errors.use_https_for_password_access'));
       const connection: Connection = {
         ip: input.ip,
         mac,
@@ -142,6 +144,7 @@ class Driver extends Homey.Driver {
       } finally {
         client.close();
       }
+      } catch (error) { throw localizeError(this.homey, error); }
     });
   }
 }

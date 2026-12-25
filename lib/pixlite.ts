@@ -1,3 +1,4 @@
+import { en } from './i18n';
 import { isIPv4 } from 'node:net';
 import { isDeepStrictEqual } from 'node:util';
 import { MK3 } from './discovery';
@@ -39,10 +40,10 @@ export function auxLiveState(config: State, status: State, stats: State, port: n
 }
 
 export const modes = {
-  live: 'Live Data',
-  playback: 'Playback',
-  testData: 'Test',
-  record: 'Recording',
+  live: en('state.live_data'),
+  playback: en('state.playback'),
+  testData: en('state.test'),
+  record: en('state.recording'),
 };
 export const actions: Record<string, Command> = {
   live: { req: 'modeLive', params: { fadeMs: 0 } },
@@ -58,7 +59,7 @@ export const actions: Record<string, Command> = {
 // The Flow editor sets the initial value. A missing tag must never turn lights on or off.
 export function flowBrightness(percent: unknown) {
   if (typeof percent !== 'number' || !Number.isFinite(percent) || percent < 0 || percent > 100)
-    throw Error('Choose a brightness from 0 to 100%.');
+    throw Error(en('errors.choose_a_brightness_from_0_to_100'));
   return percent / 100;
 }
 
@@ -69,7 +70,7 @@ export function level(
   op: 'Set' | 'HiSet' = 'HiSet',
 ): Command {
   if (!Number.isFinite(value) || value < 0 || value > 1)
-    throw Error('Choose a brightness from 0 to 100%.');
+    throw Error(en('errors.choose_a_brightness_from_0_to_100'));
   return {
     req: 'progInt',
     params: { item: [{ out, op, fc: Math.round(value * 255), durMs }] },
@@ -88,7 +89,7 @@ export function intensityState(s: State, stats: State, out = 'Pix') {
   const useLive = target.progPri === 'Lo' && live;
   const fc = target.fc[useLive ? 0 : 1];
   if (!Number.isInteger(fc) || fc < 0 || fc > 255) return null;
-  return { dim: fc / 255, source: useLive ? 'Live input' : 'Programmed' };
+  return { dim: fc / 255, source: useLive ? en('state.live_input') : en('state.programmed') };
 }
 
 export function brightness(s: State, stats: State, out = 'Pix') {
@@ -106,15 +107,15 @@ export function playbackError(s?: State) {
   if (!s?.state?.err) return;
   const { file, err } = s.state;
   if (err.code === 16 && filename(file) && /\.scn$/i.test(file))
-    return 'Missing scene (' + file + ')';
-  return 'Playback error. Check the selected file.';
+    return en('state.missing_scene', { file });
+  return en('errors.playback_error');
 }
 export function active(s: State): string {
   // state.file is the playlist item, not the selected playlist.
   return s.mode === 'playback' && s.params?.op === 'File' ? s.params.file : '';
 }
 export function playback(file: string, amount?: number, fadeMs = 0): Command[] {
-  if (!filename(file)) throw Error('Choose a stored scene or playlist.');
+  if (!filename(file)) throw Error(en('errors.choose_a_stored_scene_or_playlist'));
   const play = { req: 'modePlayback', params: { op: 'File', file, cnt: 0, fadeMs } };
   if (amount === undefined) return [play];
   // Mute before starting at zero to avoid showing a frame at the previous level.
@@ -132,7 +133,7 @@ export function solid(
     !['RGB', 'RGBW', 'RGBWX'].includes(type) ||
     ![h, s].every((v) => Number.isFinite(v) && v >= 0 && v <= 1)
   )
-    throw Error('Unsupported colour configuration.');
+    throw Error(en('errors.unsupported_colour_configuration'));
   const color = [5, 3, 1].map((n) => {
     const k = (n + 6 * h) % 6;
     return Math.round(65535 * (1 - s * Math.max(0, Math.min(k, 4 - k, 1))));
@@ -153,16 +154,16 @@ export function validateVersion(v: State, c: Connection) {
     !Array.isArray(v.apiVer) ||
     !v.apiVer.some((a: State) => a.maj === 'v1' && a.min?.[0] <= 10 && a.min?.[1] >= 10)
   )
-    throw Error('Requires PixLite Mk3 firmware 4.0.0 or later with API v1.10.');
+    throw Error(en('errors.requires_pixlite_mk3_firmware_4_0_0_or_later_with_api_v1_10'));
   if (
     !c.https &&
     (v.authReqd !== false || (v.operUser?.en && v.operUser.authReqd !== false) || c.auth)
   )
-    throw new AccessError('This PixLite requires HTTPS. Repair the connection.');
+    throw new AccessError(en('errors.this_pixlite_requires_https_repair_the_connection'));
   if (c.user === 'oper' && !v.operUser?.en)
-    throw new AccessError('Operator access is disabled. Check User Management.');
+    throw new AccessError(en('errors.operator_access_is_disabled_check_user_management'));
   if ((c.user === 'oper' ? v.operUser.authReqd : v.authReqd) && !c.auth)
-    throw new AccessError('A password is required.');
+    throw new AccessError(en('errors.a_password_is_required'));
 }
 
 export const adminActions = ['indicators_off', 'indicators_on', 'identify'] as const;
@@ -179,7 +180,7 @@ function systemLedChange(config: State, indsEn: boolean) {
     !['Static', 'DHCP/AutoIP'].includes(ipMode) ||
     (ipMode === 'Static' && ![staticIpAddr, staticNetmask, staticGateway].every(isIPv4))
   )
-    throw Error('Cannot verify PixLite System settings. Check the controller before saving.');
+    throw Error(en('errors.cannot_verify_pixlite_system_settings_check_the_controller_before_saving'));
   return {
     net: ipMode === 'Static' ? { ipMode, staticIpAddr, staticNetmask, staticGateway } : { ipMode },
     dev: { nickname, indsEn, usrTags },
@@ -217,23 +218,20 @@ export class PixLite {
       ? await this.session.request(body)
       : await (this.send ?? exchange)(this.connection, body);
     if (reply?.resp === req && reply.id === undefined && reply.err?.code === 10)
-      throw new AccessError('Check the operating mode and account permissions.');
-    if (reply?.resp !== req || reply.id !== id) throw Error('Unexpected PixLite reply.');
+      throw new AccessError(en('errors.check_the_operating_mode_and_account_permissions'));
+    if (reply?.resp !== req || reply.id !== id) throw Error(en('errors.unexpected_pixlite_reply'));
     if (reply.err?.code === 10 && req === 'constantRead')
-      throw new AccessError('Check PixLite permissions.');
+      throw new AccessError(en('errors.check_pixlite_permissions'));
     if ('err' in reply) {
       const code = Number(reply.err?.code);
-      if (code === 14) throw new MissingCard('No memory card');
+      if (code === 14) throw new MissingCard(en('errors.no_memory_card'));
       const hint: Record<number, string> = {
-        7: 'The controller is busy. Try again when the current operation finishes.',
-        10: 'Check the operating mode and account permissions.',
-        16: 'File not found. Check the filename on the microSD card.',
+        7: en('errors.busy'),
+        10: en('errors.check_operating_mode_and_account_permissions'),
+        16: en('errors.file_not_found'),
       };
       throw Error(
-        (hint[code] ?? 'The controller declined the request. Check its status.') +
-          ' (code ' +
-          code +
-          ')',
+        en('errors.code_hint', { hint: hint[code] ?? en('errors.declined'), code }),
       );
     }
     return reply.result;
@@ -245,13 +243,13 @@ export class PixLite {
       this.subscribed = undefined;
       const response = await (this.send ?? exchange)(this.connection);
       if (response?.resp !== 'version' || response.err)
-        throw Error('No PixLite version information.');
+        throw Error(en('errors.no_pixlite_version_information'));
       validateVersion(response.result, this.connection);
       await this.session?.open(this.connection);
     }
     const dev = (await this.request('constantRead', { path: ['dev'] }))?.constant?.dev;
     if (typeof dev?.macAddr !== 'string' || dev.macAddr.toUpperCase() !== this.connection.mac)
-      throw Error('Controller identity changed. Check the MAC address.');
+      throw Error(en('errors.controller_identity_changed_check_the_mac_address'));
     this.dev = dev;
     return dev;
   }
@@ -264,14 +262,14 @@ export class PixLite {
         ...(this.dev.auxPorts > 0 ? ['auxPort.mode', 'auxPort.liveIntSrc'] : []),
       ],
     });
-    if (!result?.config?.pix) throw Error('Missing PixLite configuration.');
+    if (!result?.config?.pix) throw Error(en('errors.missing_pixlite_configuration'));
     return result.config;
   }
   async maintenance(action: (typeof adminActions)[number]) {
-    if (this.connection.user !== 'admin') throw Error('Administrator access is required.');
+    if (this.connection.user !== 'admin') throw Error(en('errors.administrator_access_is_required'));
     if (action === 'identify') {
       const result = await this.request('identify', { duration: 10 });
-      if (!(result?.status?.identify > 0)) throw Error('Identify could not be confirmed.');
+      if (!(result?.status?.identify > 0)) throw Error(en('errors.identify_could_not_be_confirmed'));
       return;
     }
     const e16 = modelCode(this.dev) === 'E16-S';
@@ -282,28 +280,28 @@ export class PixLite {
       const result = await this.request('configRead', { path });
       const enabled = result?.config?.dev?.indsEn;
       if (typeof enabled !== 'boolean' || typeof result.saved !== 'boolean')
-        throw Error('Cannot verify the indicator setting. Check PixLite.');
+        throw Error(en('errors.cannot_verify_the_indicator_setting_check_pixlite'));
       return { enabled, saved: result.saved, config: result.config };
     };
     const current = await read();
     // PixLite saves the entire running configuration, even for a one-field change.
     if (!current.saved)
-      throw Error('PixLite has unsaved changes. Save or discard them in PixLite first.');
+      throw Error(en('errors.pixlite_has_unsaved_changes_save_or_discard_them_in_pixlite_first'));
     const enabled = action === 'indicators_on';
     if (current.enabled === enabled) return;
     const config = e16 ? systemLedChange(current.config, enabled) : { dev: { indsEn: enabled } };
     if (e16) {
-      if ((await this.status()).mode === 'record') throw Error('Recording in progress.');
+      if ((await this.status()).mode === 'record') throw Error(en('errors.recording_in_progress'));
       // Refuse to overwrite edits from another client between the reads.
       if (!isDeepStrictEqual(current, await read()))
-        throw Error('PixLite settings changed. Check them before saving.');
+        throw Error(en('errors.pixlite_settings_changed_check_them_before_saving'));
     }
     await this.request('configChange', {
       action: 'save',
       config,
     }).catch((error) => {
       if (/closed|timed out|did not respond|unavailable/i.test(error.message))
-        throw Error('Connection lost during save. Check the PixLite settings before trying again.');
+        throw Error(en('errors.connection_lost_during_save_check_the_pixlite_settings_before_trying_again'));
       throw error;
     });
     // Allow time for a delayed saved flag. Never repeat a write.
@@ -316,15 +314,15 @@ export class PixLite {
           (!isDeepStrictEqual(confirmed.config.net, current.config.net) ||
             !isDeepStrictEqual(confirmed.config.dev.usrTags, current.config.dev.usrTags)))
       )
-        throw Error('PixLite configuration changed during save. Check the controller settings.');
+        throw Error(en('errors.pixlite_configuration_changed_during_save_check_the_controller_settings'));
       if (confirmed.saved && confirmed.enabled === enabled) return;
     }
-    throw Error('Could not confirm the saved indicator setting. Check PixLite.');
+    throw Error(en('errors.could_not_confirm_the_saved_indicator_setting_check_pixlite'));
   }
 
   async status() {
     const s = (await this.request('statusRead', { path: [''] }))?.status;
-    if (!s || !Object.hasOwn(modes, s.mode)) throw Error('Invalid controller state.');
+    if (!s || !Object.hasOwn(modes, s.mode)) throw Error(en('errors.invalid_controller_state'));
     return s;
   }
   // Powered outputs need a shorter window for fuse notifications.
@@ -356,21 +354,21 @@ export class PixLite {
     }
     // First sample, HTTP controllers and interrupted streams use a direct read.
     const data = (await this.request('statisticRead', { path }))?.statistic;
-    if (!data?.dev) throw Error('Missing statistics.');
+    if (!data?.dev) throw Error(en('errors.missing_statistics'));
     return data;
   }
   async yieldDmx(port: number) {
-    if (!Number.isSafeInteger(port) || port < 1) throw Error('Choose a DMX output.');
+    if (!Number.isSafeInteger(port) || port < 1) throw Error(en('errors.choose_a_dmx_output'));
     const out = 'Aux:' + port;
     // Lo releases priority without changing the programmed fallback level.
     await this.run([{ req: 'progInt', params: { item: [{ out, op: 'Lo' }] } }]);
     const status = await this.status();
     if (status.outInt?.find((v: State) => v.out === out)?.progPri !== 'Lo')
-      throw Error('DMX priority change could not be confirmed.');
+      throw Error(en('errors.dmx_priority_change_could_not_be_confirmed'));
   }
   async files(): Promise<string[]> {
     const r = await this.request('fileList', { pattern: ['*.scn', '*.pl'] });
-    if (!Array.isArray(r?.files)) throw Error('File list unavailable.');
+    if (!Array.isArray(r?.files)) throw Error(en('errors.file_list_unavailable'));
     return r.files
       .map((f: State) => f.file)
       .filter(filename)
@@ -414,7 +412,7 @@ export class PixLite {
     try {
       await this.run([level(restore, 'Pix', 0, source === 'fallback' ? 'Set' : 'HiSet')]);
     } catch {
-      throw Error('Playback started. Check pixel brightness before retrying.');
+      throw Error(en('errors.playback_started_check_pixel_brightness_before_retrying'));
     }
   }
 
@@ -430,7 +428,7 @@ export class PixLite {
           const s = await this.status();
           const failure = playbackError(s);
           if (failure) throw Error(failure);
-          if (active(s) !== cmd.params.file) throw Error('Playback could not be confirmed.');
+          if (active(s) !== cmd.params.file) throw Error(en('errors.playback_could_not_be_confirmed'));
           confirmed = s;
         }
         if (
@@ -438,11 +436,11 @@ export class PixLite {
           commands[index + 1]?.params.op === 'File' &&
           brightness(await this.status(), {}) !== 0
         )
-          throw Error('Mute could not be confirmed.');
+          throw Error(en('errors.mute_could_not_be_confirmed'));
       } catch (e) {
         if (index)
           throw Error(
-            'First action succeeded. Check the current file and brightness before retrying.',
+            en('errors.first_action_succeeded_check_the_current_file_and_brightness_before_retryin'),
           );
         throw e;
       }

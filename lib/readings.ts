@@ -1,3 +1,4 @@
+import { en } from './i18n';
 import {
   State,
   active,
@@ -23,9 +24,9 @@ export function isDetail(id: string) {
 
 export function outputWarning(fuses: Map<string, string>, mode: Reading['value']) {
   for (const [id, state] of fuses) {
-    if (state === 'Overcurrent trip') return 'Fuse tripped on output ' + id.split('pixel')[1] + '.';
+    if (state === en('state.overcurrent_trip')) return en('state.fuse_warning', { port: id.split('pixel')[1] });
   }
-  if (mode === 'Blank') return 'Output blanked. Choose a scene, colour or live input to resume.';
+  if (mode === en('state.blank')) return en('state.blanked_warning');
   return null;
 }
 
@@ -44,30 +45,31 @@ export function isSensor(id: string) {
 
 // Homey sorts Insights by title. Keep display names separate from existing Flow tokens.
 export function displayTitle(id: string, title?: string) {
-  if (id === 'pixel_watts') return 'Power · All LEDs (est.)';
-  if (id === 'measure_power') return 'Power · Controller (max)';
-  if (id.startsWith('output_fps.')) return 'DMX ' + id.split('.')[1] + ' output rate';
+  if (id === 'pixel_watts') return en('state.power_all_leds');
+  if (id === 'measure_power') return en('state.power_controller');
+  if (id.startsWith('output_fps.')) return en('state.dmx_output_rate', { port: id.split('.')[1] });
   if (!title) return;
-  if (/^(measure_current|measure_voltage|pixel_watts)\./.test(id))
-    return (
-      'Power · ' + title.replace(/^Pixel /, 'Output ').replace('estimated LED power', 'LEDs (est.)')
-    );
+  if (id === 'measure_current.outputs') return en('state.power_total_current');
+  const bank = /^measure_voltage\.bank(\d+)$/.exec(id);
+  if (bank) return en('state.power_bank', { bank: bank[1] });
+  const port = /^(measure_current|measure_voltage|pixel_watts)\.pixel(\d+)$/.exec(id);
+  if (port) return en(port[1] === 'measure_current' ? 'state.power_port_current' : port[1] === 'measure_voltage' ? 'state.power_port_voltage' : 'state.power_port_watts', { port: port[2] });
   return title;
 }
 
 // Flow arguments keep stable capability IDs while labels explain the units.
 export function readingLabel(id: string, title?: string) {
   const labels: Record<string, string> = {
-    show_mode: 'Operating mode',
-    show_storage: 'Memory card',
-    show_health: 'Controller status',
-    show_signal: 'Pixel input (frames per second)',
-    'measure_temperature.cpu': 'CPU temperature (°C)',
-    frame_drops: 'Dropped pixel frames',
-    frame_overruns: 'Pixel overruns',
-    dim: 'Pixel brightness (0 to 1)',
-    light_hue: 'Hue (0 to 1)',
-    light_saturation: 'Saturation (0 to 1)',
+    show_mode: en('state.operating_mode'),
+    show_storage: en('state.memory_card'),
+    show_health: en('state.controller_status'),
+    show_signal: en('state.pixel_input_rate'),
+    'measure_temperature.cpu': en('state.cpu_temperature_unit'),
+    frame_drops: en('state.dropped_pixel_frames'),
+    frame_overruns: en('state.pixel_overruns'),
+    dim: en('state.brightness_unit'),
+    light_hue: en('state.hue_unit'),
+    light_saturation: en('state.saturation_unit'),
   };
   const unit: Record<string, string> = {
     measure_voltage: ' (V)',
@@ -79,8 +81,13 @@ export function readingLabel(id: string, title?: string) {
     measure_power: ' (W)',
   };
   // Existing Flows may compare the source token by its original name.
-  if (id.startsWith('port_fuse.')) return title?.replace(/ fuse$/, ' power') ?? 'Output';
-  return labels[id] ?? (title ?? 'Output') + (unit[id.split('.')[0]] ?? '');
+  if (id.startsWith('port_fuse.')) {
+    const port = /pixel(\d+)$/.exec(id)?.[1];
+    return title && port ? en('state.flow_port_power', { port }) : en('state.output');
+  }
+  const metric = title ?? en('state.output');
+  const suffix = unit[id.split('.')[0]];
+  return labels[id] ?? (suffix ? en('state.metric_with_unit', { metric, unit: suffix.slice(2, -1) }) : metric);
 }
 
 function showName(file: string) {
@@ -106,7 +113,7 @@ export function showChoices(files: string[]) {
 export function pickerChoices(files: string[]) {
   const scenes = showChoices(files.filter((f) => /\.scn$/i.test(f)));
   const playlists = showChoices(files.filter((f) => /\.pl$/i.test(f)));
-  return [...scenes, ...playlists.map(({ id, name }) => ({ id, name: 'Playlist · ' + name }))];
+  return [...scenes, ...playlists.map(({ id, name }) => ({ id, name: en('state.playlist_name', { name }) }))];
 }
 
 // The visible wheel lists both file types. The hidden legacy control only accepts playlists.
@@ -127,9 +134,9 @@ function controllerWatts(dev: State) {
 export function powerNote(dev: State) {
   // Homey truncates this label after two lines, including in the detail view.
   const watts = controllerWatts(dev);
-  if (watts !== undefined) return `Controller only (${watts} W max)`;
-  if (isA4S(dev) && dev.pwrOut === true) return 'LEDs powered by PixLite only';
-  return 'Wattage not specified';
+  if (watts !== undefined) return en('state.controller_only', { watts });
+  if (isA4S(dev) && dev.pwrOut === true) return en('state.leds_powered_only');
+  return en('state.wattage_not_specified');
 }
 
 // Use voltages and currents from this sample only. A single supply bank is
@@ -164,11 +171,11 @@ export function readings(
   const file = active(status);
   const mode = file
     ? /\.pl$/i.test(file)
-      ? 'Playlist'
-      : 'Scene'
+      ? en('state.playlist')
+      : en('state.scene')
     : status.mode === 'playback'
       ? status.params?.op === 'Color'
-        ? 'Colour'
+        ? en('state.colour')
         : status.params?.op
       : modes[status.mode as keyof typeof modes];
   const dim = brightness(status, stats);
@@ -177,9 +184,9 @@ export function readings(
   add('show_mode', mode);
   const item = status.state?.file;
   const inPlaylist =
-    mode === 'Playlist' && !status.state?.err && filename(item) && /\.scn$/i.test(item);
+    mode === en('state.playlist') && !status.state?.err && filename(item) && /\.scn$/i.test(item);
   const playing = showName(inPlaylist ? item : file);
-  add('now_playing', file ? playing + (status.state?.paus ? ' (paused)' : '') : 'None');
+  add('now_playing', file ? (status.state?.paus ? en('state.paused_name', { name: playing }) : playing) : en('state.none'));
   add('measure_temperature.cpu', number(stats.dev?.temp?.current));
   add('show_health', playbackError(status) ?? status.status);
   const a4 = isA4S(dev);
@@ -187,7 +194,7 @@ export function readings(
     add(
       'measure_voltage.bank' + (i + 1),
       number(stats.dev?.bankVolt?.[i], 1000),
-      'Bank ' + (i + 1) + ' voltage',
+      en('state.bank_voltage', { bank: i + 1 }),
     );
   }
   const power = stats.pixPwrOuts ?? {};
@@ -197,60 +204,60 @@ export function readings(
     const total = amps.every((v) => typeof v === 'number')
       ? Math.round(amps.reduce((sum, v) => sum + v, 0) * 1000) / 1000
       : null;
-    add('measure_current.outputs', total, 'Total output current');
+    add('measure_current.outputs', total, en('state.total_output_current'));
   }
 
   for (let i = 0; a4 && i < Math.min(dev.pixPorts, 4); i++) {
     const suffix = '.pixel' + (i + 1),
-      title = 'Pixel ' + (i + 1);
+      title = en('state.pixel_number', { port: i + 1 });
     if (dev.pwrPixVolts === true)
-      add('measure_voltage' + suffix, number(power.voltage?.[i], 1000), title + ' voltage');
+      add('measure_voltage' + suffix, number(power.voltage?.[i], 1000), en('state.pixel_voltage', { port: i + 1 }));
     if (dev.pwrOut !== true) continue;
-    add('measure_current' + suffix, number(power.current?.[i], 1000), title + ' current');
+    add('measure_current' + suffix, number(power.current?.[i], 1000), en('state.pixel_current', { port: i + 1 }));
     const state: Record<string, string> = {
-      Good: 'Active',
-      Inactv: 'Bank unpowered',
-      OvrCur: 'Overcurrent trip',
+      Good: en('state.active'),
+      Inactv: en('state.bank_unpowered'),
+      OvrCur: en('state.overcurrent_trip'),
     };
     const good = power.fuseGood?.[i];
     add(
       'port_fuse' + suffix,
-      state[power.stat?.[i]] ?? (typeof good === 'boolean' ? (good ? 'Active' : 'Inactive') : null),
-      title + ' fuse',
+      state[power.stat?.[i]] ?? (typeof good === 'boolean' ? (good ? en('state.active') : en('state.inactive')) : null),
+      en('state.pixel_fuse', { port: i + 1 }),
     );
   }
   const dmx = outputs(dev, config);
-  add('output_fps', number(stats.pixData?.outFrmRate), 'Pixel output frame rate');
+  add('output_fps', number(stats.pixData?.outFrmRate), en('state.pixel_output_frame_rate'));
   for (const n of dmx)
     add(
       'output_fps.' + n,
       number(stats.auxData?.outFrmRate?.[n - 1]),
-      'DMX ' + n + ' output frame rate',
+      en('state.dmx_frame_rate', { port: n }),
     );
   add('frame_overruns', number(stats.pixData?.overrun));
   add('frame_drops', number(stats.pixData?.overrunDrop));
   for (const n of dmx) {
     const fc = brightness(status, stats, 'Aux:' + n);
     if (fc !== null || retain.includes('aux_level.' + n))
-      add('aux_level.' + n, fc === null ? null : Math.round(fc * 100), 'DMX ' + n + ' brightness');
-    add('frame_overruns.' + n, number(stats.auxData?.overrun?.[n - 1]), 'DMX ' + n + ' overruns');
-    add('frame_drops.' + n, number(stats.auxData?.overrunDrop?.[n - 1]), 'DMX ' + n + ' drops');
+      add('aux_level.' + n, fc === null ? null : Math.round(fc * 100), en('state.dmx_brightness', { port: n }));
+    add('frame_overruns.' + n, number(stats.auxData?.overrun?.[n - 1]), en('state.dmx_overruns', { port: n }));
+    add('frame_drops.' + n, number(stats.auxData?.overrunDrop?.[n - 1]), en('state.dmx_drops', { port: n }));
   }
   add('show_signal', number(stats.pixData?.inFrmRate));
   const card = status.store?.find((v: State) => v.typ === 'MicroSD');
-  add('show_storage', card?.fs ?? (status.store?.length === 0 ? 'No card' : null));
+  add('show_storage', card?.fs ?? (status.store?.length === 0 ? en('state.no_card') : null));
   // Never add the individual LED loads to Homey's household total.
   const cpu = number(stats.dev?.cpu);
-  add('controller_cpu', cpu !== null && cpu >= 0 && cpu <= 100 ? cpu : null, 'CPU usage');
+  add('controller_cpu', cpu !== null && cpu >= 0 && cpu <= 100 ? cpu : null, en('state.cpu_usage'));
   const watts = controllerWatts(dev);
-  if (watts !== undefined) add('measure_power', watts, 'Controller estimate (max)');
+  if (watts !== undefined) add('measure_power', watts, en('state.controller_estimate'));
   if (a4 && dev.pwrOut === true && dev.pixPorts === 4) {
     const ports = [0, 1, 2, 3].map((i) => ledWatts(dev, stats, i));
     const total = ports.every((v) => v !== null) ? ports.reduce((sum, v) => sum + v, 0) : null;
     const round = (v: number | null) => (v === null ? null : Math.round(v * 100) / 100);
-    add('pixel_watts', round(total), 'Estimated LED power');
+    add('pixel_watts', round(total), en('state.estimated_led_power'));
     ports.forEach((v, i) =>
-      add('pixel_watts.pixel' + (i + 1), round(v), 'Output ' + (i + 1) + ' estimated LED power'),
+      add('pixel_watts.pixel' + (i + 1), round(v), en('state.estimated_led_power_port', { port: i + 1 })),
     );
   }
   // Only report a colour from a top-level solid, never a playlist item.

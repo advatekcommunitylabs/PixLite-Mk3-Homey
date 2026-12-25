@@ -1,5 +1,7 @@
 const { copyFileSync, cpSync, mkdirSync, readdirSync } = require('node:fs');
 
+cpSync('locales', '.homeybuild/locales', { recursive: true });
+
 const source = 'drivers/pixlite';
 const output = `.homeybuild/${source}`;
 // Keep Add Device and Repair in sync even when building without the Homey CLI.

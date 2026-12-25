@@ -27,6 +27,19 @@ const number = (x) => Number.isFinite(x);
 const put = (el, html) => {
   if (el.innerHTML !== html) el.innerHTML = html;
 };
+const t = (key, tokens) => H.__(key, tokens);
+const present = (descriptor, value) => descriptor ? t(descriptor.key, descriptor.tokens) : value;
+  function localizeView() {
+    const root = document.documentElement;
+    if (!root.lang) root.lang = navigator.language || 'en';
+    if (!root.dir && root.lang.split('-')[0] === 'ar') root.dir = 'rtl';
+    for (const element of document.querySelectorAll('[data-i18n]')) element.textContent = t(element.dataset.i18n);
+    for (const attr of ['aria-label', 'placeholder', 'alt']) {
+      for (const element of document.querySelectorAll('[data-i18n-' + attr + ']'))
+        element.setAttribute(attr, t(element.getAttribute('data-i18n-' + attr)));
+    }
+  }
+
 let H,
   route,
   state,
@@ -39,7 +52,7 @@ let H,
 function paintShows() {
   const empty = $('#empty');
   empty.hidden = !!(state.scenes.length || state.playlists.length);
-  empty.textContent = state.fileError || 'No saved scenes or playlists.';
+  empty.textContent = present(state.presentation?.fileError, state.fileError) || t('widget.no_saved_scenes_or_playlists');
   paintGroup('scenes');
   paintGroup('playlists');
 }
@@ -57,7 +70,7 @@ function paintGroup(tab) {
       button.title = name;
       button.setAttribute(
         'aria-label',
-        'Play ' + (tab === 'scenes' ? 'scene ' : 'playlist ') + name,
+        t(tab === 'scenes' ? 'widget.play_scene' : 'widget.play_playlist', { name }),
       );
       button.innerHTML = '<strong>' + esc(name) + '</strong>' + icon('check');
       button.onclick = () => send('play', id);
@@ -80,32 +93,33 @@ function readings() {
   const m = (label, n, unit, decimals = 0) =>
     number(n)
       ? '<span class="measurement"><small>' +
-        label +
+        esc(label) +
         '</small><strong>' +
-        n.toFixed(decimals) +
+        new Intl.NumberFormat(document.documentElement.lang || 'en', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n) +
         ' <i>' +
         unit +
         '</i></strong></span>'
       : '';
   const hasPower = [voltage, current, watts].some(number);
-  const t = m('CPU temp', temp, '°C');
+  const tempField = m(t('widget.cpu_temp'), temp, '°C');
   const fields = hasPower
-    ? m('Supply', voltage, 'V', 1) +
-      m('Current', current, 'A', 2) +
-      m('LEDs (est.)', watts, 'W', 1) +
-      t
-    : t +
-      m('CPU load', v.controller_cpu, '%') +
-      m('Output', v.output_fps, 'fps') +
-      m('Rated max', v.measure_power, 'W', 1);
-  put($('.meter'), fields || '<span class="note">Readings unavailable</span>');
-  const { issues = [], fault, recent } = state.health || {};
+    ? m(t('widget.supply'), voltage, 'V', 1) +
+      m(t('widget.current'), current, 'A', 2) +
+      m(t('widget.leds_est'), watts, 'W', 1) +
+      tempField
+    : tempField +
+      m(t('widget.cpu_load'), v.controller_cpu, '%') +
+      m(t('widget.output'), v.output_fps, 'fps') +
+      m(t('widget.rated_max'), v.measure_power, 'W', 1);
+  put($('.meter'), fields || '<span class="note">' + esc(t('widget.readings_unavailable')) + '</span>');
+  const { issues: rawIssues = [], fault, recent } = state.health || {};
+  const issues = rawIssues.map((issue, index) => present(state.presentation?.issues?.[index], issue));
   const warning = $('#warning');
   warning.hidden = !issues.length;
   warning.classList.toggle('recent', !fault);
   if (issues.length) {
     const more = issues.length > 1 ? ' +' + (issues.length - 1) : '';
-    const label = fault ? issues[0] : issues[0] + ' in the last minute';
+    const label = fault ? issues[0] : t('widget.recent_issue', { issue: issues[0] });
     put(warning, icon('warn') + '<span>' + esc(label) + more + '</span>' + icon('right'));
   }
   if ($('#details').hidden) return;
@@ -122,43 +136,43 @@ function readings() {
   for (let i = 1; i <= 4; i++) {
     const a = v['measure_current.pixel' + i],
       f = v['port_fuse.pixel' + i];
-    const text = [number(a) ? a.toFixed(2) + ' A' : '', f].filter(Boolean).join(' · ');
-    if (text) html += row('Output ' + i, text);
+    const text = [number(a) ? a.toFixed(2) + ' A' : '', present(state.presentation?.values?.['port_fuse.pixel' + i], f)].filter(Boolean).join(' · ');
+    if (text) html += row(t('widget.output_port', { port: i }), text);
   }
   if (html)
     html =
-      '<h2>Powered outputs</h2>' +
+      '<h2>' + esc(t('widget.powered_outputs')) + '</h2>' +
       html +
-      '<p class="note">LED watts exclude external power feeds, controller and power supply losses.</p>';
+      '<p class="note">' + esc(t('widget.led_watts_exclude_external_power_feeds_controller_and_power_supply_losses')) + '</p>';
   if (number(v.measure_power))
     html +=
-      row('Controller maximum', v.measure_power, ' W') +
-      '<p class="note">Fixed rating for the controller alone.</p>';
+      row(t('widget.controller_maximum'), v.measure_power, ' W') +
+      '<p class="note">' + esc(t('widget.fixed_rating_for_the_controller_alone')) + '</p>';
   html +=
-    '<h2>Device</h2>' +
-    row('Status', v.show_health) +
-    row('Mode', v.show_mode) +
-    row('Playlist', state.playlists.find((p) => p.id === state.active)?.name) +
-    row('Scene', state.scenes.find((p) => p.id === (state.item || state.active))?.name) +
-    row('Pixel brightness', number(v.dim) ? Math.round(v.dim * 100) : null, '%') +
-    row('Brightness source', state.intensitySource) +
-    row('CPU temperature', temp, ' °C') +
-    row('CPU load', v.controller_cpu, '%') +
-    row('Pixel input', v.show_signal, ' fps') +
-    row('Pixel output', v.output_fps, ' fps');
+    '<h2>' + esc(t('widget.device')) + '</h2>' +
+    row(t('widget.status'), present(state.presentation?.values?.show_health, v.show_health)) +
+    row(t('widget.mode'), present(state.presentation?.values?.show_mode, v.show_mode)) +
+    row(t('widget.playlist'), state.playlists.find((p) => p.id === state.active)?.name) +
+    row(t('widget.scene'), state.scenes.find((p) => p.id === (state.item || state.active))?.name) +
+    row(t('widget.pixel_brightness'), number(v.dim) ? Math.round(v.dim * 100) : null, '%') +
+    row(t('widget.brightness_source'), present(state.presentation?.intensitySource, state.intensitySource)) +
+    row(t('widget.cpu_temperature'), temp, ' °C') +
+    row(t('widget.cpu_load'), v.controller_cpu, '%') +
+    row(t('widget.pixel_input'), v.show_signal, ' fps') +
+    row(t('widget.pixel_output'), v.output_fps, ' fps');
   for (const [key, n] of Object.entries(v))
     if (key.startsWith('output_fps.'))
-      html += row('DMX ' + key.split('.')[1] + ' output', n, ' fps');
-  html += row('microSD', v.show_storage);
+      html += row(t('widget.dmx_output', { port: key.split('.')[1] }), n, ' fps');
+  html += row(t('widget.microsd'), present(state.presentation?.values?.show_storage, v.show_storage));
   if (number(v.pixel_overruns) || number(v.pixel_drops))
     html +=
-      '<h2>Pixels · Last completed minute</h2>' +
-      row('Overruns', v.pixel_overruns, ' / min') +
-      row('Dropped frames', v.pixel_drops, ' / min');
+      '<h2>' + esc(t('widget.pixels_last_completed_minute')) + '</h2>' +
+      row(t('widget.overruns'), v.pixel_overruns, ' / min') +
+      row(t('widget.dropped_frames'), v.pixel_drops, ' / min');
   const alerts = issues.length
-    ? '<h2>Health</h2>' +
+    ? '<h2>' + esc(t('widget.health')) + '</h2>' +
       issues.map((issue) => '<div class="report">' + esc(issue) + '</div>').join('') +
-      (recent ? '<p class="note">Frame issues shown for the last minute.</p>' : '')
+      (recent ? '<p class="note">' + esc(t('widget.frame_issues_shown_for_the_last_minute')) + '</p>' : '')
     : '';
   put($('#details'), alerts + html);
 }
@@ -181,8 +195,8 @@ function render() {
   const online = state?.online && !failed;
   $('#room').textContent = state?.name || 'PixLite® Mk3';
   const model = state?.model !== state?.name ? state?.model : '';
-  const status = online ? state.health?.label || 'Connected' : 'Offline';
-  $('#model').textContent = model ? model + ' · ' + status : status;
+  const status = online ? present(state.presentation?.healthLabel, state.health?.label) || t('widget.connected') : t('widget.offline');
+  $('#model').textContent = model ? t('widget.model_status', { model, status }) : status;
   $('#panel').hidden = !online;
   const v = state?.values || {};
   $('#power').disabled =
@@ -190,7 +204,7 @@ function render() {
   $('#power').setAttribute('aria-checked', String(online && v.onoff === true));
   if (!online) {
     feedback(
-      failed ? 'Homey unavailable. Reconnecting…' : 'Controller offline. Check power and network.',
+      failed ? t('widget.homey_unavailable_reconnecting') : t('widget.controller_offline_check_power_and_network'),
       true,
     );
     return;
@@ -200,14 +214,14 @@ function render() {
   const blocked = busy || v.show_mode === 'Recording';
   for (const b of document.querySelectorAll('.tile,.controls button')) b.disabled = blocked;
   const aux = Object.keys(v).filter((id) => /^aux_level\.[1-9]\d*$/.test(id) && number(v[id]));
-  $('#power').setAttribute('aria-label', aux.length ? 'Pixel power' : 'Power');
+  $('#power').setAttribute('aria-label', aux.length ? t('widget.pixel_power') : t('widget.power'));
   const pl = state.playlists.find((x) => x.id === state.active);
   const current = state.scenes.find((x) => x.id === state.item);
   const playing =
     current?.name ||
     (v.now_playing && v.now_playing !== 'None'
       ? v.now_playing.replace(/ \(paused\)$/, '')
-      : v.show_mode);
+      : present(state.presentation?.values?.show_mode, v.show_mode));
   const title = $('#playing');
   const previousTitle = title.textContent;
   put(
@@ -217,21 +231,21 @@ function render() {
       '</b>' +
       (pl
         ? '<small>' +
-          (current || pl.name !== playing ? 'Playlist · ' + esc(pl.name) : 'Playlist') +
+          (current || pl.name !== playing ? esc(t('widget.playlist_name', { name: pl.name })) : esc(t('widget.playlist'))) +
           '</small>'
         : '') +
       (v.onoff === false
         ? aux.length
-          ? '<small>Pixels off</small>'
-          : '<small>Lights off</small>'
+          ? '<small>' + esc(t('widget.pixels_off')) + '</small>'
+          : '<small>' + esc(t('widget.lights_off')) + '</small>'
         : state.paused
-          ? '<small>Paused</small>'
+          ? '<small>' + esc(t('widget.paused')) + '</small>'
           : ''),
   );
   put($('#playIcon'), icon(state.paused || v.onoff === false ? 'moon' : 'live'));
   $('#previous').hidden = $('#next').hidden = !pl;
   $('#pause').hidden = !state.active;
-  $('#pause').setAttribute('aria-label', state.paused ? 'Resume' : 'Pause');
+  $('#pause').setAttribute('aria-label', state.paused ? t('widget.resume') : t('widget.pause'));
   put($('#pause'), icon(state.paused ? 'play' : 'pause'));
   if (title.textContent !== previousTitle) {
     $('.track').removeAttribute('aria-expanded');
@@ -252,21 +266,21 @@ function paintLevels(box, ids, values, blocked) {
     box.replaceChildren();
     for (const id of ids) {
       const name =
-        { dim: 'Pixels', white_level: 'White', light_temperature: 'Warmth' }[id] ??
-        'DMX ' + id.split('.')[1];
+        { dim: t('widget.pixels'), white_level: t('widget.white'), light_temperature: t('widget.warmth') }[id] ??
+        t('widget.dmx_port', { port: id.split('.')[1] });
       const row = document.createElement('div');
       row.className = 'slider';
       row.innerHTML =
         (ids.length === 1 && id === 'dim'
           ? icon('sun')
-          : '<span class="level-name">' + name + '</span>') +
+          : '<span class="level-name">' + esc(name) + '</span>') +
         '<input type="range" min="0" max="100" step="1"><output></output>';
       const input = row.querySelector('input');
       const temp = id === 'light_temperature';
       input.classList.toggle('warmth', temp);
       input.setAttribute(
         'aria-label',
-        temp ? 'Colour temperature, cool to warm' : name + ' brightness',
+        temp ? t('widget.colour_temperature_cool_to_warm') : t('widget.brightness_for', { name }),
       );
       input.oninput = () => {
         input.dragging = true;
@@ -308,18 +322,18 @@ function paintLevels(box, ids, values, blocked) {
         const button = source.querySelector('button');
         const manual = mode === 'manual' || mode === 'manualSilent';
         const label = {
-          manual: 'Manual',
-          manualSilent: 'Manual · No signal',
-          live: 'Live input',
-          waiting: 'Waiting for live input',
+          manual: t('widget.manual'),
+          manualSilent: t('widget.manual_no_signal'),
+          live: t('widget.live_input'),
+          waiting: t('widget.waiting_for_live_input'),
         }[mode];
-        put(source.firstElementChild, (manual ? '' : icon('live')) + label);
+        put(source.firstElementChild, (manual ? '' : icon('live')) + esc(label));
         button.hidden = !manual;
         button.disabled = blocked || !manual;
-        button.textContent = mode === 'manualSilent' ? 'Use live when ready' : 'Return to live';
+        button.textContent = mode === 'manualSilent' ? t('widget.use_live_when_ready') : t('widget.return_to_live');
         button.setAttribute(
           'aria-label',
-          button.textContent + ' for DMX ' + id.split('.')[1] + ' brightness',
+          t('widget.dmx_action_label', { action: button.textContent, port: id.split('.')[1] }),
         );
       }
     }
@@ -330,7 +344,7 @@ function paintLevels(box, ids, values, blocked) {
         : value
       : 0;
     slider(input);
-    if (!number(value)) input.nextElementSibling.textContent = 'N/A';
+    if (!number(value)) input.nextElementSibling.textContent = t('widget.n_a');
   });
 }
 function slider(input) {
@@ -369,7 +383,7 @@ async function send(action, value) {
     if (action === 'play') $('#library').open = false;
     failed = false;
   } catch (err) {
-    visibleError = err?.message || 'Could not confirm the change. Check the controller.';
+    visibleError = err?.message || t('widget.could_not_confirm_the_change_check_the_controller');
   } finally {
     busy = false;
     render();
@@ -384,6 +398,7 @@ function setDetails(show) {
 }
 function onHomeyReady(Homey) {
   H = Homey;
+  localizeView();
   const root = document.documentElement;
   const theme = () => {
     const css = getComputedStyle(document.body);
@@ -406,7 +421,7 @@ function onHomeyReady(Homey) {
   }).observe($('main'));
   const ids = Homey.getDeviceIds() || [];
   if (ids.length !== 1) {
-    $('#model').textContent = 'Select a PixLite in widget settings.';
+    $('#model').textContent = t('widget.select_a_pixlite_in_widget_settings');
     return;
   }
   route = encodeURIComponent(ids[0]) + '/' + encodeURIComponent(Homey.getWidgetInstanceId());

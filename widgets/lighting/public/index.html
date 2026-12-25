@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -12,11 +12,11 @@
         <img src="advatek.svg" alt="Advatek" />
         <div>
           <h1 id="room">PixLite® Mk3</h1>
-          <small id="model">Connecting…</small>
+          <small id="model" data-i18n="widget.connecting"></small>
         </div>
         <button
           role="switch"
-          aria-label="Power"
+          data-i18n-aria-label="widget.power"
           aria-checked="false"
           class="power-key"
           id="power"
@@ -34,32 +34,32 @@
             <span id="playIcon"></span><span id="playing"></span>
           </button>
           <div class="controls">
-            <button id="previous" aria-label="Previous"></button
-            ><button class="pause" id="pause" aria-label="Pause"></button
-            ><button id="next" aria-label="Next"></button>
+            <button id="previous" data-i18n-aria-label="widget.previous"></button
+            ><button class="pause" id="pause" data-i18n-aria-label="widget.pause"></button
+            ><button id="next" data-i18n-aria-label="widget.next"></button>
           </div>
         </div>
         <div id="levels"></div>
         <details id="library">
-          <summary>Scenes and playlists</summary>
-          <section aria-label="Scenes">
-            <h2>Scenes</h2>
+          <summary data-i18n="widget.scenes_and_playlists"></summary>
+          <section data-i18n-aria-label="widget.scenes">
+            <h2 data-i18n="widget.scenes"></h2>
             <div class="shows" id="scenes"></div>
           </section>
-          <section aria-label="Playlists">
-            <h2>Playlists</h2>
+          <section data-i18n-aria-label="widget.playlists">
+            <h2 data-i18n="widget.playlists"></h2>
             <div class="shows" id="playlists"></div>
           </section>
           <p id="empty" hidden></p>
         </details>
         <details id="white" hidden>
-          <summary>White light</summary>
-          <p class="note">White light replaces the current scene or live input.</p>
+          <summary data-i18n="widget.white_light"></summary>
+          <p class="note" data-i18n="widget.white_light_replaces_the_current_scene_or_live_input"></p>
           <div id="whiteLevels"></div>
         </details>
         <button class="fault" id="warning" aria-controls="readings details" aria-expanded="false" hidden></button>
         <details id="readings">
-          <summary>Live readings</summary>
+          <summary data-i18n="widget.live_readings"></summary>
           <button class="foot" aria-expanded="false" aria-controls="details">
             <span class="meter"></span
             ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>

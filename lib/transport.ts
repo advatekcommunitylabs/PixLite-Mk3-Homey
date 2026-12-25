@@ -1,3 +1,4 @@
+import { en } from './i18n';
 import http from 'node:http';
 import WebSocket from 'ws';
 import tls from 'node:tls';
@@ -18,7 +19,7 @@ export async function verifyPeer(peer: tls.DetailedPeerCertificate, mac: string)
   const issuer = new X509Certificate(peer.issuerCertificate.raw);
   const chain = [root, issuer, leaf];
   const fail = () => {
-    throw Error('Check the controller label and Advatek certificate.');
+    throw Error(en('errors.check_the_controller_label_and_advatek_certificate'));
   };
   if (
     root.fingerprint256.replaceAll(':', '') !== fingerprint ||
@@ -97,12 +98,12 @@ async function secure(ip: string, mac: string) {
       ca: root.toString(),
       rejectUnauthorized: false,
     });
-    const fail = (error = Error('Cannot verify PixLite HTTPS. Check address, MAC and certificate.')) => {
+    const fail = (error = Error(en('errors.cannot_verify_pixlite_https_check_address_mac_and_certificate'))) => {
       clearTimeout(timer);
       socket.destroy();
       reject(error);
     };
-    const lost = () => fail(new SessionLost('PixLite connection interrupted.'));
+    const lost = () => fail(new SessionLost(en('errors.pixlite_connection_interrupted')));
     const timer = setTimeout(lost, 5000);
     socket.once('error', lost);
     socket.once('secureConnect', async () => {
@@ -141,7 +142,7 @@ function checkConnection(c: Connection) {
     !['oper', 'admin'].includes(c.user) ||
     (c.auth && (!c.https || !/^[a-zA-Z0-9_-]{43}$/.test(c.auth)))
   )
-    throw Error('Invalid connection settings.');
+    throw Error(en('errors.invalid_connection_settings'));
 }
 
 export async function exchange(c: Connection, body?: Request) {
@@ -161,11 +162,11 @@ export async function exchange(c: Connection, body?: Request) {
         ...(data ? { 'Content-Type': 'application/json', 'Content-Length': data.length } : {}),
       },
     });
-    const timer = setTimeout(() => request.destroy(Error('Timeout')), 5000);
+    const timer = setTimeout(() => request.destroy(Error(en('errors.timeout'))), 5000);
     const fail = () => {
       clearTimeout(timer);
       request.destroy();
-      reject(new SessionLost('PixLite did not respond. Check the local network.'));
+      reject(new SessionLost(en('errors.pixlite_did_not_respond_check_the_local_network')));
     };
     request.once('error', fail).once('response', (res) => {
       let size = 0;
@@ -180,12 +181,12 @@ export async function exchange(c: Connection, body?: Request) {
         .on('end', () => {
           clearTimeout(timer);
           if (res.statusCode === 401 || res.statusCode === 403)
-            return reject(new AccessError('Check the PixLite account and password.'));
+            return reject(new AccessError(en('errors.check_the_pixlite_account_and_password')));
           try {
             if (res.statusCode !== 200) throw Error();
             resolve(JSON.parse(Buffer.concat(parts).toString()));
           } catch {
-            reject(Error('Invalid PixLite response. Check access and firmware.'));
+            reject(Error(en('errors.invalid_pixlite_response_check_access_and_firmware')));
           }
         });
     });
@@ -229,20 +230,20 @@ export class SecureSession {
   async open(c: Connection) {
     checkConnection(c);
     if (this.stopped || !c.https || Date.now() < this.retryAfter)
-      throw Error('PixLite session unavailable.');
+      throw Error(en('errors.pixlite_session_unavailable'));
     if (this.connected) return;
     const ws = await this.connect(c);
     if (this.stopped) {
       ws.on('error', () => {});
       ws.terminate();
-      throw Error('PixLite session closed.');
+      throw Error(en('errors.pixlite_session_closed'));
     }
     this.socket = ws;
     this.statistics = undefined;
     this.configChanged = true;
     this.filesChanged = true;
     return new Promise<void>((resolve, reject) => {
-      const fail = (err = new SessionLost('PixLite connection closed. Check controller status.')) => {
+      const fail = (err = new SessionLost(en('errors.pixlite_connection_closed_check_controller_status'))) => {
         reject(err);
         if (this.socket !== ws) return;
         this.socket = undefined;
@@ -253,7 +254,7 @@ export class SecureSession {
       ws.on('error', () => fail());
       ws.once('close', (code) =>
         fail(
-          code === 4001 ? new AccessError('Check the PixLite account and password.') : undefined,
+          code === 4001 ? new AccessError(en('errors.check_the_pixlite_account_and_password')) : undefined,
         ),
       );
       ws.on('message', (data) => {
@@ -276,9 +277,9 @@ export class SecureSession {
             const code = message.params?.reason?.code;
             if (code === 0) {
               this.retryAfter = Date.now() + 60000;
-              return fail(Error('PixLite connection closed. Too many clients.'));
+              return fail(Error(en('errors.pixlite_connection_closed_too_many_clients')));
             }
-            fail(code === 1 ? new AccessError('Check the PixLite password.') : undefined);
+            fail(code === 1 ? new AccessError(en('errors.check_the_pixlite_password')) : undefined);
           } else if (
             !message.notify &&
             this.pending &&
@@ -288,13 +289,13 @@ export class SecureSession {
           ) {
             // Firmware can omit the request ID when it denies an operation.
             this.pending.reject(
-              new AccessError('Check the operating mode and account permissions.'),
+              new AccessError(en('errors.check_the_operating_mode_and_account_permissions')),
             );
           } else if (!message.notify && this.pending && message.id === this.pending.id) {
             this.pending.resolve(message);
           }
         } catch {
-          fail(Error('Invalid PixLite message.'));
+          fail(Error(en('errors.invalid_pixlite_message')));
         }
       });
     });
@@ -302,8 +303,8 @@ export class SecureSession {
 
   async request(body: Request) {
     const ws = this.socket;
-    if (!ws || !this.connected) throw new SessionLost('PixLite session unavailable.');
-    if (this.pending) throw Error('PixLite session unavailable.');
+    if (!ws || !this.connected) throw new SessionLost(en('errors.pixlite_session_unavailable'));
+    if (this.pending) throw Error(en('errors.pixlite_session_unavailable'));
     // Clear before sending so notifications during a read survive the response.
     if (body.req === 'configRead') this.configChanged = false;
     if (body.req === 'fileList') this.filesChanged = false;
