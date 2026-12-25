@@ -10,7 +10,7 @@ import {
   title,
 } from "../lib/i18n";
 import { AccessError } from "../lib/transport";
-import { pickerChoices } from "../lib/readings";
+import { displayTitle, readingLabel, pickerChoices } from "../lib/readings";
 
 const catalog = JSON.parse(readFileSync("locales/en.json", "utf8"));
 const mock = {
@@ -238,4 +238,124 @@ test("present languages completely translate the native and runtime catalogues",
     assert.ok(title("DMX 2 brightness")[code], code);
   }
   assert.equal(localize({ __: () => "" }, "Normal"), "Normal");
+});
+
+test("dynamic reading labels select the specific template before generic prefixes", () => {
+  const direct = [
+    ["state.pixel_voltage", { port: 2 }],
+    ["state.pixel_current", { port: 2 }],
+    ["state.pixel_fuse", { port: 2 }],
+    ["state.flow_port_power", { port: 2 }],
+    ["state.power_bank", { bank: 1 }],
+    ["state.power_port_voltage", { port: 2 }],
+    ["state.power_port_current", { port: 2 }],
+    ["state.power_port_watts", { port: 2 }],
+    ["state.dmx_drops_issue", { port: 2 }],
+    ["state.dmx_overruns_issue", { port: 2 }],
+    ["state.dmx_output_rate", { port: 2 }],
+    ["state.pixel_number", { port: 2 }],
+    ["state.dmx_port", { port: 2 }],
+  ] as const;
+  const inputs: {
+    key: string;
+    value: string;
+    nested?: string;
+    tokens: Record<string, string | number>;
+  }[] = direct.map(([key, tokens]) => ({
+    key,
+    value: en(key, tokens),
+    tokens,
+  }));
+  for (const [key, suffix] of [
+    ["state.drops_issue", "Dropped frames"],
+    ["state.overruns_issue", "Overruns"],
+  ] as const) {
+    const output = en("state.dmx_port", { port: 2 });
+    // Specific DMX templates have exactly the same canonical string as the generic version.
+    const rendered = en(key, { output });
+    assert.equal(rendered, `DMX 2 · ${suffix}`);
+    assert.equal(
+      message(rendered)?.key,
+      suffix === "Dropped frames"
+        ? "state.dmx_drops_issue"
+        : "state.dmx_overruns_issue",
+    );
+    const pixel = en("state.pixel_number", { port: 2 });
+    inputs.push({
+      key,
+      value: en(key, { output: pixel }),
+      nested: "state.pixel_number",
+      tokens: { output: pixel, port: 2 },
+    });
+  }
+  for (const [id, nested] of [
+    ["measure_current.pixel2", "state.pixel_current"],
+    ["measure_voltage.pixel2", "state.pixel_voltage"],
+    ["output_fps.2", "state.dmx_output_rate"],
+  ]) {
+    const metric = en(nested, { port: 2 });
+    const value = readingLabel(id, metric);
+    inputs.push({
+      key: "state.metric_with_unit",
+      value,
+      nested,
+      tokens: {
+        metric,
+        port: 2,
+        unit: id.startsWith("measure_current")
+          ? "A"
+          : id.startsWith("measure_voltage")
+            ? "V"
+            : "fps",
+      },
+    });
+  }
+  assert.equal(
+    displayTitle("measure_voltage.bank1", "Test"),
+    en("state.power_bank", { bank: 1 }),
+  );
+  assert.equal(
+    displayTitle("measure_current.pixel2", "Test"),
+    en("state.power_port_current", { port: 2 }),
+  );
+  for (const input of inputs) {
+    assert.equal(message(input.value)?.key, input.key, input.value);
+    for (const file of readdirSync("locales").filter((f) =>
+      f.endsWith(".json"),
+    )) {
+      const code = file.slice(0, -5),
+        lang = JSON.parse(readFileSync(`locales/${file}`, "utf8"));
+      const phrase = (
+        key: string,
+        tokens: Record<string, string | number> = {},
+      ) => {
+        const [section, name] = key.split(".");
+        return lang[section][name].replace(
+          /__(\w+)__/g,
+          (match: string, k: string) =>
+            Object.hasOwn(tokens, k) ? String(tokens[k]) : match,
+        );
+      };
+      const tokens = { ...input.tokens };
+      if (input.nested) {
+        const nested = phrase(input.nested, tokens);
+        if ("metric" in tokens) tokens.metric = nested;
+        else if ("output" in tokens) tokens.output = nested;
+      }
+      const expected = phrase(input.key, tokens);
+      if (code !== "en")
+        assert.equal(
+          title(input.value)[code],
+          expected,
+          `${code} ${input.key}`,
+        );
+      assert.equal(
+        localize({ __: phrase }, input.value),
+        expected,
+        `${code} ${input.value}`,
+      );
+    }
+  }
+  assert.equal(en("state.pixel_current", { port: 2 }), "Pixel 2 current");
+  assert.equal(message("Pixel fixtures by James"), undefined);
 });

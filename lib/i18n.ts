@@ -41,12 +41,28 @@ const templates = phrases
   .filter(([, value]) => /__\w+__/.test(value))
   .map(([key, value]) => {
     const names = [...value.matchAll(/__(\w+)__/g)].map((m) => m[1]);
-    const pattern = value
-      .split(/__\w+__/)
-      .map(escape)
-      .join("(.+?)");
-    return { key, names, pattern: new RegExp("^" + pattern + "$") };
-  });
+    const parts = value.split(/__\w+__/);
+    // Ports and banks are indices, not arbitrary text. Match more specific
+    // display labels before their generic prefix so nested units stay intact.
+    const pattern = parts
+      .map(
+        (part, i) =>
+          escape(part) +
+          (i < names.length
+            ? names[i] === "port" || names[i] === "bank"
+              ? "(\\d+)"
+              : "(.+?)"
+            : ""),
+      )
+      .join("");
+    return {
+      key,
+      names,
+      pattern: new RegExp("^" + pattern + "$"),
+      specificity: parts.join("").length,
+    };
+  })
+  .sort((a, b) => b.specificity - a.specificity);
 function format(value: string, tokens?: Tokens) {
   return value.replace(/__(\w+)__/g, (token, name) =>
     Object.hasOwn(tokens ?? {}, name) ? String(tokens![name]) : token,
@@ -81,7 +97,7 @@ export function localize(homey: Translator, value: string): string {
   const m = message(value);
   if (!m) return value;
   const tokens = { ...m.tokens };
-  for (const k of ["hint", "output", "metric"])
+  for (const k of ["hint", "output", "metric", "title"])
     if (typeof tokens[k] === "string")
       tokens[k] = localize(homey, tokens[k] as string);
   return homey?.__?.(m.key, tokens) || value;
@@ -96,6 +112,17 @@ export function localizeError(homey: Translator, error: unknown): Error {
   else if (homey?.__) error.message = localize(homey, en("errors.unexpected"));
   tagged[localized] = true;
   return error;
+}
+function renderCatalogue(lang: Catalog, m: Message): string {
+  const tokens = { ...m.tokens };
+  for (const name of ["hint", "output", "metric", "title"]) {
+    const nested =
+      typeof tokens[name] === "string"
+        ? message(tokens[name] as string)
+        : undefined;
+    if (nested) tokens[name] = renderCatalogue(lang, nested);
+  }
+  return format(lookup(lang, m.key) ?? lookup(catalog, m.key)!, tokens);
 }
 // Homey capability metadata accepts a map of language codes. Supply every actual catalogue,
 // not placeholder translations. Missing keys fall back to the English source.
@@ -115,19 +142,7 @@ export function title(value: string) {
     );
     const text = lookup(lang, m.key);
     if (text) {
-      const tokens = { ...m.tokens };
-      for (const name of ["hint", "output", "metric"]) {
-        const nested =
-          typeof tokens[name] === "string"
-            ? message(tokens[name] as string)
-            : undefined;
-        if (nested)
-          tokens[name] = format(
-            lookup(lang, nested.key) ?? en(nested.key),
-            nested.tokens,
-          );
-      }
-      result[code] = format(text, tokens);
+      result[code] = renderCatalogue(lang, m);
     }
   }
   return result;
