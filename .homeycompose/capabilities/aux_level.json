@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "DMX brightness",
+    "es": "Brillo DMX",
     "it": "Luminosità DMX",
     "nl": "DMX-helderheid"
   },
@@ -15,6 +16,7 @@
   "step": 1,
   "units": {
     "en": "%",
+    "es": "%",
     "it": "%",
     "nl": "%"
   }

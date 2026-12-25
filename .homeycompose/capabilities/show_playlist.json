@@ -2,6 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Play playlist",
+    "es": "Reproducir lista de reproducción",
     "it": "Riproduci playlist",
     "nl": "Afspeellijst afspelen"
   },
@@ -13,6 +14,7 @@
       "id": "none",
       "title": {
         "en": "Choose playlist",
+        "es": "Elige una lista de reproducción",
         "it": "Scegli playlist",
         "nl": "Kies afspeellijst"
       }

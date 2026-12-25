@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Mode",
+    "es": "Modo",
     "it": "Modalità",
     "nl": "Modus"
   },

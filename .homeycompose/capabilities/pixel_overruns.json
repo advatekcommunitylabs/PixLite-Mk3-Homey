@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel faults · Overruns",
+    "es": "Fallos de píxeles · Desbordamientos de fotogramas",
     "it": "Problemi pixel · Sovraccarichi di frame",
     "nl": "Pixelfouten · Overruns"
   },
@@ -13,6 +14,7 @@
   "min": 0,
   "units": {
     "en": "/min",
+    "es": "/min",
     "it": "/min",
     "nl": "/min"
   },

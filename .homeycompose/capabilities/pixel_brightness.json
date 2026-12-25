@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel brightness",
+    "es": "Brillo de píxeles",
     "it": "Luminosità pixel",
     "nl": "Pixelhelderheid"
   },
@@ -14,6 +15,7 @@
   "min": 0,
   "units": {
     "en": "%",
+    "es": "%",
     "it": "%",
     "nl": "%"
   },

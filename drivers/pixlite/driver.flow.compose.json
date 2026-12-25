@@ -4,11 +4,13 @@
       "id": "play_scene",
       "title": {
         "en": "Play a scene",
+        "es": "Reproducir una escena",
         "it": "Riproduci una scena",
         "nl": "Een scène afspelen"
       },
       "titleFormatted": {
         "en": "Play scene [[file]]",
+        "es": "Reproducir escena [[file]]",
         "it": "Riproduci scena [[file]]",
         "nl": "Scène [[file]] afspelen"
       },
@@ -18,6 +20,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Scene",
+            "es": "Escena",
             "it": "Scena",
             "nl": "Scène"
           }
@@ -25,6 +28,7 @@
       ],
       "hint": {
         "en": "Start the saved scene at the current brightness. If switched off, restore the last brightness unless live input holds it at zero.",
+        "es": "Inicia la escena guardada con el brillo actual. Si está apagada, restaura el último brillo salvo que la entrada en directo lo mantenga a cero.",
         "it": "Avvia la scena salvata alla luminosità corrente. Se spenta, ripristina l'ultima luminosità a meno che l'ingresso live la mantenga a zero.",
         "nl": "Start de opgeslagen scène op de huidige helderheid. Als deze uitgeschakeld is, wordt de laatste helderheid hersteld, tenzij live-invoer deze op nul houdt."
       }
@@ -33,11 +37,13 @@
       "id": "play_scene_level",
       "title": {
         "en": "Play a scene at brightness",
+        "es": "Reproducir una escena con brillo",
         "it": "Riproduci una scena a una luminosità",
         "nl": "Een scène op helderheid afspelen"
       },
       "titleFormatted": {
         "en": "Play scene [[file]] at [[level]] brightness",
+        "es": "Reproducir escena [[file]] con brillo [[level]]",
         "it": "Riproduci scena [[file]] con luminosità [[level]]",
         "nl": "Scène [[file]] afspelen op helderheid [[level]]"
       },
@@ -47,6 +53,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Scene",
+            "es": "Escena",
             "it": "Scena",
             "nl": "Scène"
           }
@@ -63,6 +70,7 @@
           "labelDecimals": 0,
           "title": {
             "en": "Brightness",
+            "es": "Brillo",
             "it": "Luminosità",
             "nl": "Helderheid"
           }
@@ -70,6 +78,7 @@
       ],
       "hint": {
         "en": "Play the scene at this brightness. At 0%, playback continues with the pixels off.",
+        "es": "Reproduce la escena con este brillo. Al 0%, la reproducción continúa con los píxeles apagados.",
         "it": "Riproduce la scena a questa luminosità. A 0%, la riproduzione continua con i pixel spenti.",
         "nl": "Speel de scène op deze helderheid af. Bij 0% gaat het afspelen door terwijl de pixels uit zijn."
       }
@@ -78,11 +87,13 @@
       "id": "play_playlist",
       "title": {
         "en": "Play a playlist",
+        "es": "Reproducir una lista de reproducción",
         "it": "Riproduci una playlist",
         "nl": "Een afspeellijst afspelen"
       },
       "titleFormatted": {
         "en": "Play playlist [[file]]",
+        "es": "Reproducir lista [[file]]",
         "it": "Riproduci playlist [[file]]",
         "nl": "Afspeellijst [[file]] afspelen"
       },
@@ -92,6 +103,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Playlist",
+            "es": "Lista de reproducción",
             "it": "Playlist",
             "nl": "Afspeellijst"
           }
@@ -99,6 +111,7 @@
       ],
       "hint": {
         "en": "Start the saved playlist at the current brightness. If switched off, restore the last brightness unless live input holds it at zero.",
+        "es": "Inicia la lista guardada con el brillo actual. Si está apagada, restaura el último brillo salvo que la entrada en directo lo mantenga a cero.",
         "it": "Avvia la playlist salvata alla luminosità corrente. Se spenta, ripristina l'ultima luminosità a meno che l'ingresso live la mantenga a zero.",
         "nl": "Start de opgeslagen afspeellijst op de huidige helderheid. Als deze uitgeschakeld is, wordt de laatste helderheid hersteld, tenzij live-invoer deze op nul houdt."
       }
@@ -107,11 +120,13 @@
       "id": "play_playlist_level",
       "title": {
         "en": "Play a playlist at brightness",
+        "es": "Reproducir una lista con brillo",
         "it": "Riproduci una playlist a una luminosità",
         "nl": "Een afspeellijst op helderheid afspelen"
       },
       "titleFormatted": {
         "en": "Play playlist [[file]] at [[level]] brightness",
+        "es": "Reproducir lista [[file]] con brillo [[level]]",
         "it": "Riproduci playlist [[file]] con luminosità [[level]]",
         "nl": "Afspeellijst [[file]] afspelen op helderheid [[level]]"
       },
@@ -121,6 +136,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Playlist",
+            "es": "Lista de reproducción",
             "it": "Playlist",
             "nl": "Afspeellijst"
           }
@@ -137,6 +153,7 @@
           "labelDecimals": 0,
           "title": {
             "en": "Brightness",
+            "es": "Brillo",
             "it": "Luminosità",
             "nl": "Helderheid"
           }
@@ -144,6 +161,7 @@
       ],
       "hint": {
         "en": "Play the playlist at this brightness. At 0%, playback continues with the pixels off.",
+        "es": "Reproduce la lista con este brillo. Al 0%, la reproducción continúa con los píxeles apagados.",
         "it": "Riproduce la playlist a questa luminosità. A 0%, la riproduzione continua con i pixel spenti.",
         "nl": "Speel de afspeellijst op deze helderheid af. Bij 0% gaat het afspelen door terwijl de pixels uit zijn."
       }
@@ -152,6 +170,7 @@
       "id": "pause",
       "title": {
         "en": "Pause playback",
+        "es": "Pausar reproducción",
         "it": "Sospendi riproduzione",
         "nl": "Afspelen pauzeren"
       }
@@ -160,6 +179,7 @@
       "id": "resume",
       "title": {
         "en": "Resume playback",
+        "es": "Reanudar reproducción",
         "it": "Riprendi riproduzione",
         "nl": "Afspelen hervatten"
       }
@@ -168,6 +188,7 @@
       "id": "previous",
       "title": {
         "en": "Previous playlist item",
+        "es": "Elemento anterior de la lista",
         "it": "Elemento precedente della playlist",
         "nl": "Vorig item in afspeellijst"
       }
@@ -176,6 +197,7 @@
       "id": "next",
       "title": {
         "en": "Next playlist item",
+        "es": "Elemento siguiente de la lista",
         "it": "Elemento successivo della playlist",
         "nl": "Volgend item in afspeellijst"
       }
@@ -184,11 +206,13 @@
       "id": "live",
       "title": {
         "en": "Return to Live Data",
+        "es": "Volver a los datos en directo",
         "it": "Torna ai dati live",
         "nl": "Terug naar live-data"
       },
       "hint": {
         "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place.",
+        "es": "Cambia a la entrada configurada, como Art-Net o sACN. Mantiene cualquier ajuste forzado de brillo.",
         "it": "Passa all'ingresso configurato, ad esempio Art-Net o sACN. Mantiene eventuali forzature della luminosità.",
         "nl": "Schakel naar de geconfigureerde invoer, zoals Art-Net of sACN. Een eventuele helderheidsovername blijft van kracht."
       }
@@ -197,11 +221,13 @@
       "id": "freeze",
       "title": {
         "en": "Freeze outputs",
+        "es": "Congelar salidas",
         "it": "Blocca uscite",
         "nl": "Uitgangen bevriezen"
       },
       "hint": {
         "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead.",
+        "es": "Mantiene la salida actual hasta que selecciones otra fuente. Para continuar más tarde desde el mismo punto, usa Pausa.",
         "it": "Mantiene l'uscita corrente finché non selezioni un'altra sorgente. Per continuare in seguito dallo stesso punto, usa Pausa.",
         "nl": "Houd de huidige uitvoer vast totdat je een andere bron kiest. Gebruik Pauzeren om later op hetzelfde punt verder te gaan."
       }
@@ -210,11 +236,13 @@
       "id": "blank",
       "title": {
         "en": "Blank outputs",
+        "es": "Oscurecer salidas",
         "it": "Oscura uscite",
         "nl": "Uitgangen verduisteren"
       },
       "hint": {
         "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture.",
+        "es": "Mantiene las salidas apagadas hasta que selecciones una nueva escena, color o entrada. Cambiar solo el brillo no restaura la imagen.",
         "it": "Mantiene le uscite spente finché non selezioni una nuova scena, un colore o un ingresso. Modificare solo la luminosità non ripristina l'immagine.",
         "nl": "Houd de uitgangen donker totdat je een nieuwe scène, kleur of invoer kiest. Alleen de helderheid wijzigen herstelt het beeld niet."
       }
@@ -223,11 +251,13 @@
       "id": "yield_live",
       "title": {
         "en": "Return pixel brightness to live input",
+        "es": "Devolver el brillo de píxeles a la entrada en directo",
         "it": "Restituisci la luminosità pixel all'ingresso live",
         "nl": "Pixelhelderheid teruggeven aan live-invoer"
       },
       "hint": {
         "en": "Let a live source control pixel brightness when available. Otherwise the last programmed brightness applies.",
+        "es": "Permite que una fuente en directo controle el brillo de píxeles cuando esté disponible. En caso contrario, se aplica el último brillo programado.",
         "it": "Una sorgente live controlla la luminosità pixel quando disponibile. Altrimenti si applica l'ultima luminosità programmata.",
         "nl": "Laat een live-bron de pixelhelderheid regelen als die beschikbaar is. Anders geldt de laatst geprogrammeerde helderheid."
       }
@@ -236,11 +266,13 @@
       "id": "yield_dmx",
       "title": {
         "en": "Return DMX brightness to live input",
+        "es": "Devolver el brillo DMX a la entrada en directo",
         "it": "Restituisci la luminosità DMX all'ingresso live",
         "nl": "DMX-helderheid teruggeven aan live-invoer"
       },
       "titleFormatted": {
         "en": "Return [[port]] brightness to live input",
+        "es": "Devolver el brillo de [[port]] a la entrada en directo",
         "it": "Restituisci la luminosità [[port]] all'ingresso live",
         "nl": "Helderheid van [[port]] teruggeven aan live-invoer"
       },
@@ -250,6 +282,7 @@
           "type": "autocomplete",
           "title": {
             "en": "DMX output",
+            "es": "Salida DMX",
             "it": "Uscita DMX",
             "nl": "DMX-uitgang"
           }
@@ -257,6 +290,7 @@
       ],
       "hint": {
         "en": "Use live brightness when available. Otherwise keep the last brightness set for this output.",
+        "es": "Usa el brillo en directo cuando esté disponible. En caso contrario, se mantiene el último brillo establecido para esta salida.",
         "it": "Usa la luminosità live quando disponibile. Altrimenti mantieni l'ultima luminosità impostata per questa uscita.",
         "nl": "Gebruik live-helderheid als die beschikbaar is. Behoud anders de laatst ingestelde helderheid van deze uitgang."
       }
@@ -264,9 +298,9 @@
     {
       "id": "white_brightness",
       "$filter": "capabilities=white_level",
-      "title": { "en": "Set white brightness", "it": "Imposta luminosità bianco", "nl": "Helderheid wit instellen" },
-      "titleFormatted": { "en": "Set white brightness to [[level]]", "it": "Imposta luminosità bianco a [[level]]", "nl": "Helderheid wit instellen op [[level]]" },
-      "hint": { "en": "Uses a solid colour, replacing any scene or live input. Master brightness stays the same.", "it": "Usa un colore uniforme, sostituendo scene o ingresso live. La luminosità generale rimane invariata.", "nl": "Gebruikt een effen kleur en vervangt de scène of live-invoer. De hoofdhelderheid blijft gelijk." },
+      "title": { "en": "Set white brightness", "es": "Ajustar el brillo del blanco", "it": "Imposta luminosità bianco", "nl": "Helderheid wit instellen" },
+      "titleFormatted": { "en": "Set white brightness to [[level]]", "es": "Ajustar el brillo del blanco a [[level]]", "it": "Imposta luminosità bianco a [[level]]", "nl": "Helderheid wit instellen op [[level]]" },
+      "hint": { "en": "Uses a solid colour, replacing any scene or live input. Master brightness stays the same.", "es": "Usa un color uniforme, que sustituye cualquier escena o entrada en directo. El brillo general no cambia.", "it": "Usa un colore uniforme, sostituendo scene o ingresso live. La luminosità generale rimane invariata.", "nl": "Gebruikt een effen kleur en vervangt de scène of live-invoer. De hoofdhelderheid blijft gelijk." },
       "args": [
         {
           "name": "level",
@@ -278,7 +312,7 @@
           "label": "%",
           "labelMultiplier": 1,
           "labelDecimals": 0,
-          "title": { "en": "White brightness", "it": "Luminosità bianco", "nl": "Helderheid wit" }
+          "title": { "en": "White brightness", "es": "Brillo del blanco", "it": "Luminosità bianco", "nl": "Helderheid wit" }
         }
       ]
     },
@@ -286,11 +320,13 @@
       "id": "dmx",
       "title": {
         "en": "Set DMX output brightness",
+        "es": "Ajustar el brillo de salida DMX",
         "it": "Imposta luminosità uscita DMX",
         "nl": "Helderheid DMX-uitgang instellen"
       },
       "titleFormatted": {
         "en": "Set [[port]] to [[level]] brightness",
+        "es": "Ajustar el brillo de [[port]] a [[level]]",
         "it": "Imposta luminosità [[port]] a [[level]]",
         "nl": "Helderheid van [[port]] instellen op [[level]]"
       },
@@ -300,6 +336,7 @@
           "type": "autocomplete",
           "title": {
             "en": "DMX output",
+            "es": "Salida DMX",
             "it": "Uscita DMX",
             "nl": "DMX-uitgang"
           }
@@ -316,6 +353,7 @@
           "labelDecimals": 0,
           "title": {
             "en": "Brightness",
+            "es": "Brillo",
             "it": "Luminosità",
             "nl": "Helderheid"
           }
@@ -323,6 +361,7 @@
       ],
       "hint": {
         "en": "Adjust only the chosen DMX output. Ports configured as inputs or disabled are unavailable.",
+        "es": "Ajusta solo la salida DMX elegida. Los puertos configurados como entradas o desactivados no están disponibles.",
         "it": "Regola solo l'uscita DMX selezionata. Le porte configurate come ingressi o disattivate non sono disponibili.",
         "nl": "Wijzig alleen de gekozen DMX-uitgang. Poorten die als ingang zijn ingesteld of uitgeschakeld zijn, zijn niet beschikbaar."
       }
@@ -333,11 +372,13 @@
       "id": "is_mode",
       "title": {
         "en": "!{{Is|Is not}} in a specific mode",
+        "es": "!{{Está|No está}} en un modo específico",
         "it": "!{{È|Non è}} in una modalità specifica",
         "nl": "!{{Is|Is niet}} in een bepaalde modus"
       },
       "titleFormatted": {
         "en": "Mode !{{is|is not}} [[mode]]",
+        "es": "El modo !{{es|no es}} [[mode]]",
         "it": "La modalità !{{è|non è}} [[mode]]",
         "nl": "Modus !{{is|is niet}} [[mode]]"
       },
@@ -350,6 +391,7 @@
               "id": "Live Data",
               "title": {
                 "en": "Live Data",
+                "es": "Datos en directo",
                 "it": "Dati live",
                 "nl": "Live-data"
               }
@@ -358,6 +400,7 @@
               "id": "Scene",
               "title": {
                 "en": "Scene",
+                "es": "Escena",
                 "it": "Scena",
                 "nl": "Scène"
               }
@@ -366,6 +409,7 @@
               "id": "Playlist",
               "title": {
                 "en": "Playlist",
+                "es": "Lista de reproducción",
                 "it": "Playlist",
                 "nl": "Afspeellijst"
               }
@@ -374,6 +418,7 @@
               "id": "Blank",
               "title": {
                 "en": "Blank",
+                "es": "Oscurecimiento",
                 "it": "Oscuramento",
                 "nl": "Verduisteren"
               }
@@ -382,6 +427,7 @@
               "id": "Freeze",
               "title": {
                 "en": "Freeze",
+                "es": "Congelar",
                 "it": "Blocco",
                 "nl": "Bevriezen"
               }
@@ -390,6 +436,7 @@
               "id": "Colour",
               "title": {
                 "en": "Colour",
+                "es": "Color",
                 "it": "Colore",
                 "nl": "Kleur"
               }
@@ -398,6 +445,7 @@
               "id": "Test",
               "title": {
                 "en": "Test",
+                "es": "Prueba",
                 "it": "Test",
                 "nl": "Test"
               }
@@ -406,6 +454,7 @@
               "id": "Recording",
               "title": {
                 "en": "Recording",
+                "es": "Grabación",
                 "it": "Registrazione",
                 "nl": "Opname"
               }
@@ -413,6 +462,7 @@
           ],
           "title": {
             "en": "Mode",
+            "es": "Modo",
             "it": "Modalità",
             "nl": "Modus"
           }
@@ -423,11 +473,13 @@
       "id": "playing",
       "title": {
         "en": "!{{Has|Does not have}} a file selected",
+        "es": "!{{Tiene|No tiene}} un archivo seleccionado",
         "it": "!{{Ha|Non ha}} un file selezionato",
         "nl": "!{{Heeft een|Heeft geen}} bestand geselecteerd"
       },
       "titleFormatted": {
         "en": "!{{Has|Does not have}} [[file]] selected",
+        "es": "!{{Tiene|No tiene}} seleccionado [[file]]",
         "it": "!{{Ha|Non ha}} selezionato [[file]]",
         "nl": "!{{Heeft|Heeft niet}} [[file]] geselecteerd"
       },
@@ -437,6 +489,7 @@
           "type": "autocomplete",
           "title": {
             "en": "File",
+            "es": "Archivo",
             "it": "File",
             "nl": "Bestand"
           }
@@ -444,6 +497,7 @@
       ],
       "hint": {
         "en": "Checks the selected scene or playlist, including when paused.",
+        "es": "Comprueba la escena o lista de reproducción seleccionada, incluso en pausa.",
         "it": "Verifica la scena o playlist selezionata anche durante la pausa.",
         "nl": "Controleert de geselecteerde scène of afspeellijst, ook als deze gepauzeerd is."
       }
@@ -452,6 +506,7 @@
       "id": "online",
       "title": {
         "en": "!{{Is|Is not}} online",
+        "es": "!{{Está|No está}} en línea",
         "it": "!{{È|Non è}} online",
         "nl": "!{{Is|Is niet}} online"
       }
@@ -460,6 +515,7 @@
       "id": "fault",
       "title": {
         "en": "!{{Has|Does not have}} a fault",
+        "es": "!{{Tiene|No tiene}} un fallo",
         "it": "!{{Ha|Non ha}} un guasto",
         "nl": "!{{Heeft een|Heeft geen}} fout"
       }
@@ -468,11 +524,13 @@
       "id": "has_dmx",
       "title": {
         "en": "DMX output !{{is|is not}} enabled",
+        "es": "La salida DMX !{{está|no está}} habilitada",
         "it": "L'uscita DMX !{{è|non è}} abilitata",
         "nl": "DMX-uitgang !{{is|is niet}} ingeschakeld"
       },
       "titleFormatted": {
         "en": "[[port]] !{{is|is not}} enabled",
+        "es": "[[port]] !{{está|no está}} habilitada",
         "it": "[[port]] !{{è|non è}} abilitata",
         "nl": "[[port]] !{{is|is niet}} ingeschakeld"
       },
@@ -482,6 +540,7 @@
           "type": "autocomplete",
           "title": {
             "en": "DMX output",
+            "es": "Salida DMX",
             "it": "Uscita DMX",
             "nl": "DMX-uitgang"
           }
@@ -492,11 +551,13 @@
       "id": "reading",
       "title": {
         "en": "A reading !{{meets|does not meet}} a threshold",
+        "es": "Una medición !{{cumple|no cumple}} un umbral",
         "it": "Una misura !{{rispetta|non rispetta}} una soglia",
         "nl": "Een meetwaarde !{{voldoet|voldoet niet}} aan een drempelwaarde"
       },
       "titleFormatted": {
         "en": "[[metric]] !{{is|is not}} [[comparison]] [[value]]",
+        "es": "[[metric]] !{{es|no es}} [[comparison]] [[value]]",
         "it": "[[metric]] !{{è|non è}} [[comparison]] [[value]]",
         "nl": "[[metric]] !{{is|is niet}} [[comparison]] [[value]]"
       },
@@ -506,6 +567,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Reading",
+            "es": "Medición",
             "it": "Misura",
             "nl": "Meetwaarde"
           }
@@ -518,6 +580,7 @@
               "id": "above",
               "title": {
                 "en": "above",
+                "es": "superior a",
                 "it": "superiore a",
                 "nl": "boven"
               }
@@ -526,6 +589,7 @@
               "id": "below",
               "title": {
                 "en": "below",
+                "es": "inferior a",
                 "it": "inferiore a",
                 "nl": "onder"
               }
@@ -533,6 +597,7 @@
           ],
           "title": {
             "en": "Comparison",
+            "es": "Comparación",
             "it": "Confronto",
             "nl": "Vergelijking"
           }
@@ -542,6 +607,7 @@
           "type": "number",
           "title": {
             "en": "Value",
+            "es": "Valor",
             "it": "Valore",
             "nl": "Waarde"
           }
@@ -549,6 +615,7 @@
       ],
       "hint": {
         "en": "Choose a reading and enter the threshold in the units shown. An unavailable reading cannot be compared.",
+        "es": "Elige una medición e introduce el umbral en las unidades indicadas. Una medición no disponible no se puede comparar.",
         "it": "Scegli una misura e inserisci la soglia nelle unità indicate. Una misura non disponibile non può essere confrontata.",
         "nl": "Kies een meetwaarde en voer de drempel in de weergegeven eenheden in. Een niet-beschikbare meetwaarde kan niet worden vergeleken."
       }
@@ -559,6 +626,7 @@
       "id": "mode_changed",
       "title": {
         "en": "Mode changed",
+        "es": "El modo ha cambiado",
         "it": "Modalità cambiata",
         "nl": "Modus gewijzigd"
       },
@@ -568,6 +636,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "es": "Fuente",
             "it": "Sorgente",
             "nl": "Bron"
           }
@@ -577,6 +646,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "es": "Nuevo valor",
             "it": "Nuovo valore",
             "nl": "Nieuwe waarde"
           }
@@ -587,6 +657,7 @@
       "id": "file_changed",
       "title": {
         "en": "Active scene or playlist changed",
+        "es": "La escena o lista activa ha cambiado",
         "it": "Scena o playlist attiva cambiata",
         "nl": "Actieve scène of afspeellijst gewijzigd"
       },
@@ -596,6 +667,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "es": "Fuente",
             "it": "Sorgente",
             "nl": "Bron"
           }
@@ -605,6 +677,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "es": "Nuevo valor",
             "it": "Nuovo valore",
             "nl": "Nieuwe waarde"
           }
@@ -615,6 +688,7 @@
       "id": "health_changed",
       "title": {
         "en": "Health changed",
+        "es": "El estado de funcionamiento ha cambiado",
         "it": "Stato di funzionamento cambiato",
         "nl": "Bedrijfsstatus gewijzigd"
       },
@@ -624,6 +698,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "es": "Fuente",
             "it": "Sorgente",
             "nl": "Bron"
           }
@@ -633,6 +708,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "es": "Nuevo valor",
             "it": "Nuovo valore",
             "nl": "Nieuwe waarde"
           }
@@ -643,6 +719,7 @@
       "id": "connection_changed",
       "title": {
         "en": "Connection changed",
+        "es": "La conexión ha cambiado",
         "it": "Connessione cambiata",
         "nl": "Verbinding gewijzigd"
       },
@@ -652,6 +729,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "es": "Fuente",
             "it": "Sorgente",
             "nl": "Bron"
           }
@@ -661,6 +739,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "es": "Nuevo valor",
             "it": "Nuovo valore",
             "nl": "Nieuwe waarde"
           }
@@ -672,6 +751,7 @@
       "$filter": "capabilities=port_fuse.pixel1|port_fuse.pixel2|port_fuse.pixel3|port_fuse.pixel4",
       "title": {
         "en": "Pixel output power status changed",
+        "es": "El estado de alimentación de salida de píxeles ha cambiado",
         "it": "Stato alimentazione uscita pixel cambiato",
         "nl": "Voedingsstatus pixeluitgang gewijzigd"
       },
@@ -681,6 +761,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "es": "Fuente",
             "it": "Sorgente",
             "nl": "Bron"
           }
@@ -690,6 +771,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "es": "Nuevo valor",
             "it": "Nuovo valore",
             "nl": "Nieuwe waarde"
           }
@@ -697,6 +779,7 @@
       ],
       "hint": {
         "en": "Reports a change in power status for one pixel output. An unpowered bank is different from an overcurrent trip.",
+        "es": "Informa de un cambio en la alimentación de una salida de píxeles. Un banco sin alimentación es distinto de un disparo por sobrecorriente.",
         "it": "Segnala una modifica dello stato di alimentazione di un'uscita pixel. Un banco non alimentato è diverso da un intervento per sovracorrente.",
         "nl": "Meldt een wijziging in de voedingsstatus van een pixeluitgang. Een spanningsloze voedingsbank is iets anders dan een geactiveerde overstroombeveiliging."
       }
@@ -705,6 +788,7 @@
       "id": "drops_added",
       "title": {
         "en": "Dropped frame count increased",
+        "es": "Ha aumentado el número de fotogramas perdidos",
         "it": "Numero di frame persi aumentato",
         "nl": "Aantal weggevallen frames toegenomen"
       },
@@ -714,6 +798,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "es": "Fuente",
             "it": "Sorgente",
             "nl": "Bron"
           }
@@ -723,6 +808,7 @@
           "type": "string",
           "title": {
             "en": "Increase since last check",
+            "es": "Aumento desde la última comprobación",
             "it": "Aumento dall'ultima verifica",
             "nl": "Toename sinds laatste controle"
           }
@@ -730,6 +816,7 @@
       ],
       "hint": {
         "en": "Starts when an overrun causes the controller to drop incoming frames.",
+        "es": "Se activa cuando un desbordamiento hace que el controlador descarte fotogramas entrantes.",
         "it": "Si attiva quando un sovraccarico di frame causa la perdita di frame in ingresso al controller.",
         "nl": "Wordt gestart wanneer de controller door een overrun inkomende frames verliest."
       }
@@ -738,6 +825,7 @@
       "id": "overruns_added",
       "title": {
         "en": "Overrun count increased",
+        "es": "Ha aumentado el número de desbordamientos",
         "it": "Numero di sovraccarichi di frame aumentato",
         "nl": "Aantal overruns toegenomen"
       },
@@ -747,6 +835,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "es": "Fuente",
             "it": "Sorgente",
             "nl": "Bron"
           }
@@ -756,6 +845,7 @@
           "type": "string",
           "title": {
             "en": "Increase since last check",
+            "es": "Aumento desde la última comprobación",
             "it": "Aumento dall'ultima verifica",
             "nl": "Toename sinds laatste controle"
           }
@@ -763,6 +853,7 @@
       ],
       "hint": {
         "en": "Starts when new frames arrive faster than the output can finish sending them.",
+        "es": "Se activa cuando llegan fotogramas nuevos más rápido de lo que la salida puede terminar de enviarlos.",
         "it": "Si attiva quando nuovi frame arrivano più rapidamente di quanto l'uscita riesca a inviarli.",
         "nl": "Wordt gestart wanneer nieuwe frames sneller binnenkomen dan de uitgang ze kan verzenden."
       }
@@ -771,6 +862,7 @@
       "id": "storage_changed",
       "title": {
         "en": "Storage status changed",
+        "es": "El estado del almacenamiento ha cambiado",
         "it": "Stato memoria cambiato",
         "nl": "Opslagstatus gewijzigd"
       },
@@ -780,6 +872,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "es": "Fuente",
             "it": "Sorgente",
             "nl": "Bron"
           }
@@ -789,6 +882,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "es": "Nuevo valor",
             "it": "Nuovo valore",
             "nl": "Nieuwe waarde"
           }
