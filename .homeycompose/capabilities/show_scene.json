@@ -2,6 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Scenes and playlists",
+    "ar": "المشاهد وقوائم التشغيل",
     "ko": "장면 및 재생 목록",
     "ru": "Сцены и плейлисты",
     "da": "Scener og afspilningslister",
@@ -22,6 +23,7 @@
       "id": "none",
       "title": {
         "en": "Choose scene",
+        "ar": "اختر مشهدًا",
         "ko": "장면 선택",
         "ru": "Выберите сцену",
         "da": "Vælg scene",

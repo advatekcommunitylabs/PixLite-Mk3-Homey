@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Power · All LEDs (est.)",
+    "ar": "القدرة · جميع مصابيح LED (تقديري)",
     "ko": "전력 · 전체 LED(추정)",
     "ru": "Мощность · Все светодиоды (оценка)",
     "da": "Effekt · Alle LED'er (est.)",
@@ -22,6 +23,7 @@
   "decimals": 2,
   "units": {
     "en": "W",
+    "ar": "W",
     "ko": "W",
     "ru": "W",
     "da": "W",

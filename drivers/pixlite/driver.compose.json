@@ -1,6 +1,7 @@
 {
   "name": {
     "en": "PixLite® Mk3",
+    "ar": "PixLite® Mk3",
     "ko": "PixLite® Mk3",
     "ru": "PixLite® Mk3",
     "da": "PixLite® Mk3",
@@ -37,6 +38,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Identify PixLite",
+        "ar": "تحديد موقع PixLite",
         "ko": "PixLite 식별",
         "ru": "Идентифицировать PixLite",
         "da": "Identificer PixLite",
@@ -51,6 +53,7 @@
       },
       "desc": {
         "en": "Flash the status LED for 10 seconds. This ends Identify on other PixLites on the same subnet.",
+        "ar": "يومض مؤشر LED للحالة لمدة 10 ثوانٍ. ينهي ذلك تحديد موقع وحدات PixLite الأخرى على الشبكة الفرعية نفسها.",
         "ko": "상태 LED를 10초 동안 점멸합니다. 동일 서브넷에 있는 다른 PixLite의 장치 식별이 종료됩니다.",
         "ru": "Мигать светодиодом состояния в течение 10 секунд. Это остановит идентификацию других PixLite в той же подсети.",
         "da": "Lad statuslampen blinke i 10 sekunder. Dermed afsluttes identifikation på andre PixLite-enheder i samme undernet.",
@@ -68,6 +71,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Return to Live Data",
+        "ar": "العودة إلى البيانات المباشرة",
         "ko": "실시간 데이터로 돌아가기",
         "ru": "Вернуться к данным в реальном времени",
         "da": "Vend tilbage til live-data",
@@ -82,6 +86,7 @@
       },
       "desc": {
         "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place.",
+        "ar": "التبديل إلى الإدخال المضبوط، مثل Art-Net أو sACN. يبقى أي تجاوز للتحكم في السطوع ساريًا.",
         "ko": "Art-Net 또는 sACN 등 설정된 입력으로 전환합니다. 밝기 오버라이드는 그대로 유지됩니다.",
         "ru": "Переключиться на настроенный вход, например Art-Net или sACN. Текущее переопределение яркости сохраняется.",
         "da": "Skift til den konfigurerede indgang, f.eks. Art-Net eller sACN. Eventuel tilsidesættelse af lysstyrken bevares.",
@@ -99,6 +104,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Freeze outputs",
+        "ar": "تثبيت المخارج",
         "ko": "출력 화면 유지",
         "ru": "Зафиксировать выходы",
         "da": "Frys udgangene",
@@ -113,6 +119,7 @@
       },
       "desc": {
         "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead.",
+        "ar": "تثبيت الإخراج الحالي حتى اختيار مصدر آخر. للاستئناف لاحقًا من النقطة نفسها، استخدم الإيقاف المؤقت بدلًا من ذلك.",
         "ko": "다른 소스를 선택할 때까지 현재 출력을 유지합니다. 나중에 같은 지점부터 계속하려면 일시 정지를 사용하세요.",
         "ru": "Сохраняет текущее состояние выходов до выбора другого источника. Чтобы позже продолжить с того же места, используйте паузу.",
         "da": "Behold det aktuelle udgangsbillede, indtil du vælger en anden kilde. Brug Pause, hvis du vil fortsætte fra samme punkt senere.",
@@ -130,6 +137,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Blank outputs",
+        "ar": "إظلام المخارج",
         "ko": "출력 소등",
         "ru": "Погасить выходы",
         "da": "Sluk udgangene",
@@ -144,6 +152,7 @@
       },
       "desc": {
         "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture.",
+        "ar": "إبقاء المخارج مظلمة حتى اختيار مشهد أو لون أو إدخال جديد. تغيير السطوع وحده لن يعيد الصورة.",
         "ko": "새로운 장면, 색상 또는 입력을 선택할 때까지 출력이 어두운 상태로 유지됩니다. 밝기만 변경해도 화면은 복원되지 않습니다.",
         "ru": "Выходы остаются погашенными до выбора новой сцены, цвета или входа. Одно изменение яркости не восстановит изображение.",
         "da": "Hold udgangene slukkede, indtil du vælger en ny scene, farve eller indgang. Billedet gendannes ikke blot ved at ændre lysstyrken.",
@@ -160,6 +169,7 @@
     "measure_temperature.cpu": {
       "title": {
         "en": "CPU temperature",
+        "ar": "درجة حرارة CPU",
         "ko": "CPU 온도",
         "ru": "Температура CPU",
         "da": "CPU-temperatur",

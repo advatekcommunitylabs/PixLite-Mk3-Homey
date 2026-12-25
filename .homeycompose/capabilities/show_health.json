@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Controller",
+    "ar": "وحدة التحكم",
     "ko": "컨트롤러",
     "ru": "Контроллер",
     "da": "Controller",

@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Output frame rate",
+    "ar": "معدل إطارات الإخراج",
     "ko": "출력 프레임률",
     "ru": "Частота кадров выхода",
     "da": "Billedfrekvens for udgang",
@@ -21,6 +22,7 @@
   "min": 0,
   "units": {
     "en": "fps",
+    "ar": "fps",
     "ko": "fps",
     "ru": "fps",
     "da": "fps",

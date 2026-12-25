@@ -4,6 +4,7 @@
       "id": "play_scene",
       "title": {
         "en": "Play a scene",
+        "ar": "تشغيل مشهد",
         "ko": "장면 재생",
         "ru": "Воспроизвести сцену",
         "da": "Afspil en scene",
@@ -18,6 +19,7 @@
       },
       "titleFormatted": {
         "en": "Play scene [[file]]",
+        "ar": "تشغيل المشهد [[file]]",
         "ko": "장면 [[file]] 재생",
         "ru": "Воспроизвести сцену [[file]]",
         "da": "Afspil scenen [[file]]",
@@ -36,6 +38,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Scene",
+            "ar": "مشهد",
             "ko": "장면",
             "ru": "Сцена",
             "da": "Scene",
@@ -52,6 +55,7 @@
       ],
       "hint": {
         "en": "Start the saved scene at the current brightness. If switched off, restore the last brightness unless live input holds it at zero.",
+        "ar": "تشغيل المشهد المحفوظ بالسطوع الحالي. إذا كانت الإضاءة مطفأة، يُستعاد آخر سطوع ما لم يُبقِ الإدخال المباشر السطوع عند الصفر.",
         "ko": "저장된 장면을 현재 밝기로 재생합니다. 꺼져 있다면 실시간 입력이 밝기를 0으로 유지하는 경우를 제외하고 마지막 밝기를 복원합니다.",
         "ru": "Запустить сохранённую сцену с текущей яркостью. Если свет выключен, восстановить последнюю яркость, если входной сигнал не удерживает её на нуле.",
         "da": "Start den gemte scene med den aktuelle lysstyrke. Hvis lyset er slukket, gendannes den seneste lysstyrke, medmindre live-input holder den på nul.",
@@ -69,6 +73,7 @@
       "id": "play_scene_level",
       "title": {
         "en": "Play a scene at brightness",
+        "ar": "تشغيل مشهد بسطوع محدد",
         "ko": "지정한 밝기로 장면 재생",
         "ru": "Воспроизвести сцену с заданной яркостью",
         "da": "Afspil en scene med valgt lysstyrke",
@@ -83,6 +88,7 @@
       },
       "titleFormatted": {
         "en": "Play scene [[file]] at [[level]] brightness",
+        "ar": "تشغيل المشهد [[file]] بسطوع [[level]]",
         "ko": "장면 [[file]] 재생(밝기 [[level]])",
         "ru": "Воспроизвести сцену [[file]] с яркостью [[level]]",
         "da": "Afspil scenen [[file]] med lysstyrke [[level]]",
@@ -101,6 +107,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Scene",
+            "ar": "مشهد",
             "ko": "장면",
             "ru": "Сцена",
             "da": "Scene",
@@ -126,6 +133,7 @@
           "labelDecimals": 0,
           "title": {
             "en": "Brightness",
+            "ar": "السطوع",
             "ko": "밝기",
             "ru": "Яркость",
             "da": "Lysstyrke",
@@ -142,6 +150,7 @@
       ],
       "hint": {
         "en": "Play the scene at this brightness. At 0%, playback continues with the pixels off.",
+        "ar": "تشغيل المشهد بهذا السطوع. عند 0%، يستمر التشغيل بينما تكون البكسلات مطفأة.",
         "ko": "설정한 밝기로 장면을 재생합니다. 0%에서도 픽셀이 꺼진 상태로 재생이 계속됩니다.",
         "ru": "Воспроизвести сцену с этой яркостью. При 0% воспроизведение продолжается с выключенными пикселями.",
         "da": "Afspil scenen med denne lysstyrke. Ved 0 % fortsætter afspilningen med slukkede pixels.",
@@ -159,6 +168,7 @@
       "id": "play_playlist",
       "title": {
         "en": "Play a playlist",
+        "ar": "تشغيل قائمة تشغيل",
         "ko": "재생 목록 재생",
         "ru": "Воспроизвести плейлист",
         "da": "Afspil en afspilningsliste",
@@ -173,6 +183,7 @@
       },
       "titleFormatted": {
         "en": "Play playlist [[file]]",
+        "ar": "تشغيل قائمة التشغيل [[file]]",
         "ko": "재생 목록 [[file]] 재생",
         "ru": "Воспроизвести плейлист [[file]]",
         "da": "Afspil afspilningslisten [[file]]",
@@ -191,6 +202,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Playlist",
+            "ar": "قائمة تشغيل",
             "ko": "재생 목록",
             "ru": "Плейлист",
             "da": "Afspilningsliste",
@@ -207,6 +219,7 @@
       ],
       "hint": {
         "en": "Start the saved playlist at the current brightness. If switched off, restore the last brightness unless live input holds it at zero.",
+        "ar": "تشغيل قائمة التشغيل المحفوظة بالسطوع الحالي. إذا كانت الإضاءة مطفأة، يُستعاد آخر سطوع ما لم يُبقِ الإدخال المباشر السطوع عند الصفر.",
         "ko": "저장된 재생 목록을 현재 밝기로 재생합니다. 꺼져 있다면 실시간 입력이 밝기를 0으로 유지하는 경우를 제외하고 마지막 밝기를 복원합니다.",
         "ru": "Запустить сохранённый плейлист с текущей яркостью. Если свет выключен, восстановить последнюю яркость, если входной сигнал не удерживает её на нуле.",
         "da": "Start den gemte afspilningsliste med den aktuelle lysstyrke. Hvis lyset er slukket, gendannes den seneste lysstyrke, medmindre live-input holder den på nul.",
@@ -224,6 +237,7 @@
       "id": "play_playlist_level",
       "title": {
         "en": "Play a playlist at brightness",
+        "ar": "تشغيل قائمة تشغيل بسطوع محدد",
         "ko": "지정한 밝기로 재생 목록 재생",
         "ru": "Воспроизвести плейлист с заданной яркостью",
         "da": "Afspil en afspilningsliste med valgt lysstyrke",
@@ -238,6 +252,7 @@
       },
       "titleFormatted": {
         "en": "Play playlist [[file]] at [[level]] brightness",
+        "ar": "تشغيل قائمة التشغيل [[file]] بسطوع [[level]]",
         "ko": "재생 목록 [[file]] 재생(밝기 [[level]])",
         "ru": "Воспроизвести плейлист [[file]] с яркостью [[level]]",
         "da": "Afspil afspilningslisten [[file]] med lysstyrke [[level]]",
@@ -256,6 +271,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Playlist",
+            "ar": "قائمة تشغيل",
             "ko": "재생 목록",
             "ru": "Плейлист",
             "da": "Afspilningsliste",
@@ -281,6 +297,7 @@
           "labelDecimals": 0,
           "title": {
             "en": "Brightness",
+            "ar": "السطوع",
             "ko": "밝기",
             "ru": "Яркость",
             "da": "Lysstyrke",
@@ -297,6 +314,7 @@
       ],
       "hint": {
         "en": "Play the playlist at this brightness. At 0%, playback continues with the pixels off.",
+        "ar": "تشغيل قائمة التشغيل بهذا السطوع. عند 0%، يستمر التشغيل بينما تكون البكسلات مطفأة.",
         "ko": "설정한 밝기로 재생 목록을 재생합니다. 0%에서도 픽셀이 꺼진 상태로 재생이 계속됩니다.",
         "ru": "Воспроизвести плейлист с этой яркостью. При 0% воспроизведение продолжается с выключенными пикселями.",
         "da": "Afspil afspilningslisten med denne lysstyrke. Ved 0 % fortsætter afspilningen med slukkede pixels.",
@@ -314,6 +332,7 @@
       "id": "pause",
       "title": {
         "en": "Pause playback",
+        "ar": "إيقاف التشغيل مؤقتًا",
         "ko": "재생 일시 정지",
         "ru": "Приостановить воспроизведение",
         "da": "Sæt afspilningen på pause",
@@ -331,6 +350,7 @@
       "id": "resume",
       "title": {
         "en": "Resume playback",
+        "ar": "استئناف التشغيل",
         "ko": "재생 재개",
         "ru": "Продолжить воспроизведение",
         "da": "Genoptag afspilningen",
@@ -348,6 +368,7 @@
       "id": "previous",
       "title": {
         "en": "Previous playlist item",
+        "ar": "العنصر السابق في قائمة التشغيل",
         "ko": "재생 목록의 이전 항목",
         "ru": "Предыдущий элемент плейлиста",
         "da": "Forrige element på afspilningslisten",
@@ -365,6 +386,7 @@
       "id": "next",
       "title": {
         "en": "Next playlist item",
+        "ar": "العنصر التالي في قائمة التشغيل",
         "ko": "재생 목록의 다음 항목",
         "ru": "Следующий элемент плейлиста",
         "da": "Næste element på afspilningslisten",
@@ -382,6 +404,7 @@
       "id": "live",
       "title": {
         "en": "Return to Live Data",
+        "ar": "العودة إلى البيانات المباشرة",
         "ko": "실시간 데이터로 돌아가기",
         "ru": "Вернуться к данным в реальном времени",
         "da": "Vend tilbage til live-data",
@@ -396,6 +419,7 @@
       },
       "hint": {
         "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place.",
+        "ar": "التبديل إلى الإدخال المضبوط، مثل Art-Net أو sACN. يبقى أي تجاوز للتحكم في السطوع ساريًا.",
         "ko": "Art-Net 또는 sACN 등 설정된 입력으로 전환합니다. 밝기 오버라이드는 그대로 유지됩니다.",
         "ru": "Переключиться на настроенный вход, например Art-Net или sACN. Текущее переопределение яркости сохраняется.",
         "da": "Skift til den konfigurerede indgang, f.eks. Art-Net eller sACN. Eventuel tilsidesættelse af lysstyrken bevares.",
@@ -413,6 +437,7 @@
       "id": "freeze",
       "title": {
         "en": "Freeze outputs",
+        "ar": "تثبيت المخارج",
         "ko": "출력 화면 유지",
         "ru": "Зафиксировать выходы",
         "da": "Frys udgangene",
@@ -427,6 +452,7 @@
       },
       "hint": {
         "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead.",
+        "ar": "تثبيت الإخراج الحالي حتى اختيار مصدر آخر. للاستئناف لاحقًا من النقطة نفسها، استخدم الإيقاف المؤقت بدلًا من ذلك.",
         "ko": "다른 소스를 선택할 때까지 현재 출력을 유지합니다. 나중에 같은 지점부터 계속하려면 일시 정지를 사용하세요.",
         "ru": "Сохраняет текущее состояние выходов до выбора другого источника. Чтобы позже продолжить с того же места, используйте паузу.",
         "da": "Behold det aktuelle udgangsbillede, indtil du vælger en anden kilde. Brug Pause, hvis du vil fortsætte fra samme punkt senere.",
@@ -444,6 +470,7 @@
       "id": "blank",
       "title": {
         "en": "Blank outputs",
+        "ar": "إظلام المخارج",
         "ko": "출력 소등",
         "ru": "Погасить выходы",
         "da": "Sluk udgangene",
@@ -458,6 +485,7 @@
       },
       "hint": {
         "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture.",
+        "ar": "إبقاء المخارج مظلمة حتى اختيار مشهد أو لون أو إدخال جديد. تغيير السطوع وحده لن يعيد الصورة.",
         "ko": "새로운 장면, 색상 또는 입력을 선택할 때까지 출력이 어두운 상태로 유지됩니다. 밝기만 변경해도 화면은 복원되지 않습니다.",
         "ru": "Выходы остаются погашенными до выбора новой сцены, цвета или входа. Одно изменение яркости не восстановит изображение.",
         "da": "Hold udgangene slukkede, indtil du vælger en ny scene, farve eller indgang. Billedet gendannes ikke blot ved at ændre lysstyrken.",
@@ -475,6 +503,7 @@
       "id": "yield_live",
       "title": {
         "en": "Return pixel brightness to live input",
+        "ar": "إعادة التحكم في سطوع البكسلات إلى الإدخال المباشر",
         "ko": "픽셀 밝기 제어를 실시간 입력으로 복원",
         "ru": "Вернуть управление яркостью пикселей входному сигналу",
         "da": "Giv live-input kontrol over pixellysstyrken",
@@ -489,6 +518,7 @@
       },
       "hint": {
         "en": "Let a live source control pixel brightness when available. Otherwise the last programmed brightness applies.",
+        "ar": "ترك التحكم في سطوع البكسلات للمصدر المباشر عند توفره. وإلا يُطبّق آخر سطوع مبرمج.",
         "ko": "실시간 소스가 있으면 픽셀 밝기를 해당 소스로 제어합니다. 그렇지 않으면 마지막으로 설정된 밝기가 적용됩니다.",
         "ru": "При наличии сигнала яркость пикселей управляется источником в реальном времени. Иначе применяется последняя запрограммированная яркость.",
         "da": "Lad en live-kilde styre pixellysstyrken, når den er tilgængelig. Ellers bruges den senest programmerede lysstyrke.",
@@ -506,6 +536,7 @@
       "id": "yield_dmx",
       "title": {
         "en": "Return DMX brightness to live input",
+        "ar": "إعادة التحكم في سطوع DMX إلى الإدخال المباشر",
         "ko": "DMX 밝기 제어를 실시간 입력으로 복원",
         "ru": "Вернуть управление яркостью DMX входному сигналу",
         "da": "Giv live-input kontrol over DMX-lysstyrken",
@@ -520,6 +551,7 @@
       },
       "titleFormatted": {
         "en": "Return [[port]] brightness to live input",
+        "ar": "إعادة التحكم في سطوع [[port]] إلى الإدخال المباشر",
         "ko": "[[port]] 밝기 제어를 실시간 입력으로 복원",
         "ru": "Вернуть управление яркостью [[port]] входному сигналу",
         "da": "Giv live-input kontrol over lysstyrken for [[port]]",
@@ -538,6 +570,7 @@
           "type": "autocomplete",
           "title": {
             "en": "DMX output",
+            "ar": "مخرج DMX",
             "ko": "DMX 출력",
             "ru": "Выход DMX",
             "da": "DMX-udgang",
@@ -554,6 +587,7 @@
       ],
       "hint": {
         "en": "Use live brightness when available. Otherwise keep the last brightness set for this output.",
+        "ar": "استخدام السطوع المباشر عند توفره. وإلا يُحافظ على آخر سطوع محدد لهذا المخرج.",
         "ko": "실시간 밝기 제어가 가능하면 사용합니다. 그렇지 않으면 이 출력에 마지막으로 설정된 밝기를 유지합니다.",
         "ru": "Использовать яркость входного сигнала при его наличии. Иначе сохранить последнюю заданную для этого выхода яркость.",
         "da": "Brug lysstyrke fra live-input, når det er tilgængeligt. Ellers bevares den seneste indstilling for denne udgang.",
@@ -570,9 +604,9 @@
     {
       "id": "white_brightness",
       "$filter": "capabilities=white_level",
-      "title": { "en": "Set white brightness", "ko": "백색 밝기 설정", "ru": "Установить яркость белого света", "da": "Indstil lysstyrken for hvidt lys", "no": "Still inn lysstyrken for hvitt lys", "sv": "Ställ in ljusstyrkan för vitt ljus", "pl": "Ustaw jasność bieli", "fr": "Régler la luminosité du blanc", "de": "Weißhelligkeit einstellen", "es": "Ajustar el brillo del blanco", "it": "Imposta luminosità bianco", "nl": "Helderheid wit instellen" },
-      "titleFormatted": { "en": "Set white brightness to [[level]]", "ko": "백색 밝기를 [[level]]로 설정", "ru": "Установить яркость белого света на [[level]]", "da": "Indstil lysstyrken for hvidt lys til [[level]]", "no": "Still inn lysstyrken for hvitt lys til [[level]]", "sv": "Ställ in ljusstyrkan för vitt ljus på [[level]]", "pl": "Ustaw jasność bieli na [[level]]", "fr": "Régler la luminosité du blanc à [[level]]", "de": "Weißhelligkeit auf [[level]] einstellen", "es": "Ajustar el brillo del blanco a [[level]]", "it": "Imposta luminosità bianco a [[level]]", "nl": "Helderheid wit instellen op [[level]]" },
-      "hint": { "en": "Uses a solid colour, replacing any scene or live input. Master brightness stays the same.", "ko": "단색을 사용하며 현재 장면 또는 실시간 입력을 대체합니다. 마스터 밝기는 그대로 유지됩니다.", "ru": "Использует сплошной цвет, заменяя любую сцену или входной сигнал. Общая яркость не изменяется.", "da": "Bruger en ensfarvet lyseffekt i stedet for scenen eller live-input. Hovedlysstyrken forbliver uændret.", "no": "Bruker en ensfarget lyseffekt i stedet for scenen eller sanntidsinngangen. Hovedlysstyrken forblir uendret.", "sv": "Använder en enfärgad ljuseffekt i stället för scenen eller liveingången. Huvudljusstyrkan ändras inte.", "pl": "Używa jednolitego koloru zamiast sceny lub sygnału na żywo. Jasność główna pozostaje bez zmian.", "fr": "Utilise une couleur unie, remplaçant toute scène ou entrée temps réel. La luminosité générale reste inchangée.", "de": "Verwendet eine Vollfarbe und ersetzt die aktuelle Szene oder den Live-Eingang. Die Gesamthelligkeit bleibt unverändert.", "es": "Usa un color uniforme, que sustituye cualquier escena o entrada en directo. El brillo general no cambia.", "it": "Usa un colore uniforme, sostituendo scene o ingresso live. La luminosità generale rimane invariata.", "nl": "Gebruikt een effen kleur en vervangt de scène of live-invoer. De hoofdhelderheid blijft gelijk." },
+      "title": { "en": "Set white brightness", "ar": "ضبط سطوع الضوء الأبيض", "ko": "백색 밝기 설정", "ru": "Установить яркость белого света", "da": "Indstil lysstyrken for hvidt lys", "no": "Still inn lysstyrken for hvitt lys", "sv": "Ställ in ljusstyrkan för vitt ljus", "pl": "Ustaw jasność bieli", "fr": "Régler la luminosité du blanc", "de": "Weißhelligkeit einstellen", "es": "Ajustar el brillo del blanco", "it": "Imposta luminosità bianco", "nl": "Helderheid wit instellen" },
+      "titleFormatted": { "en": "Set white brightness to [[level]]", "ar": "ضبط سطوع الضوء الأبيض على [[level]]", "ko": "백색 밝기를 [[level]]로 설정", "ru": "Установить яркость белого света на [[level]]", "da": "Indstil lysstyrken for hvidt lys til [[level]]", "no": "Still inn lysstyrken for hvitt lys til [[level]]", "sv": "Ställ in ljusstyrkan för vitt ljus på [[level]]", "pl": "Ustaw jasność bieli na [[level]]", "fr": "Régler la luminosité du blanc à [[level]]", "de": "Weißhelligkeit auf [[level]] einstellen", "es": "Ajustar el brillo del blanco a [[level]]", "it": "Imposta luminosità bianco a [[level]]", "nl": "Helderheid wit instellen op [[level]]" },
+      "hint": { "en": "Uses a solid colour, replacing any scene or live input. Master brightness stays the same.", "ar": "يستخدم لونًا موحدًا يحل محل أي مشهد أو إدخال مباشر. يبقى السطوع الرئيسي دون تغيير.", "ko": "단색을 사용하며 현재 장면 또는 실시간 입력을 대체합니다. 마스터 밝기는 그대로 유지됩니다.", "ru": "Использует сплошной цвет, заменяя любую сцену или входной сигнал. Общая яркость не изменяется.", "da": "Bruger en ensfarvet lyseffekt i stedet for scenen eller live-input. Hovedlysstyrken forbliver uændret.", "no": "Bruker en ensfarget lyseffekt i stedet for scenen eller sanntidsinngangen. Hovedlysstyrken forblir uendret.", "sv": "Använder en enfärgad ljuseffekt i stället för scenen eller liveingången. Huvudljusstyrkan ändras inte.", "pl": "Używa jednolitego koloru zamiast sceny lub sygnału na żywo. Jasność główna pozostaje bez zmian.", "fr": "Utilise une couleur unie, remplaçant toute scène ou entrée temps réel. La luminosité générale reste inchangée.", "de": "Verwendet eine Vollfarbe und ersetzt die aktuelle Szene oder den Live-Eingang. Die Gesamthelligkeit bleibt unverändert.", "es": "Usa un color uniforme, que sustituye cualquier escena o entrada en directo. El brillo general no cambia.", "it": "Usa un colore uniforme, sostituendo scene o ingresso live. La luminosità generale rimane invariata.", "nl": "Gebruikt een effen kleur en vervangt de scène of live-invoer. De hoofdhelderheid blijft gelijk." },
       "args": [
         {
           "name": "level",
@@ -584,7 +618,7 @@
           "label": "%",
           "labelMultiplier": 1,
           "labelDecimals": 0,
-          "title": { "en": "White brightness", "ko": "백색 밝기", "ru": "Яркость белого света", "da": "Hvidt lys · Lysstyrke", "no": "Hvitt lys · Lysstyrke", "sv": "Vitt ljus · Ljusstyrka", "pl": "Jasność bieli", "fr": "Luminosité du blanc", "de": "Weißhelligkeit", "es": "Brillo del blanco", "it": "Luminosità bianco", "nl": "Helderheid wit" }
+          "title": { "en": "White brightness", "ar": "سطوع الضوء الأبيض", "ko": "백색 밝기", "ru": "Яркость белого света", "da": "Hvidt lys · Lysstyrke", "no": "Hvitt lys · Lysstyrke", "sv": "Vitt ljus · Ljusstyrka", "pl": "Jasność bieli", "fr": "Luminosité du blanc", "de": "Weißhelligkeit", "es": "Brillo del blanco", "it": "Luminosità bianco", "nl": "Helderheid wit" }
         }
       ]
     },
@@ -592,6 +626,7 @@
       "id": "dmx",
       "title": {
         "en": "Set DMX output brightness",
+        "ar": "ضبط سطوع مخرج DMX",
         "ko": "DMX 출력 밝기 설정",
         "ru": "Установить яркость выхода DMX",
         "da": "Indstil DMX-udgangens lysstyrke",
@@ -606,6 +641,7 @@
       },
       "titleFormatted": {
         "en": "Set [[port]] to [[level]] brightness",
+        "ar": "ضبط سطوع [[port]] على [[level]]",
         "ko": "[[port]] 밝기를 [[level]]로 설정",
         "ru": "Установить для [[port]] яркость [[level]]",
         "da": "Indstil [[port]] til lysstyrke [[level]]",
@@ -624,6 +660,7 @@
           "type": "autocomplete",
           "title": {
             "en": "DMX output",
+            "ar": "مخرج DMX",
             "ko": "DMX 출력",
             "ru": "Выход DMX",
             "da": "DMX-udgang",
@@ -649,6 +686,7 @@
           "labelDecimals": 0,
           "title": {
             "en": "Brightness",
+            "ar": "السطوع",
             "ko": "밝기",
             "ru": "Яркость",
             "da": "Lysstyrke",
@@ -665,6 +703,7 @@
       ],
       "hint": {
         "en": "Adjust only the chosen DMX output. Ports configured as inputs or disabled are unavailable.",
+        "ar": "ضبط مخرج DMX المختار فقط. المنافذ المضبوطة كمداخل أو المعطلة غير متاحة.",
         "ko": "선택한 DMX 출력만 조정합니다. 입력으로 구성되었거나 비활성화된 포트는 사용할 수 없습니다.",
         "ru": "Изменяет только выбранный выход DMX. Порты, настроенные как входы или отключённые, недоступны.",
         "da": "Justerer kun den valgte DMX-udgang. Porte, der er konfigureret som indgange eller deaktiveret, er ikke tilgængelige.",
@@ -684,6 +723,7 @@
       "id": "is_mode",
       "title": {
         "en": "!{{Is|Is not}} in a specific mode",
+        "ar": "!{{في وضع محدد|ليس في وضع محدد}}",
         "ko": "특정 모드 !{{상태임|상태가 아님}}",
         "ru": "Определённый режим !{{включён|не включён}}",
         "da": "!{{Er|Er ikke}} i en bestemt tilstand",
@@ -698,6 +738,7 @@
       },
       "titleFormatted": {
         "en": "Mode !{{is|is not}} [[mode]]",
+        "ar": "الوضع !{{هو|ليس}} [[mode]]",
         "ko": "모드가 [[mode]] !{{상태임|상태가 아님}}",
         "ru": "Режим !{{соответствует|не соответствует}} [[mode]]",
         "da": "Tilstanden !{{er|er ikke}} [[mode]]",
@@ -719,6 +760,7 @@
               "id": "Live Data",
               "title": {
                 "en": "Live Data",
+                "ar": "البيانات المباشرة",
                 "ko": "실시간 데이터",
                 "ru": "Данные в реальном времени",
                 "da": "Live-data",
@@ -736,6 +778,7 @@
               "id": "Scene",
               "title": {
                 "en": "Scene",
+                "ar": "مشهد",
                 "ko": "장면",
                 "ru": "Сцена",
                 "da": "Scene",
@@ -753,6 +796,7 @@
               "id": "Playlist",
               "title": {
                 "en": "Playlist",
+                "ar": "قائمة تشغيل",
                 "ko": "재생 목록",
                 "ru": "Плейлист",
                 "da": "Afspilningsliste",
@@ -770,6 +814,7 @@
               "id": "Blank",
               "title": {
                 "en": "Blank",
+                "ar": "إظلام",
                 "ko": "출력 소등",
                 "ru": "Гашение",
                 "da": "Slukket",
@@ -787,6 +832,7 @@
               "id": "Freeze",
               "title": {
                 "en": "Freeze",
+                "ar": "تثبيت",
                 "ko": "정지 화면 유지",
                 "ru": "Фиксация",
                 "da": "Frys",
@@ -804,6 +850,7 @@
               "id": "Colour",
               "title": {
                 "en": "Colour",
+                "ar": "اللون",
                 "ko": "색상",
                 "ru": "Цвет",
                 "da": "Farve",
@@ -821,6 +868,7 @@
               "id": "Test",
               "title": {
                 "en": "Test",
+                "ar": "اختبار",
                 "ko": "테스트",
                 "ru": "Тест",
                 "da": "Test",
@@ -838,6 +886,7 @@
               "id": "Recording",
               "title": {
                 "en": "Recording",
+                "ar": "التسجيل",
                 "ko": "기록",
                 "ru": "Запись",
                 "da": "Optagelse",
@@ -854,6 +903,7 @@
           ],
           "title": {
             "en": "Mode",
+            "ar": "الوضع",
             "ko": "모드",
             "ru": "Режим",
             "da": "Tilstand",
@@ -873,6 +923,7 @@
       "id": "playing",
       "title": {
         "en": "!{{Has|Does not have}} a file selected",
+        "ar": "!{{تم اختيار|لم يتم اختيار}} ملف",
         "ko": "파일이 !{{선택됨|선택되지 않음}}",
         "ru": "Файл !{{выбран|не выбран}}",
         "da": "!{{Har|Har ikke}} valgt en fil",
@@ -887,6 +938,7 @@
       },
       "titleFormatted": {
         "en": "!{{Has|Does not have}} [[file]] selected",
+        "ar": "!{{تم اختيار|لم يتم اختيار}} [[file]]",
         "ko": "[[file]] !{{선택됨|선택되지 않음}}",
         "ru": "[[file]] !{{выбран|не выбран}}",
         "da": "!{{Har|Har ikke}} valgt [[file]]",
@@ -905,6 +957,7 @@
           "type": "autocomplete",
           "title": {
             "en": "File",
+            "ar": "الملف",
             "ko": "파일",
             "ru": "Файл",
             "da": "Fil",
@@ -921,6 +974,7 @@
       ],
       "hint": {
         "en": "Checks the selected scene or playlist, including when paused.",
+        "ar": "التحقق من المشهد أو قائمة التشغيل المختارة، حتى عند الإيقاف المؤقت.",
         "ko": "일시 정지된 경우에도 선택된 장면 또는 재생 목록을 확인합니다.",
         "ru": "Проверяет выбранную сцену или плейлист, в том числе на паузе.",
         "da": "Kontrollerer den valgte scene eller afspilningsliste, også når den er sat på pause.",
@@ -938,6 +992,7 @@
       "id": "online",
       "title": {
         "en": "!{{Is|Is not}} online",
+        "ar": "!{{متصل|غير متصل}}",
         "ko": "!{{온라인 상태임|온라인 상태가 아님}}",
         "ru": "!{{В сети|Не в сети}}",
         "da": "!{{Er|Er ikke}} online",
@@ -955,6 +1010,7 @@
       "id": "fault",
       "title": {
         "en": "!{{Has|Does not have}} a fault",
+        "ar": "!{{يوجد|لا يوجد}} عطل",
         "ko": "장애가 !{{있음|없음}}",
         "ru": "Неисправность !{{есть|отсутствует}}",
         "da": "!{{Har|Har ikke}} en fejl",
@@ -972,6 +1028,7 @@
       "id": "has_dmx",
       "title": {
         "en": "DMX output !{{is|is not}} enabled",
+        "ar": "مخرج DMX !{{مفعّل|غير مفعّل}}",
         "ko": "DMX 출력이 !{{활성화됨|활성화되지 않음}}",
         "ru": "Выход DMX !{{включён|не включён}}",
         "da": "DMX-udgangen !{{er|er ikke}} aktiveret",
@@ -986,6 +1043,7 @@
       },
       "titleFormatted": {
         "en": "[[port]] !{{is|is not}} enabled",
+        "ar": "[[port]] !{{مفعّل|غير مفعّل}}",
         "ko": "[[port]] !{{활성화됨|활성화되지 않음}}",
         "ru": "[[port]] !{{включён|не включён}}",
         "da": "[[port]] !{{er|er ikke}} aktiveret",
@@ -1004,6 +1062,7 @@
           "type": "autocomplete",
           "title": {
             "en": "DMX output",
+            "ar": "مخرج DMX",
             "ko": "DMX 출력",
             "ru": "Выход DMX",
             "da": "DMX-udgang",
@@ -1023,6 +1082,7 @@
       "id": "reading",
       "title": {
         "en": "A reading !{{meets|does not meet}} a threshold",
+        "ar": "القراءة !{{تستوفي|لا تستوفي}} الحد",
         "ko": "측정값이 임계값을 !{{충족함|충족하지 않음}}",
         "ru": "Показание !{{соответствует|не соответствует}} порогу",
         "da": "En måling !{{opfylder|opfylder ikke}} en tærskelværdi",
@@ -1037,6 +1097,7 @@
       },
       "titleFormatted": {
         "en": "[[metric]] !{{is|is not}} [[comparison]] [[value]]",
+        "ar": "قيمة [[metric]] !{{تستوفي|لا تستوفي}} شرط [[comparison]] [[value]]",
         "ko": "[[metric]]이(가) [[value]] [[comparison]]인 조건을 !{{충족함|충족하지 않음}}",
         "ru": "[[metric]] !{{находится|не находится}} [[comparison]] [[value]]",
         "da": "[[metric]] !{{er|er ikke}} [[comparison]] [[value]]",
@@ -1055,6 +1116,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Reading",
+            "ar": "القراءة",
             "ko": "측정값",
             "ru": "Показание",
             "da": "Måling",
@@ -1076,6 +1138,7 @@
               "id": "above",
               "title": {
                 "en": "above",
+                "ar": "أعلى من",
                 "ko": "초과",
                 "ru": "выше",
                 "da": "over",
@@ -1093,6 +1156,7 @@
               "id": "below",
               "title": {
                 "en": "below",
+                "ar": "أقل من",
                 "ko": "미만",
                 "ru": "ниже",
                 "da": "under",
@@ -1109,6 +1173,7 @@
           ],
           "title": {
             "en": "Comparison",
+            "ar": "المقارنة",
             "ko": "비교",
             "ru": "Сравнение",
             "da": "Sammenligning",
@@ -1127,6 +1192,7 @@
           "type": "number",
           "title": {
             "en": "Value",
+            "ar": "القيمة",
             "ko": "값",
             "ru": "Значение",
             "da": "Værdi",
@@ -1143,6 +1209,7 @@
       ],
       "hint": {
         "en": "Choose a reading and enter the threshold in the units shown. An unavailable reading cannot be compared.",
+        "ar": "اختر قراءة وأدخل الحد بالوحدات المعروضة. لا يمكن مقارنة قراءة غير متاحة.",
         "ko": "측정값을 선택하고 표시된 단위로 임계값을 입력하세요. 사용 불가능한 측정값은 비교할 수 없습니다.",
         "ru": "Выберите показание и введите порог в указанных единицах. Недоступное показание нельзя сравнить.",
         "da": "Vælg en måling, og indtast tærskelværdien i de viste enheder. En utilgængelig måling kan ikke sammenlignes.",
@@ -1162,6 +1229,7 @@
       "id": "mode_changed",
       "title": {
         "en": "Mode changed",
+        "ar": "تغيّر الوضع",
         "ko": "모드 변경됨",
         "ru": "Режим изменился",
         "da": "Tilstand ændret",
@@ -1180,6 +1248,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "ar": "المصدر",
             "ko": "소스",
             "ru": "Источник",
             "da": "Kilde",
@@ -1198,6 +1267,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "ar": "القيمة الجديدة",
             "ko": "새 값",
             "ru": "Новое значение",
             "da": "Ny værdi",
@@ -1217,6 +1287,7 @@
       "id": "file_changed",
       "title": {
         "en": "Active scene or playlist changed",
+        "ar": "تغيّر المشهد أو قائمة التشغيل النشطة",
         "ko": "활성 장면 또는 재생 목록 변경됨",
         "ru": "Активная сцена или плейлист изменились",
         "da": "Aktiv scene eller afspilningsliste ændret",
@@ -1235,6 +1306,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "ar": "المصدر",
             "ko": "소스",
             "ru": "Источник",
             "da": "Kilde",
@@ -1253,6 +1325,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "ar": "القيمة الجديدة",
             "ko": "새 값",
             "ru": "Новое значение",
             "da": "Ny værdi",
@@ -1272,6 +1345,7 @@
       "id": "health_changed",
       "title": {
         "en": "Health changed",
+        "ar": "تغيّرت سلامة التشغيل",
         "ko": "상태 진단 변경됨",
         "ru": "Работоспособность изменилась",
         "da": "Driftstilstand ændret",
@@ -1290,6 +1364,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "ar": "المصدر",
             "ko": "소스",
             "ru": "Источник",
             "da": "Kilde",
@@ -1308,6 +1383,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "ar": "القيمة الجديدة",
             "ko": "새 값",
             "ru": "Новое значение",
             "da": "Ny værdi",
@@ -1327,6 +1403,7 @@
       "id": "connection_changed",
       "title": {
         "en": "Connection changed",
+        "ar": "تغيّر الاتصال",
         "ko": "연결 변경됨",
         "ru": "Подключение изменилось",
         "da": "Forbindelsen ændret",
@@ -1345,6 +1422,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "ar": "المصدر",
             "ko": "소스",
             "ru": "Источник",
             "da": "Kilde",
@@ -1363,6 +1441,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "ar": "القيمة الجديدة",
             "ko": "새 값",
             "ru": "Новое значение",
             "da": "Ny værdi",
@@ -1383,6 +1462,7 @@
       "$filter": "capabilities=port_fuse.pixel1|port_fuse.pixel2|port_fuse.pixel3|port_fuse.pixel4",
       "title": {
         "en": "Pixel output power status changed",
+        "ar": "تغيّرت حالة تغذية مخرج البكسلات",
         "ko": "픽셀 출력 전원 상태 변경됨",
         "ru": "Состояние питания пиксельного выхода изменилось",
         "da": "Strømstatus for pixeludgang ændret",
@@ -1401,6 +1481,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "ar": "المصدر",
             "ko": "소스",
             "ru": "Источник",
             "da": "Kilde",
@@ -1419,6 +1500,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "ar": "القيمة الجديدة",
             "ko": "새 값",
             "ru": "Новое значение",
             "da": "Ny værdi",
@@ -1435,6 +1517,7 @@
       ],
       "hint": {
         "en": "Reports a change in power status for one pixel output. An unpowered bank is different from an overcurrent trip.",
+        "ar": "يبلغ عن تغيير حالة الطاقة في مخرج بكسلات واحد. عدم تغذية مجموعة بالطاقة يختلف عن الفصل بسبب زيادة التيار.",
         "ko": "픽셀 출력 하나의 전원 상태 변경을 보고합니다. 뱅크 전원 없음은 과전류 보호 동작과 다릅니다.",
         "ru": "Сообщает об изменении состояния питания одного пиксельного выхода. Отсутствие питания группы отличается от срабатывания защиты от перегрузки по току.",
         "da": "Rapporterer en ændring i strømstatus for én pixeludgang. En udgangsgruppe uden strøm er ikke det samme som udløst overstrømsbeskyttelse.",
@@ -1452,6 +1535,7 @@
       "id": "drops_added",
       "title": {
         "en": "Dropped frame count increased",
+        "ar": "ازداد عدد الإطارات المفقودة",
         "ko": "누락 프레임 수 증가",
         "ru": "Количество пропущенных кадров увеличилось",
         "da": "Antal tabte billeder steg",
@@ -1470,6 +1554,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "ar": "المصدر",
             "ko": "소스",
             "ru": "Источник",
             "da": "Kilde",
@@ -1488,6 +1573,7 @@
           "type": "string",
           "title": {
             "en": "Increase since last check",
+            "ar": "الزيادة منذ آخر تحقق",
             "ko": "마지막 확인 이후 증가량",
             "ru": "Прирост с последней проверки",
             "da": "Stigning siden sidste kontrol",
@@ -1504,6 +1590,7 @@
       ],
       "hint": {
         "en": "Starts when an overrun causes the controller to drop incoming frames.",
+        "ar": "يبدأ عندما يؤدي التجاوز إلى فقدان وحدة التحكم للإطارات الواردة.",
         "ko": "오버런으로 인해 컨트롤러가 입력 프레임을 누락할 때 시작됩니다.",
         "ru": "Срабатывает, когда из-за переполнения контроллер пропускает входящие кадры.",
         "da": "Udløses, når et overløb medfører, at controlleren taber indgående billeder.",
@@ -1521,6 +1608,7 @@
       "id": "overruns_added",
       "title": {
         "en": "Overrun count increased",
+        "ar": "ازداد عدد التجاوزات",
         "ko": "오버런 수 증가",
         "ru": "Количество переполнений увеличилось",
         "da": "Antal overløb steg",
@@ -1539,6 +1627,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "ar": "المصدر",
             "ko": "소스",
             "ru": "Источник",
             "da": "Kilde",
@@ -1557,6 +1646,7 @@
           "type": "string",
           "title": {
             "en": "Increase since last check",
+            "ar": "الزيادة منذ آخر تحقق",
             "ko": "마지막 확인 이후 증가량",
             "ru": "Прирост с последней проверки",
             "da": "Stigning siden sidste kontrol",
@@ -1573,6 +1663,7 @@
       ],
       "hint": {
         "en": "Starts when new frames arrive faster than the output can finish sending them.",
+        "ar": "يبدأ عندما تصل إطارات جديدة قبل أن ينتهي المخرج من إرسال الإطارات السابقة.",
         "ko": "출력이 프레임 전송을 마치기 전에 새 프레임이 들어올 때 시작됩니다.",
         "ru": "Срабатывает, когда новые кадры поступают быстрее, чем выход успевает их передавать.",
         "da": "Udløses, når nye billeder ankommer hurtigere, end udgangen kan nå at sende dem.",
@@ -1590,6 +1681,7 @@
       "id": "storage_changed",
       "title": {
         "en": "Storage status changed",
+        "ar": "تغيّرت حالة التخزين",
         "ko": "저장 장치 상태 변경됨",
         "ru": "Состояние памяти изменилось",
         "da": "Lagerstatus ændret",
@@ -1608,6 +1700,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "ar": "المصدر",
             "ko": "소스",
             "ru": "Источник",
             "da": "Kilde",
@@ -1626,6 +1719,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "ar": "القيمة الجديدة",
             "ko": "새 값",
             "ru": "Новое значение",
             "da": "Ny værdi",

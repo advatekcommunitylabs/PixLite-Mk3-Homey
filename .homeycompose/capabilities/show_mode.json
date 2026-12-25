@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Mode",
+    "ar": "الوضع",
     "ko": "모드",
     "ru": "Режим",
     "da": "Tilstand",
