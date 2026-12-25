@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,45 +10,60 @@
     h1::before { content: ''; display: block; width: 32px; height: 3px; background: #f15a2c; margin-bottom: 12px }
     p,output { font-size: 14px; margin: 7px 0 16px; display: block }
     label { display: block; font-weight: 600; overflow-wrap: anywhere }
+    label bdi { display: block; text-align: start }
     select { width: 100%; min-height: 48px; font: inherit; color: inherit; background: transparent; padding: 8px; border: 1px solid #8888; border-radius: 10px; margin-top: 7px }
     @media (prefers-color-scheme:dark){ body{color-scheme:dark; background:var(--homey-background-color,#222226); color:var(--homey-text-color,#fafafa)} }
   </style>
 </head>
 <body>
-<h1>Advanced settings</h1>
-<p id="intro" role="status">Checking controllers…</p>
+<h1 data-i18n="settings.advanced_settings"></h1>
+<p id="intro" role="status" data-i18n="settings.checking_controllers"></p>
 <main></main>
 <script>
   function onHomeyReady(Homey) {
+    const t = (key, tokens) => Homey.__(key, tokens);
+  function localizeView() {
+    const root = document.documentElement;
+    if (!root.lang) root.lang = navigator.language || 'en';
+    if (!root.dir && root.lang.split('-')[0] === 'ar') root.dir = 'rtl';
+    for (const element of document.querySelectorAll('[data-i18n]')) element.textContent = t(element.dataset.i18n);
+    for (const attr of ['aria-label', 'placeholder', 'alt']) {
+      for (const element of document.querySelectorAll('[data-i18n-' + attr + ']'))
+        element.setAttribute(attr, t(element.getAttribute('data-i18n-' + attr)));
+    }
+  }
+    localizeView();
     Homey.ready();
     const intro = document.getElementById('intro');
     Homey.api('GET', '/white', null, (err, devices) => {
-      if (err) { intro.textContent = 'Could not load controllers. Reopen settings to try again.'; return; }
+      if (err) { intro.textContent = t('settings.could_not_load_controllers_reopen_settings_to_try_again'); return; }
       intro.textContent = devices.length
-        ? 'Match W and X to your RGBWX strip to enable colour temperature. If unsure, leave X independent.'
-        : 'No RGBWX controllers found. White channel mapping appears here for five-channel pixels.';
+        ? t('settings.match_w_and_x_to_your_rgbwx_strip_to_enable_colour_temperature_if_unsure_le')
+        : t('settings.no_rgbwx_controllers_found_white_channel_mapping_appears_here_for_five_chan');
       for (const device of devices) {
         const label = document.createElement('label');
-        label.textContent = device.name;
+        const name = document.createElement('bdi');
+        name.textContent = device.name;
+        label.append(name);
         const select = document.createElement('select');
-        for (const [key, title] of [['independent','W white, X independent'],['w_warm','W warm, X cool'],['x_warm','W cool, X warm']])
+        for (const [key, title] of [['independent',t('settings.w_white_x_independent')],['w_warm',t('settings.w_warm_x_cool')],['x_warm',t('settings.w_cool_x_warm')]])
           select.add(new Option(title,key));
         select.value = device.order;
         select.disabled = !device.online;
         const status = document.createElement('output');
-        status.textContent = device.online ? '' : 'Controller offline';
+        status.textContent = device.online ? '' : t('settings.controller_offline');
         select.onchange = () => {
           select.disabled = true;
-          status.textContent = 'Saving…';
+          status.textContent = t('settings.saving');
           Homey.api('PUT', '/white/' + encodeURIComponent(device.id), {order:select.value}, (error, saved) => {
             if (error || !saved) {
               select.value = device.order;
-              status.textContent = 'Could not confirm the change. Reopen settings and check the controller.';
+              status.textContent = t('settings.could_not_confirm_the_change_reopen_settings_and_check_the_controller');
               return;
             }
             device.order = saved.order;
             select.value = saved.order;
-            status.textContent = 'Saved in Homey';
+            status.textContent = t('settings.saved_in_homey');
             select.disabled = false;
           });
         };

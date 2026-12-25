@@ -11,7 +11,7 @@ module.exports = {
   },
   async mapWhite({ homey, params, body }) {
     const device = homey.drivers.getDriver('pixlite').getDeviceById(params.id);
-    if (!device) throw Error('This PixLite is no longer paired.');
+    if (!device) throw Error(homey.__('errors.this_pixlite_is_no_longer_paired'));
     return device.mapWhite(body?.order);
   },
 };

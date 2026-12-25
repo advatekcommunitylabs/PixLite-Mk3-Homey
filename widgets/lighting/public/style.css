@@ -12,7 +12,9 @@
   --orange: #f15a2c;
   --danger: #a2221b;
   --warn: #ffebe9;
+  --range-direction: to right;
 }
+:root:dir(rtl) { --range-direction: to left; }
 :root.dark {
   --paper: var(--homey-background-color, #202126);
   --ink: var(--homey-text-color, #fafafa);
@@ -178,7 +180,7 @@ header small {
   width: 100%;
   padding: 5px 3px;
   gap: 6px;
-  text-align: left;
+  text-align: start;
 }
 .tile + .tile {
   border-top: 1px solid var(--line);
@@ -238,7 +240,8 @@ header small {
   flex: none;
   width: 6px;
   height: 6px;
-  margin: 0 6px 3px 0;
+  margin-block: 0 3px;
+  margin-inline: 0 6px;
   border: solid currentColor;
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
@@ -303,7 +306,7 @@ header small {
 .aux-source button {
   color: var(--accent);
   min-height: 44px;
-  text-align: right;
+  text-align: end;
 }
 .level-name {
   min-width: 57px;
@@ -318,7 +321,7 @@ header small {
 output {
   font-variant-numeric: tabular-nums;
   min-width: 43px;
-  text-align: right;
+  text-align: end;
   font-size: 15px;
   font-weight: 600;
 }
@@ -331,7 +334,7 @@ input[type='range'] {
   height: 40px;
   background: transparent;
   margin: 0;
-  --bar: linear-gradient(to right, var(--orange) var(--p), var(--line) var(--p));
+  --bar: linear-gradient(var(--range-direction), var(--orange) var(--p), var(--line) var(--p));
   touch-action: pan-y;
 }
 input::-webkit-slider-runnable-track {
@@ -401,7 +404,7 @@ input::-moz-range-thumb {
 .foot > svg {
   height: 16px;
   width: 16px;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   color: var(--dim);
 }
 .fault {
@@ -424,7 +427,7 @@ input::-moz-range-thumb {
 }
 .fault span {
   flex: 1;
-  text-align: left;
+  text-align: start;
   overflow-wrap: anywhere;
 }
 .fault[aria-expanded='true'] svg:last-child {
@@ -440,7 +443,7 @@ input::-moz-range-thumb {
 }
 .track {
   display: flex;
-  text-align: left;
+  text-align: start;
   justify-content: start;
   font-weight: 450;
 }
@@ -490,7 +493,7 @@ h2 {
   border-top: 1px solid var(--line);
 }
 .report strong {
-  text-align: right;
+  text-align: end;
   overflow-wrap: anywhere;
 }
 .alert {
@@ -520,7 +523,7 @@ h2 {
 }
 .foot > svg {
   color: var(--sub);
-  margin-left: 2px;
+  margin-inline-start: 2px;
 }
 .meter {
   gap: 4px;
@@ -620,4 +623,23 @@ header {
 }
 #white .note { margin: 0 0 4px; }
 #white .slider { margin: 0; }
-#white input.warmth { --bar: linear-gradient(to right, #8fc4fd, #f9eacf, #ef9b42); }
+#white input.warmth { --bar: linear-gradient(var(--range-direction), #8fc4fd, #f9eacf, #ef9b42); }
+
+:dir(rtl) .foot:not([aria-expanded='true']) > svg,
+:dir(rtl) .fault:not([aria-expanded='true']) svg:last-child,
+:dir(rtl) #previous svg,
+:dir(rtl) #next svg { transform: scaleX(-1); }
+.tile strong, .level-name, .fault span, .report span, .report strong {
+  min-inline-size: 0;
+}
+.measurement {
+  min-inline-size: 0;
+  white-space: normal;
+}
+.measurement small, .level-name, .aux-source button, header small {
+  overflow-wrap: anywhere;
+}
+.measurement strong, output { white-space: nowrap; }
+.level-name { max-inline-size: 40%; }
+.report strong { max-inline-size: 55%; }
+.slider input[type='range'] { min-inline-size: 72px; }

@@ -1,3 +1,4 @@
+import { en, localize, localizeError, message, title as localizedTitle } from '../../lib/i18n';
 import Homey from 'homey';
 import { setTimeout as delay } from 'node:timers/promises';
 import { colourCommand, controls, orders, whiteIds, whiteState } from '../../lib/white';
@@ -106,9 +107,13 @@ class Device extends Homey.Device {
   }
 
   async mapWhite(order: string) {
-    if (!orders.includes(order)) throw Error('Select a valid white channel mapping.');
+    try { return await this.mapWhiteSetting(order); }
+    catch (error) { throw localizeError(this.homey, error); }
+  }
+  private async mapWhiteSetting(order: string) {
+    if (!orders.includes(order)) throw Error(en('errors.select_a_valid_white_channel_mapping'));
     await this.control(async () => {
-      if (!this.whiteSettings()) throw Error('This controller no longer uses RGBWX pixels.');
+      if (!this.whiteSettings()) throw Error(en('errors.this_controller_no_longer_uses_rgbwx_pixels'));
       await this.setStoreValue('white_order', order);
     });
     return this.whiteSettings();
@@ -157,23 +162,25 @@ class Device extends Homey.Device {
     await this.poll();
   }
 
-  async onSettings({ changedKeys, newSettings }: Parameters<Homey.Device['onSettings']>[0]) {
+  async onSettings(settings: Parameters<Homey.Device['onSettings']>[0]) {
+    try { return await this.saveSettings(settings); }
+    catch (error) { throw localizeError(this.homey, error); }
+  }
+  private async saveSettings({ changedKeys, newSettings }: Parameters<Homey.Device['onSettings']>[0]) {
     if (!changedKeys.includes('indicator_leds')) return;
     const enabled = newSettings.indicator_leds;
-    if (typeof enabled !== 'boolean') throw Error('Choose whether to enable the indicator LEDs.');
+    if (typeof enabled !== 'boolean') throw Error(en('errors.choose_whether_to_enable_the_indicator_leds'));
     if (this.api.connection.user !== 'admin')
-      throw Error('Use Repair to connect as Administrator to change the indicator LEDs.');
+      throw Error(en('errors.use_repair_to_connect_as_administrator_to_change_the_indicator_leds'));
     // Homey commits the checkbox after this callback. Do not call setSettings here.
     await this.queue(async () => {
-      if (!this.online) throw Error('PixLite is offline.');
+      if (!this.online) throw Error(en('errors.pixlite_is_offline'));
       await this.api.identity();
-      if ((await this.api.status()).mode === 'record') throw Error('Recording in progress.');
+      if ((await this.api.status()).mode === 'record') throw Error(en('errors.recording_in_progress'));
       this.lastConfig = 0;
       await this.api.maintenance(enabled ? 'indicators_on' : 'indicators_off');
     });
-    return enabled
-      ? 'Indicator LEDs enabled and saved on PixLite.'
-      : 'Indicator LEDs disabled and saved on PixLite.';
+    return localize(this.homey, enabled ? en('state.indicators_enabled') : en('state.indicators_disabled'));
   }
 
   // Hiding the fader must preserve its value, Insights history and Flow bindings.
@@ -188,16 +195,14 @@ class Device extends Homey.Device {
     if (this.auxVisible === visible) return;
     await this.setCapabilityOptions(button, {
       maintenanceAction: true,
-      title: { en: (visible ? 'Hide' : 'Show') + ' DMX brightness' },
-      desc: {
-        en: 'Applies to this light and its dashboard widgets. Output levels and Flows stay unchanged.',
-      },
+      title: localizedTitle(visible ? en('state.hide_dmx') : en('state.show_dmx')),
+      desc: localizedTitle(en('state.aux_visibility_desc')),
     });
     // Homey replaces the complete options object, including the port-specific title.
     if (this.auxVisible !== undefined) {
       for (const id of ids) {
         await this.setCapabilityOptions(id, {
-          title: { en: this.values[id].title },
+          title: localizedTitle(this.values[id].title ?? ''),
           uiComponent: visible ? 'slider' : null,
         });
       }
@@ -206,7 +211,7 @@ class Device extends Homey.Device {
       this.registerCapabilityListener(button, () =>
         this.queue(async () => {
           const ports = this.getCapabilities().filter((id) => id.startsWith('aux_level.'));
-          if (!ports.length) throw Error('No DMX output available.');
+          if (!ports.length) throw Error(en('errors.no_dmx_output_available'));
           const hidden = this.auxVisible === true;
           await this.setStoreValue('hide_aux', hidden);
           await this.syncAuxControls(ports, !hidden);
@@ -238,20 +243,20 @@ class Device extends Homey.Device {
   // A failed action must not block the next command or another controller.
   private queue<T>(task: () => Promise<T>) {
     const job = this.tail.then(() => {
-      if (this.stopped) throw Error('Device removed.');
+      if (this.stopped) throw Error(en('errors.device_removed'));
       return task();
     });
     this.tail = job.then(
       () => {},
       () => {},
     );
-    return job;
+    return job.catch((error) => { throw localizeError(this.homey, error); });
   }
   private async trigger(id: string, source: string, value: string) {
     await this.homey.flow
       .getDeviceTriggerCard(id)
       .trigger(this, { source, value }, {})
-      .catch(() => this.error('Flow trigger failed: ' + id));
+      .catch(() => this.error(en('state.flow_failed', { id })));
   }
   private async connection(ok: boolean) {
     this.confirmLoss = false;
@@ -261,13 +266,13 @@ class Device extends Homey.Device {
     if (ok) await this.setAvailable();
     else
       await this.setUnavailable(
-        this.needsRepair
-          ? 'Check the controller account and password in Repair.'
-          : 'Check that the controller is powered on and connected to the same network.',
+        localize(this.homey, this.needsRepair
+          ? en('errors.repair_account')
+          : en('errors.repair_network')),
       );
     // Only cache availability once Homey has accepted it.
     this.online = ok;
-    if (!first) await this.trigger('connection_changed', 'Controller', ok ? 'Online' : 'Offline');
+    if (!first) await this.trigger('connection_changed', en('state.controller'), ok ? en('state.online') : en('state.offline'));
   }
   async reconnect(c: Connection) {
     this.wheel.cancel();
@@ -296,7 +301,7 @@ class Device extends Homey.Device {
             const candidate = new PixLite({ ...c, ip: hit.ip });
             try {
               await candidate.identity();
-              if (this.stopped) throw Error('Device removed.');
+              if (this.stopped) throw Error(en('errors.device_removed'));
             } catch (error) {
               candidate.close();
               throw error;
@@ -354,7 +359,7 @@ class Device extends Homey.Device {
       if (this.dev.prodName && this.getSetting('model') !== this.dev.prodName)
         await this.setSettings({ model: this.dev.prodName });
       await this.readConfig();
-      const note = powerNote(this.dev);
+      const note = localize(this.homey, powerNote(this.dev));
       if (this.getSetting('power_note') !== note) await this.setSettings({ power_note: note });
       this.lastConfig = now;
       this.lastStats = 0;
@@ -440,7 +445,7 @@ class Device extends Homey.Device {
         (detail && (added || detailed !== this.detailed))
       )
         await this.setCapabilityOptions(id, {
-          ...(title && { title: { en: displayTitle(id, title) } }),
+          ...(title && { title: localizedTitle(displayTitle(id, title) ?? title) }),
           ...(id === 'measure_power' && { approximated: true, uiComponent: null }),
           ...(id.startsWith('aux_level.') && { uiComponent: showAux ? 'slider' : null }),
           ...(detail && { uiComponent: detailed ? 'sensor' : null }),
@@ -452,7 +457,8 @@ class Device extends Homey.Device {
         });
         this.sliders.add(id);
       }
-      if (value !== this.getCapabilityValue(id)) await this.setCapabilityValue(id, value);
+      const shown = typeof value === 'string' && (/^(show_(mode|health|storage)|port_fuse\.)/.test(id) || id === 'now_playing' && (!active(s) || s.state?.paus === true)) ? localize(this.homey, value) : value;
+      if (shown !== this.getCapabilityValue(id)) await this.setCapabilityValue(id, shown);
       // Compare fuses across missing samples and reconnects, never against a fabricated healthy state.
       const fuse = id.startsWith('port_fuse.');
       const previousValue = fuse ? this.lastFuse.get(id) : this.values[id]?.value;
@@ -468,11 +474,11 @@ class Device extends Homey.Device {
     this.detailed = detailed;
     const warning = outputWarning(this.lastFuse, next.show_mode.value);
     if (warning !== this.warning) {
-      await this.setWarning(warning);
+      await this.setWarning(warning ? localize(this.homey, warning) : warning);
       this.warning = warning;
     }
     if (!initial && previous !== active(s))
-      await this.trigger('file_changed', 'SHOWTime', active(s) || 'None');
+      await this.trigger('file_changed', 'SHOWTime', active(s) || en('state.none'));
     this.health.sample(initial ? {} : this.values, next, now);
     this.values = next;
     this.lastRefresh = Date.now();
@@ -482,7 +488,7 @@ class Device extends Homey.Device {
   }
 
   private async loadFiles(status: State) {
-    const missingCard = 'Insert microSD card in PixLite';
+    const missingCard = en('state.insert_card');
     if (status.store?.length === 0) {
       this.files = [];
       this.fileError = missingCard;
@@ -493,7 +499,7 @@ class Device extends Homey.Device {
       this.fileError = '';
     } catch (error) {
       this.files = [];
-      this.fileError = error instanceof MissingCard ? missingCard : 'Unable to load content';
+      this.fileError = error instanceof MissingCard ? missingCard : en('state.load_content');
     }
   }
 
@@ -507,18 +513,16 @@ class Device extends Homey.Device {
       if (key !== this.pickerKey) {
         const items = type === 'scene' ? pickerChoices(this.files) : this.fileChoices(type);
         const prompt = items.some((item) => /\.scn$/i.test(item.id))
-          ? 'Choose scene'
-          : 'Choose playlist';
+          ? en('state.choose_scene')
+          : en('state.choose_playlist');
         const values = [
           {
             id: 'none',
-            title: {
-              en: this.fileError || (items.length ? prompt : 'No saved ' + type + 's'),
-            },
+            title: localizedTitle(this.fileError || (items.length ? prompt : (type === 'scene' ? en('state.no_scenes') : en('state.no_playlists')))),
           },
           ...items.map((item) => ({
             id: item.id,
-            title: { en: item.name },
+            title: type === 'scene' && /\.pl$/i.test(item.id) ? localizedTitle(item.name) : { en: item.name },
           })),
         ];
         await this.setCapabilityOptions(id, { values });
@@ -539,11 +543,11 @@ class Device extends Homey.Device {
   }
   choices(id: string, query: string) {
     const options = id.endsWith('dmx')
-      ? outputs(this.dev, this.config).map((n) => ({ id: String(n), name: 'DMX ' + n }))
+      ? outputs(this.dev, this.config).map((n) => ({ id: String(n), name: localize(this.homey, en('state.dmx_port', { port: n })) }))
       : id === 'reading'
         ? Object.entries(this.values)
             .filter(([, r]) => typeof r.value === 'number')
-            .map(([id, r]) => ({ id, name: readingLabel(id, r.title) }))
+            .map(([id, r]) => ({ id, name: localize(this.homey, readingLabel(id, r.title)) }))
         : this.fileChoices(id);
     return options.filter(
       (v) =>
@@ -554,12 +558,12 @@ class Device extends Homey.Device {
 
   private async control(task: () => Promise<void>) {
     await this.queue(async () => {
-      if (!this.online) throw Error('PixLite is offline.');
+      if (!this.online) throw Error(en('errors.pixlite_is_offline'));
       try {
         this.dev = await this.api.identity();
         await this.readConfig();
         this.status = await this.api.status();
-        if (this.status.mode === 'record') throw Error('Recording in progress.');
+        if (this.status.mode === 'record') throw Error(en('errors.recording_in_progress'));
         await task();
       } finally {
         // Read back partial writes too. Never replay an uncertain command.
@@ -571,7 +575,7 @@ class Device extends Homey.Device {
           await this.connection(false);
         }
       }
-      if (!this.online) throw Error('Unable to confirm the result. Check the controller.');
+      if (!this.online) throw Error(en('errors.unable_to_confirm_the_result_check_the_controller'));
     });
   }
 
@@ -613,8 +617,12 @@ class Device extends Homey.Device {
   }
 
   async flow(id: string, args: State, stillSelected?: () => boolean) {
+    try { return await this.runFlow(id, args, stillSelected); }
+    catch (error) { throw localizeError(this.homey, error); }
+  }
+  private async runFlow(id: string, args: State, stillSelected?: () => boolean) {
     if (id === 'online') return this.online === true;
-    if (!this.online) throw Error('PixLite is offline.');
+    if (!this.online) throw Error(en('errors.pixlite_is_offline'));
     switch (id) {
       case 'is_mode':
         return this.values.show_mode.value === args.mode;
@@ -626,7 +634,7 @@ class Device extends Homey.Device {
         return outputs(this.dev, this.config).includes(Number(args.port?.id));
       case 'reading': {
         const v = this.values[args.metric.id]?.value;
-        if (typeof v !== 'number') throw Error('Reading unavailable.');
+        if (typeof v !== 'number') throw Error(en('errors.reading_unavailable'));
         return args.comparison === 'above' ? v > args.value : v < args.value;
       }
     }
@@ -652,7 +660,7 @@ class Device extends Homey.Device {
         if (stillSelected && !stillSelected()) return;
         if (this.fileError) throw Error(this.fileError);
         if (!this.fileChoices(id).some((f) => f.id === args.file.id))
-          throw Error('File missing. Check the microSD card.');
+          throw Error(en('errors.file_missing_check_the_microsd_card'));
         await this.api.recall(args.file.id, this.status, {
           fadeMs: this.fade('content_fade'),
           restore: this.restoreLevel(),
@@ -666,14 +674,14 @@ class Device extends Homey.Device {
       } else if (id === 'dmx' || id === 'yield_dmx') {
         const n = Number(args.port?.id);
         if (!outputs(this.dev, this.config).includes(n))
-          throw Error('This port is no longer a DMX output.');
+          throw Error(en('errors.this_port_is_no_longer_a_dmx_output'));
         if (id === 'yield_dmx') await this.api.yieldDmx(n);
         else await this.api.run([level(flowBrightness(args.level), 'Aux:' + n)]);
       } else {
         if (['previous', 'next'].includes(id) && !/\.pl$/i.test(active(this.status)))
-          throw Error('Start a playlist first.');
+          throw Error(en('errors.start_a_playlist_first'));
         if (['pause', 'resume'].includes(id) && !active(this.status))
-          throw Error('Start a scene or playlist first.');
+          throw Error(en('errors.start_a_scene_or_playlist_first'));
         const command = actions[id];
         if (id === 'next' || id === 'previous') {
           await this.api.run([
@@ -704,6 +712,15 @@ class Device extends Homey.Device {
     for (const id of ['pixel_overruns', 'pixel_drops']) {
       if (this.hasCapability(id)) values[id] = this.getCapabilityValue(id);
     }
+    const health = this.health.summary(values, Date.now());
+    const intensitySource = intensityState(this.status, this.stats)?.source;
+    const presentation = {
+      values: Object.fromEntries(Object.entries(values).filter(([id, value]) => typeof value === 'string' && /^(show_(mode|health|storage)|port_fuse\.)/.test(id)).map(([id, value]) => [id, message(value as string)])),
+      fileError: message(this.fileError),
+      intensitySource: message(intensitySource),
+      healthLabel: message(health.label),
+      issues: health.issues.map(message),
+    };
     return {
       ...base,
       online: true,
@@ -717,14 +734,19 @@ class Device extends Homey.Device {
           : undefined,
       paused: this.status.state?.paus === true,
       fileError: this.fileError,
-      intensitySource: intensityState(this.status, this.stats)?.source,
-      health: this.health.summary(values, Date.now()),
+      intensitySource,
+      health,
+      presentation,
       auxLive,
       values,
     };
   }
 
   async widgetControl(action: string, value: unknown) {
+    try { return await this.runWidgetControl(action, value); }
+    catch (error) { throw localizeError(this.homey, error); }
+  }
+  private async runWidgetControl(action: string, value: unknown) {
     if (action === 'power' && typeof value === 'boolean') {
       await this.control(() => this.light({ onoff: value }));
     } else if (
@@ -767,7 +789,7 @@ class Device extends Homey.Device {
           typeof this.values['aux_level.' + value]?.value !== 'number' ||
           !auxLiveState(this.config, this.status, this.stats, value)
         )
-          throw Error('Check the DMX output and its live brightness source.');
+          throw Error(en('errors.check_the_dmx_output_and_its_live_brightness_source'));
         await this.api.yieldDmx(value);
       });
     } else if (action === 'play' && typeof value === 'string' && this.files.includes(value)) {
@@ -777,7 +799,7 @@ class Device extends Homey.Device {
     } else if (['previous', 'next', 'pause', 'resume'].includes(action)) {
       await this.flow(action, {});
     } else {
-      throw Error('Choose an available show or control.');
+      throw Error(en('errors.choose_an_available_show_or_control'));
     }
   }
 

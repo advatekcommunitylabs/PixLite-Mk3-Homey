@@ -1,3 +1,4 @@
+import { en } from './i18n';
 import { Command, State, flowBrightness, solid } from './pixlite';
 
 export const orders = ['independent', 'w_warm', 'x_warm'];
@@ -55,7 +56,7 @@ export function colourCommand(
 ): Command | undefined {
   const ids = controls(type, order);
   if (whiteIds.some((id) => v[id] !== undefined && !ids.includes(id)))
-    throw Error('Check the pixel type and white channel mapping.');
+    throw Error(en('errors.check_the_pixel_type_and_white_channel_mapping'));
   const rgb =
     v.light_hue !== undefined || v.light_saturation !== undefined || v.light_mode === 'color';
   const temp =
@@ -83,7 +84,7 @@ export function colourCommand(
     if (level !== undefined || temp) {
       const warmth = v.light_temperature ?? state.light_temperature;
       if (!Number.isFinite(warmth) || warmth < 0 || warmth > 1)
-        throw Error('Choose a colour temperature from cool to warm.');
+        throw Error(en('errors.choose_a_colour_temperature_from_cool_to_warm'));
       // Split a single white level. Rounding one side only keeps the sum constant.
       const total =
         level === undefined

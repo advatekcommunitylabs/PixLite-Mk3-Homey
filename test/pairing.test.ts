@@ -86,9 +86,9 @@ test('new Mk3 devices request the expected icon, while Repair leaves the tile al
     const device = await connect(input);
     assert.equal(device.name, 'Garden Lights');
     const asset = `/model-${code.toLowerCase()}.svg`;
-    const supplied = existsSync('drivers/pixlite/assets' + asset);
-    assert.equal(device.iconOverride, supplied ? undefined : 'light-led-strip');
-    assert.equal(device.icon, supplied ? asset : '/pixel-strip.svg');
+
+    assert.equal(device.iconOverride, undefined);
+    assert.equal(device.icon, asset);
     assert.ok(existsSync('drivers/pixlite/assets' + device.icon));
   }
   assert.equal(await pairing(true).connect({ ...input, mac: '02000000AABB' }), null);

@@ -1,3 +1,4 @@
+import { en } from './i18n';
 import dgram from 'node:dgram';
 import { networkInterfaces } from 'node:os';
 import { isIPv4 } from 'node:net';
@@ -104,7 +105,7 @@ function scan(address: string, signal?: AbortSignal) {
         socket.setBroadcast(true);
         send(0);
       } catch {
-        finish(new Error('Cannot join PixLite discovery group'));
+        finish(new Error(en('errors.cannot_join_pixlite_discovery_group')));
       }
     });
     signal?.addEventListener('abort', cancel, { once: true });
@@ -118,7 +119,7 @@ export async function discover(signal?: AbortSignal) {
     .filter((a) => a && !a.internal && a.family === 'IPv4');
   const scans = await Promise.allSettled(adapters.map((a) => scan(a!.address, signal)));
   if (!scans.some((r) => r.status === 'fulfilled'))
-    throw Error('Check the Homey LAN connection and multicast access.');
+    throw Error(en('errors.check_the_homey_lan_connection_and_multicast_access'));
   const devices = new Map<string, Found>();
   for (const s of scans)
     if (s.status === 'fulfilled') for (const d of s.value) devices.set(d.mac, d);
