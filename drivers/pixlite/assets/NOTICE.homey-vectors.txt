@@ -1,0 +1,4 @@
+Homey model SVG artwork supplied by Athom B.V. (issue #481).
+Unmodified upstream source: https://github.com/athombv/homey-vectors-public/commit/ac08fb732a13d9bd7476b7d4c21397d919e7bfed
+The five model-*.svg files are distributed under GNU GPL v3; see LICENSE.homey-vectors.
+The app's Apache 2.0 source code licence does not apply to these assets.

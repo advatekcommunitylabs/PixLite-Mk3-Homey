@@ -103,7 +103,7 @@ Start a branch from current `main`. Keep changes small and add a regression test
 - **Scene playback** follows the [Flow cards](drivers/pixlite/driver.flow.compose.json) through the [device handler](drivers/pixlite/device.ts) to the [PixLite client](lib/pixlite.ts). The [scene wheel](lib/scene-wheel.ts) handles scrolling.
 - **Monitoring** lives in [readings](lib/readings.ts). Check both supported and missing readings.
 - **Pairing** and Repair share [one form](drivers/pixlite/pair/connect.html). Edit the source and [Homey Compose files](.homeycompose), leaving generated `app.json` and `.homeybuild` out of Git.
-- **Device icons** use the model detected during pairing. Add approved artwork under `drivers/pixlite/assets/` using the lowercase model code, for example `model-a4-s.svg`. Models without artwork use the LED strip.
+- **Device icons** use the model detected during pairing. The five official Homey model icons are under `drivers/pixlite/assets/`; models without artwork use the LED strip. Existing tiles and their icon choices are unchanged.
 
 Run the checks above and `homey app build` before opening a PR. Use fictional device details in tests. Keep bench scripts and controller backups outside the checkout.
 
@@ -113,6 +113,6 @@ Run the checks above and `homey app build` before opening a PR. Use fictional de
 
 ## Licence and trademarks
 
-The app code is licensed under [Apache 2.0](LICENSE). Artwork, icons, product renders and trademarks are excluded from that grant. The sensor icons are [Material Design Icons by Pictogrammers](https://github.com/Templarian/MaterialDesign), distributed under Apache 2.0.
+The app code is licensed under [Apache 2.0](LICENSE). Artwork, icons, product renders and trademarks are excluded from that grant. The five model icons are unchanged [Homey vectors](https://github.com/athombv/homey-vectors-public/commit/ac08fb732a13d9bd7476b7d4c21397d919e7bfed) from Athom B.V., distributed separately under [GPL-3.0](drivers/pixlite/assets/LICENSE.homey-vectors). The sensor icons are [Material Design Icons by Pictogrammers](https://github.com/Templarian/MaterialDesign), distributed under Apache 2.0.
 
 PixLite and the Advatek marks belong to [Advatek Lighting](https://www.advateklighting.com/). Homey and the Homey logo belong to Athom B.V. Their use identifies the intended platform and does not imply endorsement or certification.
