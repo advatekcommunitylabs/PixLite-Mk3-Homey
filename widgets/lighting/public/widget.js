@@ -32,22 +32,28 @@ const put = (el, html) => {
   if (el.innerHTML !== html) el.innerHTML = html;
 };
 const t = (key, tokens) => H.__(key, tokens);
-const present = (descriptor, value) => descriptor ? t(descriptor.key, descriptor.tokens) : value;
-  function localizeView() {
-    const root = document.documentElement;
-    if (!root.lang) root.lang = navigator.language || 'en';
-    if (!root.dir && root.lang.split('-')[0] === 'ar') root.dir = 'rtl';
-    for (const element of document.querySelectorAll('[data-i18n]')) element.textContent = t(element.dataset.i18n);
-    for (const attr of ['aria-label', 'placeholder', 'alt']) {
-      for (const element of document.querySelectorAll('[data-i18n-' + attr + ']'))
-        element.setAttribute(attr, t(element.getAttribute('data-i18n-' + attr)));
-    }
+const present = (descriptor, value) => {
+  if (!descriptor) return value;
+  const tokens = { ...descriptor.tokens };
+  for (const key of ['file', 'name']) if (typeof tokens[key] === 'string') tokens[key] = isolate(tokens[key]);
+  return t(descriptor.key, tokens);
+};
+function localizeView() {
+  const root = document.documentElement;
+  if (!root.lang) root.lang = navigator.language || 'en';
+  if (!root.dir && root.lang.split('-')[0] === 'ar') root.dir = 'rtl';
+  for (const element of document.querySelectorAll('[data-i18n]')) element.textContent = t(element.dataset.i18n);
+  for (const attr of ['aria-label', 'placeholder', 'alt']) {
+    for (const element of document.querySelectorAll('[data-i18n-' + attr + ']'))
+      element.setAttribute(attr, t(element.getAttribute('data-i18n-' + attr)));
   }
+}
 
 let H,
   route,
   state,
   busy = false,
+  refreshing = false,
   revision = 0,
   lastKey = {},
   failed = false,
@@ -89,6 +95,7 @@ function paintGroup(tab) {
   });
 }
 function readings() {
+  if (!state?.online || failed) return;
   const v = state.values,
     voltage = v['measure_voltage.bank1'],
     current = v['measure_current.outputs'],
@@ -373,7 +380,8 @@ function later() {
   if (!document.hidden) timer = setTimeout(refresh, failed || !state?.online ? 5000 : 2000);
 }
 async function refresh() {
-  if (busy || document.hidden) return;
+  if (busy || refreshing || document.hidden) return;
+  refreshing = true;
   const seq = ++revision;
   try {
     const data = await H.api('GET', '/state/' + route, {});
@@ -383,9 +391,11 @@ async function refresh() {
   } catch {
     if (seq !== revision) return;
     failed = true;
+  } finally {
+    refreshing = false;
+    if (seq === revision) render();
+    if (!busy) later();
   }
-  render();
-  later();
 }
 async function send(action, value) {
   if (busy || !state?.online || failed) return;
