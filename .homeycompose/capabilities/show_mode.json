@@ -1,7 +1,8 @@
 {
   "type": "string",
   "title": {
-    "en": "Mode"
+    "en": "Mode",
+    "nl": "Modus"
   },
   "getable": true,
   "icon": "/assets/sensors/show_mode.svg",

@@ -3,109 +3,125 @@
     "id": "default_brightness",
     "type": "number",
     "label": {
-      "en": "Default brightness"
+      "en": "Default brightness",
+      "nl": "Standaardhelderheid"
     },
     "value": 100,
     "hint": {
-      "en": "Used when no previous brightness is saved."
+      "en": "Used when no previous brightness is saved.",
+      "nl": "Wordt gebruikt als er geen vorige helderheid is opgeslagen."
     },
     "min": 1,
     "max": 100,
     "step": 1,
     "units": {
-      "en": "%"
+      "en": "%",
+      "nl": "%"
     }
   },
   {
     "id": "off_fade",
     "type": "number",
     "label": {
-      "en": "Switch-off fade"
+      "en": "Switch-off fade",
+      "nl": "Uitfade-tijd"
     },
     "value": 2,
     "hint": {
-      "en": "Fade pixel brightness to zero. Set to 0 for instant Off."
+      "en": "Fade pixel brightness to zero. Set to 0 for instant Off.",
+      "nl": "Verlaag de pixelhelderheid geleidelijk tot nul. Stel in op 0 om onmiddellijk uit te schakelen."
     },
     "min": 0,
     "max": 60,
     "step": 0.1,
     "units": {
-      "en": "s"
+      "en": "s",
+      "nl": "s"
     }
   },
   {
     "id": "content_fade",
     "type": "number",
     "label": {
-      "en": "Fade between scenes"
+      "en": "Fade between scenes",
+      "nl": "Fade tussen scènes"
     },
     "value": 1,
     "hint": {
-      "en": "Fade through black when changing scenes or playlists, including Next and Previous."
+      "en": "Fade through black when changing scenes or playlists, including Next and Previous.",
+      "nl": "Fade via zwart bij het wisselen van scènes of afspeellijsten, ook bij Volgende en Vorige."
     },
     "min": 0,
     "max": 60,
     "step": 0.1,
     "units": {
-      "en": "s"
+      "en": "s",
+      "nl": "s"
     }
   },
   {
     "id": "colour_fade",
     "type": "number",
     "label": {
-      "en": "Colour fade"
+      "en": "Colour fade",
+      "nl": "Kleurfade"
     },
     "value": 1,
     "hint": {
-      "en": "Transition between solid colours. Set to 0 for immediate changes."
+      "en": "Transition between solid colours. Set to 0 for immediate changes.",
+      "nl": "Overgang tussen effen kleuren. Stel in op 0 voor directe wijzigingen."
     },
     "min": 0,
     "max": 60,
     "step": 0.1,
     "units": {
-      "en": "s"
+      "en": "s",
+      "nl": "s"
     }
   },
   {
     "id": "override_blackout",
     "type": "checkbox",
     "label": {
-      "en": "Override live blackout on recall"
+      "en": "Override live blackout on recall",
+      "nl": "Live-verduistering overschrijven bij afspelen"
     },
     "value": false,
     "hint": {
-      "en": "Restore brightness when a scene or playlist starts during a live blackout. To hand control back, use the Flow card “Return pixel brightness to live input”."
+      "en": "Restore brightness when a scene or playlist starts during a live blackout. To hand control back, use the Flow card “Return pixel brightness to live input”.",
+      "nl": "Herstel de helderheid wanneer een scène of afspeellijst start tijdens een live-verduistering. Gebruik de Flow-kaart ‘Pixelhelderheid teruggeven aan live-invoer’ om de bediening terug te geven."
     }
   },
   {
     "id": "show_diagnostics",
     "type": "checkbox",
-    "label": { "en": "Show detailed readings" },
+    "label": { "en": "Show detailed readings", "nl": "Gedetailleerde meetwaarden weergeven" },
     "value": true,
     "hint": {
-      "en": "Show frame rates, faults, microSD and output details. Insights and Flows stay active. For a new device, select Today in Insights."
+      "en": "Show frame rates, faults, microSD and output details. Insights and Flows stay active. For a new device, select Today in Insights.",
+      "nl": "Toon beeldfrequenties, fouten, microSD en uitgangsdetails. Insights en Flows blijven actief. Selecteer Vandaag in Insights voor een nieuw apparaat."
     }
   },
   {
     "id": "power_note",
     "type": "label",
-    "label": { "en": "Power estimate" },
+    "label": { "en": "Power estimate", "nl": "Vermogensschatting" },
     "value": ""
   },
   {
     "id": "indicator_leds",
     "type": "checkbox",
-    "label": { "en": "Enable indicator LEDs" },
+    "label": { "en": "Enable indicator LEDs", "nl": "Indicator-leds inschakelen" },
     "value": true,
     "hint": {
-      "en": "Go back and tap ✓ in Advanced Settings to save the status and Ethernet LEDs on PixLite. Requires Administrator access and no unsaved controller changes."
+      "en": "Go back and tap ✓ in Advanced Settings to save the status and Ethernet LEDs on PixLite. Requires Administrator access and no unsaved controller changes.",
+      "nl": "Ga terug en tik op ✓ in Geavanceerde instellingen om de status- en Ethernet-leds op PixLite op te slaan. Vereist beheerderstoegang en geen niet-opgeslagen wijzigingen op de controller."
     }
   },
   {
     "id": "model",
     "type": "label",
-    "label": { "en": "Controller model" },
+    "label": { "en": "Controller model", "nl": "Controllermodel" },
     "value": ""
   }
 ]

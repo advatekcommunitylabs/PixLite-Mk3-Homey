@@ -1,7 +1,8 @@
 {
   "type": "number",
   "title": {
-    "en": "Pixel brightness"
+    "en": "Pixel brightness",
+    "nl": "Pixelhelderheid"
   },
   "getable": true,
   "setable": false,
@@ -11,7 +12,8 @@
   "chartType": "stepLine",
   "min": 0,
   "units": {
-    "en": "%"
+    "en": "%",
+    "nl": "%"
   },
   "max": 100
 }

@@ -1,7 +1,8 @@
 {
   "type": "number",
   "title": {
-    "en": "CPU usage"
+    "en": "CPU usage",
+    "nl": "CPU-gebruik"
   },
   "getable": true,
   "setable": false,
@@ -10,7 +11,8 @@
   "min": 0,
   "max": 100,
   "units": {
-    "en": "%"
+    "en": "%",
+    "nl": "%"
   },
   "icon": "/assets/sensors/show_health.svg"
 }

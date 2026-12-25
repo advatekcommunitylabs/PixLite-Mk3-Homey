@@ -1,7 +1,8 @@
 {
   "type": "number",
   "title": {
-    "en": "Pixel faults · Overruns"
+    "en": "Pixel faults · Overruns",
+    "nl": "Pixelfouten · Overruns"
   },
   "getable": true,
   "setable": false,
@@ -10,7 +11,8 @@
   "chartType": "stepLine",
   "min": 0,
   "units": {
-    "en": "/min"
+    "en": "/min",
+    "nl": "/min"
   },
   "icon": "/assets/sensors/frame_overruns.svg"
 }

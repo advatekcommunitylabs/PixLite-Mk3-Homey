@@ -1,7 +1,8 @@
 {
   "type": "number",
   "title": {
-    "en": "Dropped frames"
+    "en": "Dropped frames",
+    "nl": "Weggevallen frames"
   },
   "getable": true,
   "icon": "/assets/sensors/frame_drops.svg",

@@ -1,7 +1,8 @@
 {
   "type": "number",
   "title": {
-    "en": "Overruns"
+    "en": "Overruns",
+    "nl": "Overruns"
   },
   "getable": true,
   "icon": "/assets/sensors/frame_overruns.svg",
