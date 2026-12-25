@@ -542,7 +542,7 @@
       "id": "health_changed",
       "title": {
         "en": "Health changed",
-        "nl": "Gezondheid gewijzigd"
+        "nl": "Bedrijfsstatus gewijzigd"
       },
       "tokens": [
         {
