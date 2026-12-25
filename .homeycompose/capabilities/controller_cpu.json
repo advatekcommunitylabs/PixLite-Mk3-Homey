@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "CPU usage",
+    "ko": "CPU 사용률",
     "ru": "Загрузка CPU",
     "da": "CPU-forbrug",
     "no": "CPU-bruk",
@@ -21,6 +22,7 @@
   "max": 100,
   "units": {
     "en": "%",
+    "ko": "%",
     "ru": "%",
     "da": "%",
     "no": "%",

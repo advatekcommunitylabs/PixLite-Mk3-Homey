@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "DMX brightness",
+    "ko": "DMX 밝기",
     "ru": "Яркость DMX",
     "da": "DMX-lysstyrke",
     "no": "DMX-lysstyrke",
@@ -23,6 +24,7 @@
   "step": 1,
   "units": {
     "en": "%",
+    "ko": "%",
     "ru": "%",
     "da": "%",
     "no": "%",

@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel faults · Dropped frames",
+    "ko": "픽셀 오류 · 누락 프레임",
     "ru": "Ошибки пиксельного потока · Пропущенные кадры",
     "da": "Pixelfejl · Tabte billeder",
     "no": "Pikselfeil · Tapte bilder",
@@ -21,6 +22,7 @@
   "min": 0,
   "units": {
     "en": "/min",
+    "ko": "/min",
     "ru": "/min",
     "da": "/min",
     "no": "/min",

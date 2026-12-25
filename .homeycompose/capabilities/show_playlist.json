@@ -2,6 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Play playlist",
+    "ko": "재생 목록 재생",
     "ru": "Воспроизвести плейлист",
     "da": "Afspil afspilningsliste",
     "no": "Spill av spilleliste",
@@ -21,6 +22,7 @@
       "id": "none",
       "title": {
         "en": "Choose playlist",
+        "ko": "재생 목록 선택",
         "ru": "Выберите плейлист",
         "da": "Vælg afspilningsliste",
         "no": "Velg spilleliste",

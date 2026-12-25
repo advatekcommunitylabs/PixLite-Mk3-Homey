@@ -1,6 +1,6 @@
 {
   "type": "number",
-  "title": { "en": "White brightness", "ru": "Яркость белого света", "da": "Hvidt lys · Lysstyrke", "no": "Hvitt lys · Lysstyrke", "sv": "Vitt ljus · Ljusstyrka", "pl": "Jasność bieli", "fr": "Luminosité du blanc", "de": "Weißhelligkeit", "es": "Brillo del blanco", "it": "Luminosità bianco", "nl": "Helderheid wit" },
+  "title": { "en": "White brightness", "ko": "백색 밝기", "ru": "Яркость белого света", "da": "Hvidt lys · Lysstyrke", "no": "Hvitt lys · Lysstyrke", "sv": "Vitt ljus · Ljusstyrka", "pl": "Jasność bieli", "fr": "Luminosité du blanc", "de": "Weißhelligkeit", "es": "Brillo del blanco", "it": "Luminosità bianco", "nl": "Helderheid wit" },
   "getable": true,
   "setable": true,
   "insights": false,
@@ -9,5 +9,5 @@
   "min": 0,
   "max": 100,
   "step": 1,
-  "units": { "en": "%", "ru": "%", "da": "%", "no": "%", "sv": "%", "pl": "%", "fr": "%", "de": "%", "es": "%", "it": "%", "nl": "%" }
+  "units": { "en": "%", "ko": "%", "ru": "%", "da": "%", "no": "%", "sv": "%", "pl": "%", "fr": "%", "de": "%", "es": "%", "it": "%", "nl": "%" }
 }

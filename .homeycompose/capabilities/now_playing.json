@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Now playing",
+    "ko": "현재 재생 중",
     "ru": "Сейчас воспроизводится",
     "da": "Afspilles nu",
     "no": "Spilles nå",
