@@ -9,14 +9,14 @@ Start a garden light show at sunset, dim it later and let it fade out at midnigh
 ## What you need
 
 - **Homey Pro** running Homey 12.9.0 or later, on the same network as your controller.
-- **[PixLite® Mk3](https://www.advateklighting.com/pixlite-product-comparison)** with firmware 4.0.0 or later and API v1.10. Designed for all five models. We’ve tested development builds on the A4-S and E16-S. The E4-S, T8-S and T16X-S still need hardware testing.
+- **[PixLite® Mk3](https://www.advateklighting.com/pixlite-product-comparison)** with firmware 4.0.0 or later and API v1.10. Designed for all five controller models. A4-S and E16-S have been tested on Homey Pro; E4-S, T8-S and T16X-S still need physical verification. Use only firmware approved for your controller.
 - **An industrial microSD card** for saved scenes and playlists. You can pair, dim and set a solid colour without a card.
 
 ## Play your first scene
 
 1. **Configure your lights.** Find the controller with [Advatek Assistant 3](https://www.advateklighting.com/downloads/software). Double-click it, set the pixel type and count under **Pixel Outputs**, then save and test your lights.
 2. **Create or record.** Insert the microSD card. Create effects in Advatek’s free [SHOWTime™ Studio](https://www.advateklighting.com/tools/showtime-studio) or record your lighting software’s output using [SHOWTime™](https://www.advateklighting.com/software/showtime) on PixLite. Save the scenes to the card.
-3. **Connect.** With the preview running, add **Advatek → PixLite® Mk3** in Homey. Match the MAC address to the label. Choose **Operator** for everyday lighting or **Administrator** for maintenance. Passwords are optional and require HTTPS.
+3. **Connect.** With the preview running, add **Advatek → PixLite® Mk3** in Homey. Match the MAC address to the label. Choose **Operator** for everyday lighting or **Administrator** for maintenance. Passwords are optional and require HTTPS. If discovery misses your controller, enter its IPv4 and MAC addresses manually.
 4. **Play.** Choose a scene or playlist from the light in Homey. Scenes appear first. Playback starts when you stop scrolling.
 
 To change the tile after pairing, open the device in Homey and choose **Settings → Icon**. Repair leaves your icon choice alone.
@@ -25,7 +25,7 @@ To change the tile after pairing, open the device in Homey and choose **Settings
 
 <img src="widgets/lighting/preview-dark.png" width="250" alt="PixLite player preview with a power button and brightness slider">
 
-Add **PixLite® player** to a Homey dashboard and select a controller. Open **Scenes and playlists** and tap a name to play it. The list closes once playback is confirmed. While a playlist runs, the player shows the current scene and the playlist it belongs to. Tap a shortened title to read it in full. Expand **Live readings** for measurements available on your model.
+In the **Homey mobile app**, add **PixLite® player** to a dashboard and select a controller. The Homey Web App supports device controls and Flows, but not mobile dashboard widgets. Open **Scenes and playlists** and tap a name to play it. The list closes once playback is confirmed. While a playlist runs, the player shows the current scene and the playlist it belongs to. Tap a shortened title to read it in full. Expand **Live readings** for measurements available on your model.
 
 ## Automate an evening
 
@@ -49,7 +49,7 @@ Create three Homey Flows using **Play a scene at brightness**, **Dim** and **Tur
 <details>
 <summary>Monitoring and fault alerts</summary>
 
-Check what’s playing, controller status, temperature and frame counters where available. Timestamps show when a value changed. Use **Overrun count increased** or **Dropped frame count increased** in a Flow to catch new problems.
+Check what’s playing, controller status, temperature and frame counters where available. Timestamps show when a value changed. Homey Insights includes brightness, frame rates and new faults per minute. Use **Overrun count increased** or **Dropped frame count increased** in a Flow to catch new problems.
 
 The **A4-S** also reports voltage, current and fuse status. Its total current excludes separately powered LEDs. For a fuse alert, start a Flow with **Pixel output power status changed**, check whether **New value** equals **Overcurrent trip**, then send a notification.
 
@@ -68,52 +68,12 @@ Use **Repair** to switch to **Administrator** for Identify and the indicator LED
 
 ## Run the preview
 
-The [app manifest](.homeycompose/app.json) lists the current preview version. Insights charts include brightness, frame rates and new faults per minute. On the A4-S, estimated LED power covers only LEDs powered by the controller.
+The [app manifest](.homeycompose/app.json) lists the current development version. Follow the [developer guide](docs/development.md) to build and install a preview on a test Homey Pro. Do not use a temporary run session or clean install for an existing paired installation.
 
-<details>
-<summary>Developer setup and tests</summary>
+For help, [report an issue](https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey/issues) with your controller model, firmware and Homey version. Leave out passwords, network addresses and device identifiers. Report security-related problems [privately](SECURITY.md).
 
-Tested with [Node.js 24](https://nodejs.org/) and [Homey CLI](https://apps.developer.homey.app/the-basics/getting-started/homey-cli) 4.6.4. From the repository root, run
-
-```sh
-npm ci
-npm run setup
-npm run check
-npm test
-homey app validate --level verified
-```
-
-Sign in, select your test Homey Pro and run the app directly on it for local discovery.
-
-```sh
-homey login
-homey select
-homey app run --remote
-```
-
-If discovery misses your controller, enter its IPv4 and MAC addresses manually. For a first test, recall a known scene and check its name and brightness.
-
-</details>
-
-<details>
-<summary>Contributing</summary>
-
-Start a branch from current `main`. Keep changes small and add a regression test in [test](test) for each fix.
-
-- **Scene playback** follows the [Flow cards](drivers/pixlite/driver.flow.compose.json) through the [device handler](drivers/pixlite/device.ts) to the [PixLite client](lib/pixlite.ts). The [scene wheel](lib/scene-wheel.ts) handles scrolling.
-- **Monitoring** lives in [readings](lib/readings.ts). Check both supported and missing readings.
-- **Pairing** and Repair share [one form](drivers/pixlite/pair/connect.html). Edit the source and [Homey Compose files](.homeycompose), leaving generated `app.json` and `.homeybuild` out of Git.
-- **Device icons** use the model detected during pairing. The five official Homey model icons are under `drivers/pixlite/assets/`; models without artwork use the LED strip. Existing tiles and their icon choices are unchanged.
-
-Run the checks above and `homey app build` before opening a PR. Use fictional device details in tests. Keep bench scripts and controller backups outside the checkout.
-
-</details>
-
-[Report an issue](https://github.com/advatekcommunitylabs/PixLite-Mk3-Homey/issues) with your controller model, firmware and Homey version. Leave out passwords, network addresses and device identifiers.
-
-## Localisation
-
-The app uses Homey SDK translation objects for manifest, capability and Flow metadata and `locales/en.json` for custom views and runtime presentation. Other supported file names are `nl.json`, `de.json`, `fr.json`, `it.json`, `sv.json`, `no.json`, `es.json`, `da.json`, `ru.json`, `pl.json`, `ko.json` and `ar.json`. Add reviewed translations with the same keys and `__token__` placeholders; missing translations fall back to English. Do not translate identifiers, stored Flow argument values, firmware protocol keys, or names created by users. Test longer strings and Arabic right-to-left layouts in real Homey views before publishing each translation. No placeholder translated files are shipped. Run `npm test` for catalogue coverage, interpolation and compatibility. With Playwright WebKit available, run `node scripts/verify-localization.cjs` (set `PLAYWRIGHT_MODULE` if needed) to smoke-test Pair/Repair, Settings and Widget using an English and pseudo-RTL Homey SDK fixture. Run `node scripts/verify-rtl.cjs` for styled mobile layout, discovery animation, slider direction and pointer/keyboard checks in both themes; set `SHARP_MODULE` to enable rendered pixel sampling.
+- [Developer setup, source layout and localisation](docs/development.md)
+- [Release verification checklist](docs/release-checklist.md)
 
 ## Licence and trademarks
 

@@ -8,3 +8,7 @@ env.json
 coverage/
 .DS_Store
 *.tgz
+*.zip
+*.key
+*.pfx
+*.p12

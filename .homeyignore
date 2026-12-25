@@ -9,3 +9,7 @@ env.json
 *.log
 coverage/
 *.tgz
+*.zip
+*.key
+*.pfx
+*.p12
