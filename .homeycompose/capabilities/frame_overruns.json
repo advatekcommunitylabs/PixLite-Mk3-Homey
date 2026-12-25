@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Overruns",
+    "fr": "Dépassements",
     "de": "Überläufe",
     "es": "Desbordamientos de fotogramas",
     "it": "Sovraccarichi di frame",

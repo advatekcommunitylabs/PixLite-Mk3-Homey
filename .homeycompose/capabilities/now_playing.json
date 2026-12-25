@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Now playing",
+    "fr": "Lecture en cours",
     "de": "Aktuelle Wiedergabe",
     "es": "En reproducción",
     "it": "In riproduzione",

@@ -4,6 +4,7 @@
     "type": "number",
     "label": {
       "en": "Default brightness",
+      "fr": "Luminosité par défaut",
       "de": "Standardhelligkeit",
       "es": "Brillo predeterminado",
       "it": "Luminosità predefinita",
@@ -12,6 +13,7 @@
     "value": 100,
     "hint": {
       "en": "Used when no previous brightness is saved.",
+      "fr": "Utilisée lorsqu’aucune luminosité précédente n’est enregistrée.",
       "de": "Wird verwendet, wenn keine vorherige Helligkeit gespeichert ist.",
       "es": "Se usa cuando no hay un brillo anterior guardado.",
       "it": "Usata quando non è stata salvata una luminosità precedente.",
@@ -22,6 +24,7 @@
     "step": 1,
     "units": {
       "en": "%",
+      "fr": "%",
       "de": "%",
       "es": "%",
       "it": "%",
@@ -33,6 +36,7 @@
     "type": "number",
     "label": {
       "en": "Switch-off fade",
+      "fr": "Temps de fondu à l’extinction",
       "de": "Ausblendzeit beim Ausschalten",
       "es": "Fundido de apagado",
       "it": "Dissolvenza allo spegnimento",
@@ -41,6 +45,7 @@
     "value": 2,
     "hint": {
       "en": "Fade pixel brightness to zero. Set to 0 for instant Off.",
+      "fr": "Diminue la luminosité des pixels jusqu’à zéro. Réglez sur 0 pour une extinction immédiate.",
       "de": "Blende die Pixelhelligkeit bis auf null ab. Stelle 0 ein, um sofort auszuschalten.",
       "es": "Reduce gradualmente el brillo de píxeles a cero. Ajusta a 0 para el apagado inmediato.",
       "it": "Riduce gradualmente la luminosità pixel a zero. Imposta 0 per lo spegnimento immediato.",
@@ -51,6 +56,7 @@
     "step": 0.1,
     "units": {
       "en": "s",
+      "fr": "s",
       "de": "s",
       "es": "s",
       "it": "s",
@@ -62,6 +68,7 @@
     "type": "number",
     "label": {
       "en": "Fade between scenes",
+      "fr": "Fondu entre scènes",
       "de": "Szenenwechsel über Schwarz",
       "es": "Fundido entre escenas",
       "it": "Dissolvenza tra scene",
@@ -70,6 +77,7 @@
     "value": 1,
     "hint": {
       "en": "Fade through black when changing scenes or playlists, including Next and Previous.",
+      "fr": "Fondu au noir lors du changement de scène ou de liste, y compris avec Suivant et Précédent.",
       "de": "Überblende beim Wechsel von Szenen oder Wiedergabelisten über Schwarz, auch bei Weiter und Zurück.",
       "es": "Realiza un fundido a negro al cambiar de escena o lista de reproducción, incluso con Siguiente y Anterior.",
       "it": "Dissolvenza passando per il nero quando cambi scene o playlist, inclusi Successivo e Precedente.",
@@ -80,6 +88,7 @@
     "step": 0.1,
     "units": {
       "en": "s",
+      "fr": "s",
       "de": "s",
       "es": "s",
       "it": "s",
@@ -91,6 +100,7 @@
     "type": "number",
     "label": {
       "en": "Colour fade",
+      "fr": "Fondu entre couleurs",
       "de": "Farbüberblendung",
       "es": "Fundido de color",
       "it": "Dissolvenza colore",
@@ -99,6 +109,7 @@
     "value": 1,
     "hint": {
       "en": "Transition between solid colours. Set to 0 for immediate changes.",
+      "fr": "Transition entre couleurs unies. Réglez sur 0 pour des changements immédiats.",
       "de": "Übergang zwischen Vollfarben. Stelle 0 für sofortige Farbwechsel ein.",
       "es": "Transición entre colores uniformes. Ajusta a 0 para cambios inmediatos.",
       "it": "Transizione tra colori uniformi. Imposta 0 per cambiamenti immediati.",
@@ -109,6 +120,7 @@
     "step": 0.1,
     "units": {
       "en": "s",
+      "fr": "s",
       "de": "s",
       "es": "s",
       "it": "s",
@@ -120,6 +132,7 @@
     "type": "checkbox",
     "label": {
       "en": "Override live blackout on recall",
+      "fr": "Ignorer le noir temps réel au rappel",
       "de": "Live-Verdunkelung bei Wiedergabestart übersteuern",
       "es": "Anular el apagado en directo al activar",
       "it": "Ignora l'oscuramento live al richiamo",
@@ -128,6 +141,7 @@
     "value": false,
     "hint": {
       "en": "Restore brightness when a scene or playlist starts during a live blackout. To hand control back, use the Flow card “Return pixel brightness to live input”.",
+      "fr": "Rétablit la luminosité lorsqu’une scène ou une liste démarre pendant un noir temps réel. Pour rendre la commande, utilisez la carte Flow « Rendre la luminosité des pixels à l’entrée temps réel ».",
       "de": "Stelle die Helligkeit wieder her, wenn während einer Live-Verdunkelung eine Szene oder Wiedergabeliste startet. Mit der Flow-Karte „Pixelhelligkeit an Live-Eingang zurückgeben“ gibst du die Steuerung zurück.",
       "es": "Restaura el brillo al iniciar una escena o lista durante un apagado en directo. Para devolver el control, usa la tarjeta Flow «Devolver el brillo de píxeles a la entrada en directo».",
       "it": "Ripristina la luminosità quando una scena o playlist inizia durante un oscuramento live. Per restituire il controllo, usa la scheda Flow “Restituisci la luminosità pixel all'ingresso live”.",
@@ -137,10 +151,11 @@
   {
     "id": "show_diagnostics",
     "type": "checkbox",
-    "label": { "en": "Show detailed readings", "de": "Detaillierte Messwerte anzeigen", "es": "Mostrar mediciones detalladas", "it": "Mostra misure dettagliate", "nl": "Gedetailleerde meetwaarden weergeven" },
+    "label": { "en": "Show detailed readings", "fr": "Afficher les mesures détaillées", "de": "Detaillierte Messwerte anzeigen", "es": "Mostrar mediciones detalladas", "it": "Mostra misure dettagliate", "nl": "Gedetailleerde meetwaarden weergeven" },
     "value": true,
     "hint": {
       "en": "Show frame rates, faults, microSD and output details. Insights and Flows stay active. For a new device, select Today in Insights.",
+      "fr": "Affiche les fréquences de trames, défauts, détails microSD et de sortie. Insights et les Flows restent actifs. Pour un nouvel appareil, sélectionnez Aujourd’hui dans Insights.",
       "de": "Zeige Frame-Raten, Fehler, microSD- und Ausgangsdetails. Insights und Flows bleiben aktiv. Wähle bei einem neuen Gerät in Insights Heute.",
       "es": "Muestra frecuencias de fotogramas, fallos, microSD y detalles de las salidas. Insights y Flow siguen activos. Para un dispositivo nuevo, selecciona Hoy en Insights.",
       "it": "Mostra frame rate, guasti, microSD e dettagli delle uscite. Insights e Flow restano attivi. Per un nuovo dispositivo, seleziona Oggi in Insights.",
@@ -150,16 +165,17 @@
   {
     "id": "power_note",
     "type": "label",
-    "label": { "en": "Power estimate", "de": "Leistungsschätzung", "es": "Estimación de potencia", "it": "Stima potenza", "nl": "Vermogensschatting" },
+    "label": { "en": "Power estimate", "fr": "Estimation de puissance", "de": "Leistungsschätzung", "es": "Estimación de potencia", "it": "Stima potenza", "nl": "Vermogensschatting" },
     "value": ""
   },
   {
     "id": "indicator_leds",
     "type": "checkbox",
-    "label": { "en": "Enable indicator LEDs", "de": "Anzeige-LEDs aktivieren", "es": "Activar LED indicadores", "it": "Attiva LED indicatori", "nl": "Indicator-leds inschakelen" },
+    "label": { "en": "Enable indicator LEDs", "fr": "Activer les voyants LED", "de": "Anzeige-LEDs aktivieren", "es": "Activar LED indicadores", "it": "Attiva LED indicatori", "nl": "Indicator-leds inschakelen" },
     "value": true,
     "hint": {
       "en": "Go back and tap ✓ in Advanced Settings to save the status and Ethernet LEDs on PixLite. Requires Administrator access and no unsaved controller changes.",
+      "fr": "Revenez en arrière et appuyez sur ✓ dans les paramètres avancés pour enregistrer les voyants d’état et Ethernet sur PixLite. Nécessite l’accès Administrateur et aucune modification du contrôleur non enregistrée.",
       "de": "Gehe zurück und tippe in den erweiterten Einstellungen auf ✓, um die Status- und Ethernet-LEDs auf PixLite zu speichern. Erfordert Administratorzugriff und keine ungespeicherten Controller-Änderungen.",
       "es": "Vuelve atrás y pulsa ✓ en Ajustes avanzados para guardar los LED de estado y Ethernet en PixLite. Requiere acceso de administrador y que no haya cambios sin guardar en el controlador.",
       "it": "Torna indietro e tocca ✓ in Impostazioni avanzate per salvare i LED di stato ed Ethernet su PixLite. Richiede accesso amministratore e nessuna modifica non salvata al controller.",
@@ -169,7 +185,7 @@
   {
     "id": "model",
     "type": "label",
-    "label": { "en": "Controller model", "de": "Controller-Modell", "es": "Modelo del controlador", "it": "Modello controller", "nl": "Controllermodel" },
+    "label": { "en": "Controller model", "fr": "Modèle du contrôleur", "de": "Controller-Modell", "es": "Modelo del controlador", "it": "Modello controller", "nl": "Controllermodel" },
     "value": ""
   }
 ]
