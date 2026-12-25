@@ -373,7 +373,7 @@
       "id": "playing",
       "title": {
         "en": "!{{Has|Does not have}} a file selected",
-        "nl": "!{{Heeft|Heeft geen}} bestand geselecteerd"
+        "nl": "!{{Heeft een|Heeft geen}} bestand geselecteerd"
       },
       "titleFormatted": {
         "en": "!{{Has|Does not have}} [[file]] selected",
@@ -405,7 +405,7 @@
       "id": "fault",
       "title": {
         "en": "!{{Has|Does not have}} a fault",
-        "nl": "!{{Heeft|Heeft geen}} fout"
+        "nl": "!{{Heeft een|Heeft geen}} fout"
       }
     },
     {
