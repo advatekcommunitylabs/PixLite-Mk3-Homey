@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Overruns",
+    "pl": "Przepełnienia klatek",
     "fr": "Dépassements",
     "de": "Überläufe",
     "es": "Desbordamientos de fotogramas",
