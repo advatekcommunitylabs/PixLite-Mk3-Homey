@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Overruns",
+    "no": "Overløp",
     "sv": "Tidsöverskridanden",
     "pl": "Przepełnienia klatek",
     "fr": "Dépassements",
