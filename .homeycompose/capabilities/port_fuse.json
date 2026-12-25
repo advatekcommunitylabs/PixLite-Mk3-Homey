@@ -1,7 +1,8 @@
 {
   "type": "string",
   "title": {
-    "en": "Output status"
+    "en": "Output status",
+    "nl": "Uitgangsstatus"
   },
   "getable": true,
   "icon": "/assets/sensors/port_fuse.svg",

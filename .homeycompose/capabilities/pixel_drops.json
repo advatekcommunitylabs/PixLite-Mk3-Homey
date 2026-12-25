@@ -1,7 +1,8 @@
 {
   "type": "number",
   "title": {
-    "en": "Pixel faults · Dropped frames"
+    "en": "Pixel faults · Dropped frames",
+    "nl": "Pixelfouten · Weggevallen frames"
   },
   "getable": true,
   "setable": false,
@@ -10,7 +11,8 @@
   "chartType": "stepLine",
   "min": 0,
   "units": {
-    "en": "/min"
+    "en": "/min",
+    "nl": "/min"
   },
   "icon": "/assets/sensors/frame_drops.svg"
 }

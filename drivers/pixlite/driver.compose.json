@@ -1,6 +1,7 @@
 {
   "name": {
-    "en": "PixLite® Mk3"
+    "en": "PixLite® Mk3",
+    "nl": "PixLite® Mk3"
   },
   "class": "light",
   "connectivity": ["lan"],
@@ -25,42 +26,51 @@
     "button.identify": {
       "maintenanceAction": true,
       "title": {
-        "en": "Identify PixLite"
+        "en": "Identify PixLite",
+        "nl": "PixLite identificeren"
       },
       "desc": {
-        "en": "Flash the status LED for 10 seconds. This ends Identify on other PixLites on the same subnet."
+        "en": "Flash the status LED for 10 seconds. This ends Identify on other PixLites on the same subnet.",
+        "nl": "Laat de status-led 10 seconden knipperen. Hiermee stop je Identificeren op andere PixLites in hetzelfde subnet."
       }
     },
     "button.live": {
       "maintenanceAction": true,
       "title": {
-        "en": "Return to Live Data"
+        "en": "Return to Live Data",
+        "nl": "Terug naar live-data"
       },
       "desc": {
-        "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place."
+        "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place.",
+        "nl": "Schakel naar de geconfigureerde invoer, zoals Art-Net of sACN. Een eventuele helderheidsovername blijft van kracht."
       }
     },
     "button.freeze": {
       "maintenanceAction": true,
       "title": {
-        "en": "Freeze outputs"
+        "en": "Freeze outputs",
+        "nl": "Uitgangen bevriezen"
       },
       "desc": {
-        "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead."
+        "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead.",
+        "nl": "Houd de huidige uitvoer vast totdat je een andere bron kiest. Gebruik Pauzeren om later op hetzelfde punt verder te gaan."
       }
     },
     "button.blank": {
       "maintenanceAction": true,
       "title": {
-        "en": "Blank outputs"
+        "en": "Blank outputs",
+        "nl": "Uitgangen verduisteren"
       },
       "desc": {
-        "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture."
+        "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture.",
+        "nl": "Houd de uitgangen donker totdat je een nieuwe scène, kleur of invoer kiest. Alleen de helderheid wijzigen herstelt het beeld niet."
       }
     },
     "measure_temperature.cpu": {
       "title": {
-        "en": "CPU temperature"
+        "en": "CPU temperature",
+        "nl": "CPU-temperatuur"
       }
     }
   },

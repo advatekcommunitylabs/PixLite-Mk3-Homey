@@ -1,7 +1,8 @@
 {
   "type": "number",
   "title": {
-    "en": "Pixel input frame rate"
+    "en": "Pixel input frame rate",
+    "nl": "Invoerbeeldfrequentie pixels"
   },
   "getable": true,
   "insights": true,
@@ -9,6 +10,7 @@
   "setable": false,
   "uiComponent": "sensor",
   "units": {
-    "en": "fps"
+    "en": "fps",
+    "nl": "fps"
   }
 }

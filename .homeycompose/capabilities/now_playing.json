@@ -1,7 +1,8 @@
 {
   "type": "string",
   "title": {
-    "en": "Now playing"
+    "en": "Now playing",
+    "nl": "Speelt nu"
   },
   "getable": true,
   "icon": "/assets/sensors/now_playing.svg",

@@ -1,7 +1,8 @@
 {
   "type": "string",
   "title": {
-    "en": "microSD"
+    "en": "microSD",
+    "nl": "microSD"
   },
   "getable": true,
   "icon": "/assets/sensors/show_storage.svg",

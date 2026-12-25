@@ -1,7 +1,8 @@
 {
   "type": "number",
   "title": {
-    "en": "Output frame rate"
+    "en": "Output frame rate",
+    "nl": "Uitvoerbeeldfrequentie"
   },
   "getable": true,
   "setable": false,
@@ -9,7 +10,8 @@
   "insights": true,
   "min": 0,
   "units": {
-    "en": "fps"
+    "en": "fps",
+    "nl": "fps"
   },
   "icon": "/assets/sensors/show_signal.svg"
 }

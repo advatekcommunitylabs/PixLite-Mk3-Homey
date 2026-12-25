@@ -1,7 +1,8 @@
 {
   "type": "string",
   "title": {
-    "en": "Controller"
+    "en": "Controller",
+    "nl": "Controller"
   },
   "getable": true,
   "icon": "/assets/sensors/show_health.svg",
