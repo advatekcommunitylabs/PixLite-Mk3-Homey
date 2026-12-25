@@ -2,6 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Scenes and playlists",
+    "it": "Scene e playlist",
     "nl": "Scènes en afspeellijsten"
   },
   "getable": true,
@@ -12,6 +13,7 @@
       "id": "none",
       "title": {
         "en": "Choose scene",
+        "it": "Scegli scena",
         "nl": "Kies scène"
       }
     }

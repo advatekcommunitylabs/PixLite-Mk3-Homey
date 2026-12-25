@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel faults · Overruns",
+    "it": "Problemi pixel · Sovraccarichi di frame",
     "nl": "Pixelfouten · Overruns"
   },
   "getable": true,
@@ -12,6 +13,7 @@
   "min": 0,
   "units": {
     "en": "/min",
+    "it": "/min",
     "nl": "/min"
   },
   "icon": "/assets/sensors/frame_overruns.svg"

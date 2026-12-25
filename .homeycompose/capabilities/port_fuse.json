@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Output status",
+    "it": "Stato uscita",
     "nl": "Uitgangsstatus"
   },
   "getable": true,

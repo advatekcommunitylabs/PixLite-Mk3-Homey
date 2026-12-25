@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Dropped frames",
+    "it": "Frame persi",
     "nl": "Weggevallen frames"
   },
   "getable": true,

@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Power · All LEDs (est.)",
+    "it": "Potenza · Tutti i LED (stima)",
     "nl": "Vermogen · Alle leds (schatting)"
   },
   "getable": true,
@@ -12,6 +13,7 @@
   "decimals": 2,
   "units": {
     "en": "W",
+    "it": "W",
     "nl": "W"
   },
   "icon": "/assets/sensors/power.svg"

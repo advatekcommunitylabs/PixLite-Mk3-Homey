@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "microSD",
+    "it": "microSD",
     "nl": "microSD"
   },
   "getable": true,
