@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Controller",
+    "no": "Kontroller",
     "sv": "Styrenhet",
     "pl": "Sterownik",
     "fr": "Contrôleur",

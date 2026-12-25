@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Output frame rate",
+    "no": "Bildefrekvens for utgang",
     "sv": "Bildfrekvens för utgång",
     "pl": "Liczba klatek na sekundę na wyjściu",
     "fr": "Fréquence de trames de sortie",
@@ -17,6 +18,7 @@
   "min": 0,
   "units": {
     "en": "fps",
+    "no": "fps",
     "sv": "fps",
     "pl": "fps",
     "fr": "fps",

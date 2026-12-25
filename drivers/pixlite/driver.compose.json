@@ -1,6 +1,7 @@
 {
   "name": {
     "en": "PixLite® Mk3",
+    "no": "PixLite® Mk3",
     "sv": "PixLite® Mk3",
     "pl": "PixLite® Mk3",
     "fr": "PixLite® Mk3",
@@ -33,6 +34,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Identify PixLite",
+        "no": "Identifiser PixLite",
         "sv": "Identifiera PixLite",
         "pl": "Zidentyfikuj PixLite",
         "fr": "Identifier PixLite",
@@ -43,6 +45,7 @@
       },
       "desc": {
         "en": "Flash the status LED for 10 seconds. This ends Identify on other PixLites on the same subnet.",
+        "no": "La statuslampen blinke i 10 sekunder. Dette avslutter identifisering av andre PixLite-enheter i samme delnett.",
         "sv": "Låt statuslampan blinka i 10 sekunder. Det avslutar identifiering av andra PixLite-enheter i samma subnät.",
         "pl": "Dioda stanu miga przez 10 sekund. Kończy identyfikację innych urządzeń PixLite w tej samej podsieci.",
         "fr": "Fait clignoter le voyant d’état pendant 10 secondes. Met fin à l’identification sur les autres PixLite du même sous-réseau.",
@@ -56,6 +59,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Return to Live Data",
+        "no": "Gå tilbake til sanntidsdata",
         "sv": "Återgå till livedata",
         "pl": "Wróć do danych na żywo",
         "fr": "Revenir aux données temps réel",
@@ -66,6 +70,7 @@
       },
       "desc": {
         "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place.",
+        "no": "Bytt til den konfigurerte inngangen, for eksempel Art-Net eller sACN. Overstyrt lysstyrke beholdes.",
         "sv": "Växla till den konfigurerade ingången, till exempel Art-Net eller sACN. Eventuell åsidosättning av ljusstyrkan behålls.",
         "pl": "Przełącza na skonfigurowane wejście, np. Art-Net lub sACN. Zachowuje wymuszone ustawienia jasności.",
         "fr": "Bascule vers l’entrée configurée, par exemple Art-Net ou sACN. Tout réglage forcé de luminosité est conservé.",
@@ -79,6 +84,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Freeze outputs",
+        "no": "Frys utgangene",
         "sv": "Frys utgångarna",
         "pl": "Zamroź wyjścia",
         "fr": "Figer les sorties",
@@ -89,6 +95,7 @@
       },
       "desc": {
         "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead.",
+        "no": "Behold gjeldende utgangsbilde til du velger en annen kilde. Bruk Pause hvis du vil fortsette fra samme punkt senere.",
         "sv": "Behåll aktuell utgångsbild tills du väljer en annan källa. Använd Paus om du vill fortsätta från samma punkt senare.",
         "pl": "Utrzymuje bieżący obraz na wyjściu do wybrania innego źródła. Aby później kontynuować od tego samego miejsca, użyj Pauzy.",
         "fr": "Maintient la sortie actuelle jusqu’à la sélection d’une autre source. Utilisez plutôt Pause pour reprendre plus tard au même point.",
@@ -102,6 +109,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Blank outputs",
+        "no": "Slukk utgangene",
         "sv": "Släck utgångarna",
         "pl": "Wygaś wyjścia",
         "fr": "Mettre les sorties au noir",
@@ -112,6 +120,7 @@
       },
       "desc": {
         "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture.",
+        "no": "Hold utgangene mørke til du velger en ny scene, farge eller inngang. Det er ikke nok å endre lysstyrken for å gjenopprette bildet.",
         "sv": "Håll utgångarna släckta tills du väljer en ny scen, färg eller ingång. Bilden återställs inte bara genom att ändra ljusstyrkan.",
         "pl": "Utrzymuje wygaszone wyjścia do wybrania nowej sceny, koloru lub wejścia. Sama zmiana jasności nie przywróci obrazu.",
         "fr": "Maintient les sorties au noir jusqu’à la sélection d’une nouvelle scène, couleur ou entrée. Modifier uniquement la luminosité ne rétablit pas l’image.",
@@ -124,6 +133,7 @@
     "measure_temperature.cpu": {
       "title": {
         "en": "CPU temperature",
+        "no": "CPU-temperatur",
         "sv": "CPU-temperatur",
         "pl": "Temperatura CPU",
         "fr": "Température CPU",

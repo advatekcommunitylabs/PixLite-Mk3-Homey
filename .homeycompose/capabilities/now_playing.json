@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Now playing",
+    "no": "Spilles nå",
     "sv": "Spelas nu",
     "pl": "Teraz odtwarzane",
     "fr": "Lecture en cours",

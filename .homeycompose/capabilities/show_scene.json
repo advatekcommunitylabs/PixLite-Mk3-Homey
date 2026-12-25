@@ -2,6 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Scenes and playlists",
+    "no": "Scener og spillelister",
     "sv": "Scener och spellistor",
     "pl": "Sceny i playlisty",
     "fr": "Scènes et listes de lecture",
@@ -18,6 +19,7 @@
       "id": "none",
       "title": {
         "en": "Choose scene",
+        "no": "Velg scene",
         "sv": "Välj scen",
         "pl": "Wybierz scenę",
         "fr": "Choisir une scène",
