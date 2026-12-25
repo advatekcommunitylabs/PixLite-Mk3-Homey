@@ -116,3 +116,51 @@ test("raw state and stored filenames remain invariant even when labels are local
   assert.match(localize(mock, choices[1].name), /^\[/);
   assert.equal(message("A customer-created scene"), undefined);
 });
+
+test("custom views contain no new literal UI prose", () => {
+  const views = [
+    "drivers/pixlite/pair/connect.html",
+    "settings/index.html",
+    "widgets/lighting/public/index.html",
+  ];
+  const allowed = new Set([
+    "Advatek",
+    "Advatek Assistant 3",
+    "SHOWTime Studio",
+    "PixLite Mk3",
+    "PixLite\u00ae Mk3",
+  ]);
+  for (const path of views) {
+    const html = readFileSync(path, "utf8")
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+    const text = html
+      .split(/<[^>]*>/g)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    for (const literal of text)
+      assert.ok(allowed.has(literal), path + ": " + literal);
+    for (const match of html.matchAll(
+      /(?:aria-label|placeholder|alt)="([^"]+)"/g,
+    )) {
+      const literal = match[1];
+      // Stable examples, product names or data-i18n keys, never prose.
+      assert.ok(
+        allowed.has(literal) ||
+          /^\d{1,3}(\.\d{1,3}){3}$/.test(literal) ||
+          /^(?:AA:BB:CC:DD:EE:FF)$/.test(literal) ||
+          /^(pair|settings|widget)\.[a-z0-9_]+$/.test(literal),
+        path + ": " + literal,
+      );
+    }
+  }
+  for (const path of [...views, "widgets/lighting/public/widget.js"]) {
+    const script = readFileSync(path, "utf8");
+    // Catch straightforward unlocalized DOM status/label assignments.
+    for (const match of script.matchAll(
+      /\.(?:textContent|innerText|placeholder)\s*=\s*(['"])([^'"]+)\1/g,
+    )) {
+      assert.ok(allowed.has(match[2]), path + ": " + match[2]);
+    }
+  }
+});
