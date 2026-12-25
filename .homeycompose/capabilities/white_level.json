@@ -1,6 +1,6 @@
 {
   "type": "number",
-  "title": { "en": "White brightness", "es": "Brillo del blanco", "it": "Luminosità bianco", "nl": "Helderheid wit" },
+  "title": { "en": "White brightness", "de": "Weißhelligkeit", "es": "Brillo del blanco", "it": "Luminosità bianco", "nl": "Helderheid wit" },
   "getable": true,
   "setable": true,
   "insights": false,
@@ -9,5 +9,5 @@
   "min": 0,
   "max": 100,
   "step": 1,
-  "units": { "en": "%", "es": "%", "it": "%", "nl": "%" }
+  "units": { "en": "%", "de": "%", "es": "%", "it": "%", "nl": "%" }
 }

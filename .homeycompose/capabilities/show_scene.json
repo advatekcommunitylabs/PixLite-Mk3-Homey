@@ -2,6 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Scenes and playlists",
+    "de": "Szenen und Wiedergabelisten",
     "es": "Escenas y listas de reproducción",
     "it": "Scene e playlist",
     "nl": "Scènes en afspeellijsten"
@@ -14,6 +15,7 @@
       "id": "none",
       "title": {
         "en": "Choose scene",
+        "de": "Szene auswählen",
         "es": "Elige una escena",
         "it": "Scegli scena",
         "nl": "Kies scène"
