@@ -13,6 +13,7 @@
     --line: #d5d4d7;
     --field: #fff;
     --surface: #f5f5f7;
+    --scan-distance: 150%;
     --inset: clamp(16px, 5vw, 24px);
     display: flex;
     flex-direction: column;
@@ -73,7 +74,8 @@
   #pixlite .row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
   #pixlite .row label { margin: 0; }
   #pixlite button, #pixlite select, #pixlite input { font: inherit; cursor: pointer; min-width: 0; margin: 0; }
-  #pixlite #address, #pixlite #mac { direction: ltr; }
+  #pixlite #address, #pixlite #mac { direction: ltr; unicode-bidi: isolate; text-align: start; }
+  #pixlite :is(button, input, select, summary):focus-visible { outline: 2px solid #f15a2c; outline-offset: 2px; }
   #pixlite input::placeholder { color: var(--muted); opacity: 1; }
   #pixlite select, #pixlite input:not([type=checkbox]) {
     width: 100%;
@@ -121,8 +123,8 @@
   #pixlite details[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
   #pixlite #account { margin: 16px 0 22px; border-block: 1px solid var(--line); }
   #pixlite #account[open] { padding-bottom: 8px; }
-  #pixlite #account:not([open]) > summary::after { margin-left: 0; }
-  #pixlite #role { margin-left: auto; color: var(--muted); font-size: 14px; font-weight: 400; }
+  #pixlite #account:not([open]) > summary::after { margin-inline-start: 0; }
+  #pixlite #role { margin-inline-start: auto; color: var(--muted); font-size: 14px; font-weight: 400; }
   #pixlite #account[open] #role { display: none; }
   @media (max-width: 350px) {
     #pixlite #account:not([open]) .password-label { display: none; }
@@ -150,14 +152,15 @@
     background: #f15a2c;
     animation: pixlite-search 1s ease-in-out infinite alternate;
   }
-  @keyframes pixlite-search { to { transform: translateX(150%); } }
+  #pixlite:dir(rtl) { --scan-distance: -150%; }
+  @keyframes pixlite-search { to { transform: translateX(var(--scan-distance)); } }
   @media (prefers-reduced-motion: reduce) {
-    #pixlite #controller[aria-busy="true"] + .discovery::before { animation: none; margin: auto; }
+    #pixlite #controller[aria-busy="true"] + .discovery::before { animation: none; margin-inline: auto; transform: none; }
   }
   #pixlite #scenes { margin-top: 0; border-bottom: 1px solid var(--line); }
   #pixlite #scenes summary { color: var(--muted); font-size: 14px; font-weight: 500; }
   #pixlite #scenes svg { width: 20px; height: 20px; flex: none; }
-  #pixlite #scenes ol { padding-left: 22px; font-size: 15px; margin: 4px 0; }
+  #pixlite #scenes ol { padding-inline-start: 22px; font-size: 15px; margin: 4px 0; }
   #pixlite #scenes li { margin: 10px 0; }
   #pixlite #scenes a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
   #pixlite #scenes p { margin: 12px 0 16px; }
@@ -233,6 +236,7 @@
 </form>
 <script>
   const t = (key, tokens) => Homey.__(key, tokens);
+  const isolate = (value, ltr = false) => (ltr ? '\u2066' : '\u2068') + String(value) + '\u2069';
   const errorKeys = {"this_pixlite_requires_https_repair_the_connection": "https", "operator_access_is_disabled_check_user_management": "account", "a_password_is_required": "account", "check_the_operating_mode_and_account_permissions": "account", "check_pixlite_permissions": "account", "cannot_verify_pixlite_https_check_address_mac_and_certificate": "https", "check_the_pixlite_account_and_password": "account", "check_the_pixlite_password": "account", "choose_a_pixlite_account": "account", "use_https_for_password_access": "https"};
   function localizeView() {
     for (const element of document.querySelectorAll('[data-i18n]')) element.textContent = t(element.dataset.i18n);
@@ -271,7 +275,7 @@
     el('manual').hidden = !manual;
     el('address').disabled = el('mac').disabled = !manual;
     el('address').value = el('mac').value = '';
-    el('status').textContent = hit ? t('pair.mac', { mac: hit.mac.match(/../g).join(':') }) : '';
+    el('status').textContent = hit ? t('pair.mac', { mac: isolate(hit.mac.match(/../g).join(':'), true) }) : '';
     el('error').textContent = '';
     el('plain').checked = false;
     security();
@@ -307,7 +311,7 @@
     list.replaceChildren(
       ...(choose ? [new Option(allPaired ? t('pair.all_found_pixlites_are_paired') : t('pair.choose_a_pixlite'), '')] : []),
       ...devices.map((d, i) => {
-        const option = new Option(d.paired ? t('pair.paired_option', { name: d.name, ip: d.ip }) : t('pair.device_option', { name: d.name, ip: d.ip }), i);
+        const option = new Option(d.paired ? t('pair.paired_option', { name: isolate(d.name), ip: isolate(d.ip, true) }) : t('pair.device_option', { name: isolate(d.name), ip: isolate(d.ip, true) }), i);
         option.disabled = !!d.paired;
         return option;
       }),

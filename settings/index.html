@@ -10,6 +10,7 @@
     h1::before { content: ''; display: block; width: 32px; height: 3px; background: #f15a2c; margin-bottom: 12px }
     p,output { font-size: 14px; margin: 7px 0 16px; display: block }
     label { display: block; font-weight: 600; overflow-wrap: anywhere }
+    label bdi { display: block; text-align: start }
     select { width: 100%; min-height: 48px; font: inherit; color: inherit; background: transparent; padding: 8px; border: 1px solid #8888; border-radius: 10px; margin-top: 7px }
     @media (prefers-color-scheme:dark){ body{color-scheme:dark; background:var(--homey-background-color,#222226); color:var(--homey-text-color,#fafafa)} }
   </style>
@@ -41,7 +42,9 @@
         : t('settings.no_rgbwx_controllers_found_white_channel_mapping_appears_here_for_five_chan');
       for (const device of devices) {
         const label = document.createElement('label');
-        label.textContent = device.name;
+        const name = document.createElement('bdi');
+        name.textContent = device.name;
+        label.append(name);
         const select = document.createElement('select');
         for (const [key, title] of [['independent',t('settings.w_white_x_independent')],['w_warm',t('settings.w_warm_x_cool')],['x_warm',t('settings.w_cool_x_warm')]])
           select.add(new Option(title,key));

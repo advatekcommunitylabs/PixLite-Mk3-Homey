@@ -24,6 +24,10 @@ const esc = (x) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
 const number = (x) => Number.isFinite(x);
+const isolate = (value, ltr = false) => (ltr ? '\u2066' : '\u2068') + String(value) + '\u2069';
+const locale = () => document.documentElement.lang || 'en';
+const decimal = (value, digits) => new Intl.NumberFormat(locale(), digits === undefined ? { maximumFractionDigits: 6 } : { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+const percentage = (value) => new Intl.NumberFormat(locale(), { style: 'percent', maximumFractionDigits: 0 }).format(value / 100);
 const put = (el, html) => {
   if (el.innerHTML !== html) el.innerHTML = html;
 };
@@ -70,9 +74,9 @@ function paintGroup(tab) {
       button.title = name;
       button.setAttribute(
         'aria-label',
-        t(tab === 'scenes' ? 'widget.play_scene' : 'widget.play_playlist', { name }),
+        t(tab === 'scenes' ? 'widget.play_scene' : 'widget.play_playlist', { name: isolate(name) }),
       );
-      button.innerHTML = '<strong>' + esc(name) + '</strong>' + icon('check');
+      button.innerHTML = '<strong dir="auto">' + esc(name) + '</strong>' + icon('check');
       button.onclick = () => send('play', id);
       box.append(button);
     });
@@ -94,11 +98,10 @@ function readings() {
     number(n)
       ? '<span class="measurement"><small>' +
         esc(label) +
-        '</small><strong>' +
-        new Intl.NumberFormat(document.documentElement.lang || 'en', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n) +
-        ' <i>' +
-        unit +
-        '</i></strong></span>'
+        '</small><strong><bdi dir="ltr">' +
+        esc(unit === '%' ? percentage(n) : decimal(n, decimals)) +
+        (unit === '%' ? '' : ' <i>' + esc(unit) + '</i>') +
+        '</bdi></strong></span>'
       : '';
   const hasPower = [voltage, current, watts].some(number);
   const tempField = m(t('widget.cpu_temp'), temp, '°C');
@@ -118,9 +121,9 @@ function readings() {
   warning.hidden = !issues.length;
   warning.classList.toggle('recent', !fault);
   if (issues.length) {
-    const more = issues.length > 1 ? ' +' + (issues.length - 1) : '';
+    const more = issues.length > 1 ? ' +' + decimal(issues.length - 1) : '';
     const label = fault ? issues[0] : t('widget.recent_issue', { issue: issues[0] });
-    put(warning, icon('warn') + '<span>' + esc(label) + more + '</span>' + icon('right'));
+    put(warning, icon('warn') + '<span>' + esc(label) + (more ? esc(isolate(more, true)) : '') + '</span>' + icon('right'));
   }
   if ($('#details').hidden) return;
   const row = (label, val, unit = '') =>
@@ -128,15 +131,15 @@ function readings() {
       ? ''
       : '<div class="report"><span>' +
         esc(label) +
-        '</span><strong>' +
-        esc(val) +
-        esc(unit) +
-        '</strong></div>';
+        '</span><strong><bdi dir="auto">' +
+        esc(number(val) ? (unit === '%' ? percentage(val) : decimal(val)) : val) +
+        esc(unit === '%' ? '' : unit) +
+        '</bdi></strong></div>';
   let html = '';
   for (let i = 1; i <= 4; i++) {
     const a = v['measure_current.pixel' + i],
       f = v['port_fuse.pixel' + i];
-    const text = [number(a) ? a.toFixed(2) + ' A' : '', present(state.presentation?.values?.['port_fuse.pixel' + i], f)].filter(Boolean).join(' · ');
+    const text = [number(a) ? isolate(decimal(a, 2) + ' A', true) : '', present(state.presentation?.values?.['port_fuse.pixel' + i], f)].filter(Boolean).join(' · ');
     if (text) html += row(t('widget.output_port', { port: i }), text);
   }
   if (html)
@@ -196,7 +199,7 @@ function render() {
   $('#room').textContent = state?.name || 'PixLite® Mk3';
   const model = state?.model !== state?.name ? state?.model : '';
   const status = online ? present(state.presentation?.healthLabel, state.health?.label) || t('widget.connected') : t('widget.offline');
-  $('#model').textContent = model ? t('widget.model_status', { model, status }) : status;
+  $('#model').textContent = model ? t('widget.model_status', { model: isolate(model, true), status }) : status;
   $('#panel').hidden = !online;
   const v = state?.values || {};
   $('#power').disabled =
@@ -226,12 +229,12 @@ function render() {
   const previousTitle = title.textContent;
   put(
     title,
-    '<b>' +
+    '<b dir="auto">' +
       esc(playing) +
       '</b>' +
       (pl
         ? '<small>' +
-          (current || pl.name !== playing ? esc(t('widget.playlist_name', { name: pl.name })) : esc(t('widget.playlist'))) +
+          (current || pl.name !== playing ? esc(t('widget.playlist_name', { name: isolate(pl.name) })) : esc(t('widget.playlist'))) +
           '</small>'
         : '') +
       (v.onoff === false
@@ -282,6 +285,19 @@ function paintLevels(box, ids, values, blocked) {
         'aria-label',
         temp ? t('widget.colour_temperature_cool_to_warm') : t('widget.brightness_for', { name }),
       );
+      // WebKit keeps horizontal keyboard steps LTR even when its RTL thumb moves the other way.
+      // Match the visible slider direction; vertical arrows/Home/End stay native.
+      input.onkeydown = (event) => {
+        if (getComputedStyle(input).direction !== 'rtl' || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const before = input.value;
+        if (event.key === 'ArrowLeft') input.stepUp();
+        else input.stepDown();
+        if (before !== input.value) {
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      };
       input.oninput = () => {
         input.dragging = true;
         slider(input);
@@ -350,7 +366,7 @@ function paintLevels(box, ids, values, blocked) {
 function slider(input) {
   const pct = input.value + '%';
   input.style.setProperty('--p', pct);
-  input.nextElementSibling.textContent = pct;
+  input.nextElementSibling.textContent = isolate(percentage(Number(input.value)));
 }
 function later() {
   clearTimeout(timer);
