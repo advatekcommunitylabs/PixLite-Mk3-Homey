@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Dropped frames",
+    "da": "Tabte billeder",
     "no": "Tapte bilder",
     "sv": "Tappade bildrutor",
     "pl": "Utracone klatki",

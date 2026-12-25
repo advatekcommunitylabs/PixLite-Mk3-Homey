@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "CPU usage",
+    "da": "CPU-forbrug",
     "no": "CPU-bruk",
     "sv": "CPU-användning",
     "pl": "Użycie CPU",
@@ -19,6 +20,7 @@
   "max": 100,
   "units": {
     "en": "%",
+    "da": "%",
     "no": "%",
     "sv": "%",
     "pl": "%",

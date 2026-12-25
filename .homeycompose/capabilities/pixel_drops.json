@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel faults · Dropped frames",
+    "da": "Pixelfejl · Tabte billeder",
     "no": "Pikselfeil · Tapte bilder",
     "sv": "Pixelfel · Tappade bildrutor",
     "pl": "Błędy pikseli · Utracone klatki",
@@ -19,6 +20,7 @@
   "min": 0,
   "units": {
     "en": "/min",
+    "da": "/min",
     "no": "/min",
     "sv": "/min",
     "pl": "/min",

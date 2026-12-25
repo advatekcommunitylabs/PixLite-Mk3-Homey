@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Power · All LEDs (est.)",
+    "da": "Effekt · Alle LED'er (est.)",
     "no": "Effekt · Alle LED-er (ansl.)",
     "sv": "Effekt · Alla LED (uppsk.)",
     "pl": "Moc · Wszystkie LED (szac.)",
@@ -19,6 +20,7 @@
   "decimals": 2,
   "units": {
     "en": "W",
+    "da": "W",
     "no": "W",
     "sv": "W",
     "pl": "W",
