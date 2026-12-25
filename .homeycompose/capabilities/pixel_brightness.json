@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel brightness",
+    "ko": "픽셀 밝기",
     "ru": "Яркость пикселей",
     "da": "Pixellysstyrke",
     "no": "Piksellysstyrke",
@@ -22,6 +23,7 @@
   "min": 0,
   "units": {
     "en": "%",
+    "ko": "%",
     "ru": "%",
     "da": "%",
     "no": "%",

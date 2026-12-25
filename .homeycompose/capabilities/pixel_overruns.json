@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel faults · Overruns",
+    "ko": "픽셀 오류 · 오버런",
     "ru": "Ошибки пиксельного потока · Переполнения",
     "da": "Pixelfejl · Overløb",
     "no": "Pikselfeil · Overløp",
@@ -21,6 +22,7 @@
   "min": 0,
   "units": {
     "en": "/min",
+    "ko": "/min",
     "ru": "/min",
     "da": "/min",
     "no": "/min",
