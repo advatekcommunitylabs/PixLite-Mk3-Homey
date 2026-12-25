@@ -2,6 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Scenes and playlists",
+    "ru": "Сцены и плейлисты",
     "da": "Scener og afspilningslister",
     "no": "Scener og spillelister",
     "sv": "Scener och spellistor",
@@ -20,6 +21,7 @@
       "id": "none",
       "title": {
         "en": "Choose scene",
+        "ru": "Выберите сцену",
         "da": "Vælg scene",
         "no": "Velg scene",
         "sv": "Välj scen",
