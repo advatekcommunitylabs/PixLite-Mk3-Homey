@@ -2,6 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Scenes and playlists",
+    "pl": "Sceny i playlisty",
     "fr": "Scènes et listes de lecture",
     "de": "Szenen und Wiedergabelisten",
     "es": "Escenas y listas de reproducción",
@@ -16,6 +17,7 @@
       "id": "none",
       "title": {
         "en": "Choose scene",
+        "pl": "Wybierz scenę",
         "fr": "Choisir une scène",
         "de": "Szene auswählen",
         "es": "Elige una escena",

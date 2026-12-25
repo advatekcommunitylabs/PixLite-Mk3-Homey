@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Dropped frames",
+    "pl": "Utracone klatki",
     "fr": "Trames abandonnées",
     "de": "Verworfene Frames",
     "es": "Fotogramas perdidos",
