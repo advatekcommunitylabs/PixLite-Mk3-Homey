@@ -2,11 +2,13 @@
   "id": "com.advateklighting.pixlite",
   "name": {
     "en": "Advatek",
+    "es": "Advatek",
     "it": "Advatek",
     "nl": "Advatek"
   },
   "description": {
     "en": "From the world’s biggest stages to your home",
+    "es": "De los mayores escenarios del mundo a tu hogar",
     "it": "Dai palcoscenici più grandi del mondo a casa tua",
     "nl": "Van de grootste podia ter wereld naar jouw huis"
   },

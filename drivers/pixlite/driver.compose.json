@@ -1,6 +1,7 @@
 {
   "name": {
     "en": "PixLite® Mk3",
+    "es": "PixLite® Mk3",
     "it": "PixLite® Mk3",
     "nl": "PixLite® Mk3"
   },
@@ -28,11 +29,13 @@
       "maintenanceAction": true,
       "title": {
         "en": "Identify PixLite",
+        "es": "Identificar PixLite",
         "it": "Identifica PixLite",
         "nl": "PixLite identificeren"
       },
       "desc": {
         "en": "Flash the status LED for 10 seconds. This ends Identify on other PixLites on the same subnet.",
+        "es": "Hace parpadear el LED de estado durante 10 segundos. Finaliza Identificar en otros PixLite de la misma subred.",
         "it": "Fa lampeggiare il LED di stato per 10 secondi. Interrompe Identifica sugli altri PixLite della stessa sottorete.",
         "nl": "Laat de status-led 10 seconden knipperen. Hiermee stop je Identificeren op andere PixLites in hetzelfde subnet."
       }
@@ -41,11 +44,13 @@
       "maintenanceAction": true,
       "title": {
         "en": "Return to Live Data",
+        "es": "Volver a los datos en directo",
         "it": "Torna ai dati live",
         "nl": "Terug naar live-data"
       },
       "desc": {
         "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place.",
+        "es": "Cambia a la entrada configurada, como Art-Net o sACN. Mantiene cualquier ajuste forzado de brillo.",
         "it": "Passa all'ingresso configurato, ad esempio Art-Net o sACN. Mantiene eventuali forzature della luminosità.",
         "nl": "Schakel naar de geconfigureerde invoer, zoals Art-Net of sACN. Een eventuele helderheidsovername blijft van kracht."
       }
@@ -54,11 +59,13 @@
       "maintenanceAction": true,
       "title": {
         "en": "Freeze outputs",
+        "es": "Congelar salidas",
         "it": "Blocca uscite",
         "nl": "Uitgangen bevriezen"
       },
       "desc": {
         "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead.",
+        "es": "Mantiene la salida actual hasta que selecciones otra fuente. Para continuar más tarde desde el mismo punto, usa Pausa.",
         "it": "Mantiene l'uscita corrente finché non selezioni un'altra sorgente. Per continuare in seguito dallo stesso punto, usa Pausa.",
         "nl": "Houd de huidige uitvoer vast totdat je een andere bron kiest. Gebruik Pauzeren om later op hetzelfde punt verder te gaan."
       }
@@ -67,11 +74,13 @@
       "maintenanceAction": true,
       "title": {
         "en": "Blank outputs",
+        "es": "Oscurecer salidas",
         "it": "Oscura uscite",
         "nl": "Uitgangen verduisteren"
       },
       "desc": {
         "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture.",
+        "es": "Mantiene las salidas apagadas hasta que selecciones una nueva escena, color o entrada. Cambiar solo el brillo no restaura la imagen.",
         "it": "Mantiene le uscite spente finché non selezioni una nuova scena, un colore o un ingresso. Modificare solo la luminosità non ripristina l'immagine.",
         "nl": "Houd de uitgangen donker totdat je een nieuwe scène, kleur of invoer kiest. Alleen de helderheid wijzigen herstelt het beeld niet."
       }
@@ -79,6 +88,7 @@
     "measure_temperature.cpu": {
       "title": {
         "en": "CPU temperature",
+        "es": "Temperatura de CPU",
         "it": "Temperatura CPU",
         "nl": "CPU-temperatuur"
       }

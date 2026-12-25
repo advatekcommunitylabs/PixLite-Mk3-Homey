@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel input frame rate",
+    "es": "Frecuencia de fotogramas de entrada de píxeles",
     "it": "Frame rate ingresso pixel",
     "nl": "Invoerbeeldfrequentie pixels"
   },
@@ -12,6 +13,7 @@
   "uiComponent": "sensor",
   "units": {
     "en": "fps",
+    "es": "fps",
     "it": "fps",
     "nl": "fps"
   }
