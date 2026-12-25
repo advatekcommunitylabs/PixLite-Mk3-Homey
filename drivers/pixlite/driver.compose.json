@@ -1,6 +1,7 @@
 {
   "name": {
     "en": "PixLite® Mk3",
+    "sv": "PixLite® Mk3",
     "pl": "PixLite® Mk3",
     "fr": "PixLite® Mk3",
     "de": "PixLite® Mk3",
@@ -32,6 +33,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Identify PixLite",
+        "sv": "Identifiera PixLite",
         "pl": "Zidentyfikuj PixLite",
         "fr": "Identifier PixLite",
         "de": "PixLite identifizieren",
@@ -41,6 +43,7 @@
       },
       "desc": {
         "en": "Flash the status LED for 10 seconds. This ends Identify on other PixLites on the same subnet.",
+        "sv": "Låt statuslampan blinka i 10 sekunder. Det avslutar identifiering av andra PixLite-enheter i samma subnät.",
         "pl": "Dioda stanu miga przez 10 sekund. Kończy identyfikację innych urządzeń PixLite w tej samej podsieci.",
         "fr": "Fait clignoter le voyant d’état pendant 10 secondes. Met fin à l’identification sur les autres PixLite du même sous-réseau.",
         "de": "Lasse die Status-LED 10 Sekunden blinken. Dadurch wird die Identifizierung anderer PixLites im selben Subnetz beendet.",
@@ -53,6 +56,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Return to Live Data",
+        "sv": "Återgå till livedata",
         "pl": "Wróć do danych na żywo",
         "fr": "Revenir aux données temps réel",
         "de": "Zurück zu Live-Daten",
@@ -62,6 +66,7 @@
       },
       "desc": {
         "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place.",
+        "sv": "Växla till den konfigurerade ingången, till exempel Art-Net eller sACN. Eventuell åsidosättning av ljusstyrkan behålls.",
         "pl": "Przełącza na skonfigurowane wejście, np. Art-Net lub sACN. Zachowuje wymuszone ustawienia jasności.",
         "fr": "Bascule vers l’entrée configurée, par exemple Art-Net ou sACN. Tout réglage forcé de luminosité est conservé.",
         "de": "Wechsle zum konfigurierten Eingang, z. B. Art-Net oder sACN. Eine bestehende Helligkeitsübersteuerung bleibt erhalten.",
@@ -74,6 +79,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Freeze outputs",
+        "sv": "Frys utgångarna",
         "pl": "Zamroź wyjścia",
         "fr": "Figer les sorties",
         "de": "Ausgänge einfrieren",
@@ -83,6 +89,7 @@
       },
       "desc": {
         "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead.",
+        "sv": "Behåll aktuell utgångsbild tills du väljer en annan källa. Använd Paus om du vill fortsätta från samma punkt senare.",
         "pl": "Utrzymuje bieżący obraz na wyjściu do wybrania innego źródła. Aby później kontynuować od tego samego miejsca, użyj Pauzy.",
         "fr": "Maintient la sortie actuelle jusqu’à la sélection d’une autre source. Utilisez plutôt Pause pour reprendre plus tard au même point.",
         "de": "Halte die aktuelle Ausgabe, bis du eine andere Quelle auswählst. Um später an derselben Stelle fortzusetzen, verwende stattdessen Pause.",
@@ -95,6 +102,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Blank outputs",
+        "sv": "Släck utgångarna",
         "pl": "Wygaś wyjścia",
         "fr": "Mettre les sorties au noir",
         "de": "Ausgänge schwarzschalten",
@@ -104,6 +112,7 @@
       },
       "desc": {
         "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture.",
+        "sv": "Håll utgångarna släckta tills du väljer en ny scen, färg eller ingång. Bilden återställs inte bara genom att ändra ljusstyrkan.",
         "pl": "Utrzymuje wygaszone wyjścia do wybrania nowej sceny, koloru lub wejścia. Sama zmiana jasności nie przywróci obrazu.",
         "fr": "Maintient les sorties au noir jusqu’à la sélection d’une nouvelle scène, couleur ou entrée. Modifier uniquement la luminosité ne rétablit pas l’image.",
         "de": "Lasse die Ausgänge dunkel, bis du eine neue Szene, Farbe oder einen Eingang auswählst. Eine Änderung der Helligkeit allein stellt das Bild nicht wieder her.",
@@ -115,6 +124,7 @@
     "measure_temperature.cpu": {
       "title": {
         "en": "CPU temperature",
+        "sv": "CPU-temperatur",
         "pl": "Temperatura CPU",
         "fr": "Température CPU",
         "de": "CPU-Temperatur",
