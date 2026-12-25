@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel input frame rate",
+    "fr": "Fréquence de trames d’entrée pixels",
     "de": "Eingangs-Frame-Rate der Pixel",
     "es": "Frecuencia de fotogramas de entrada de píxeles",
     "it": "Frame rate ingresso pixel",
@@ -14,6 +15,7 @@
   "uiComponent": "sensor",
   "units": {
     "en": "fps",
+    "fr": "fps",
     "de": "fps",
     "es": "fps",
     "it": "fps",

@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "CPU usage",
+    "fr": "Utilisation CPU",
     "de": "CPU-Auslastung",
     "es": "Uso de CPU",
     "it": "Utilizzo CPU",
@@ -15,6 +16,7 @@
   "max": 100,
   "units": {
     "en": "%",
+    "fr": "%",
     "de": "%",
     "es": "%",
     "it": "%",
