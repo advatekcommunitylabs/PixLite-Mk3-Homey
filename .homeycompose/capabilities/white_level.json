@@ -1,6 +1,6 @@
 {
   "type": "number",
-  "title": { "en": "White brightness", "nl": "Helderheid wit" },
+  "title": { "en": "White brightness", "it": "Luminosità bianco", "nl": "Helderheid wit" },
   "getable": true,
   "setable": true,
   "insights": false,
@@ -9,5 +9,5 @@
   "min": 0,
   "max": 100,
   "step": 1,
-  "units": { "en": "%", "nl": "%" }
+  "units": { "en": "%", "it": "%", "nl": "%" }
 }

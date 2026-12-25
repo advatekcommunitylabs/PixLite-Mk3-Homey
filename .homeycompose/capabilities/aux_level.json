@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "DMX brightness",
+    "it": "Luminosità DMX",
     "nl": "DMX-helderheid"
   },
   "getable": true,
@@ -14,6 +15,7 @@
   "step": 1,
   "units": {
     "en": "%",
+    "it": "%",
     "nl": "%"
   }
 }

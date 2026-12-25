@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Controller",
+    "it": "Controller",
     "nl": "Controller"
   },
   "getable": true,
