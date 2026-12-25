@@ -61,7 +61,7 @@ test("locale catalogue covers static runtime keys and preserves interpolation", 
     key: "state.missing_scene",
     tokens: { file: "Garden.scn" },
   });
-  assert.deepEqual(title("DMX 2 brightness"), { en: "DMX 2 brightness" });
+  assert.equal(title("DMX 2 brightness").en, "DMX 2 brightness");
 });
 test("locale-aware errors preserve transport class and do not translate twice", () => {
   const error = new AccessError(
@@ -163,4 +163,79 @@ test("custom views contain no new literal UI prose", () => {
       assert.ok(allowed.has(match[2]), path + ": " + match[2]);
     }
   }
+});
+
+// Actual locale PRs must cover all runtime keys, native SDK translation maps and Store copy.
+function tokens(value: string) {
+  return [...value.matchAll(/__\w+__|\[\[[^\]]+\]\]/g)].map((m) => m[0]).sort();
+}
+function negations(value: string) {
+  return [...value.matchAll(/!\{\{([^{}|]+)\|([^{}|]+)\}\}/g)].length;
+}
+function translationMaps(value: unknown): Record<string, string>[] {
+  if (Array.isArray(value)) return value.flatMap(translationMaps);
+  if (!value || typeof value !== "object") return [];
+  const obj = value as Record<string, unknown>;
+  if (typeof obj.en === "string") return [obj as Record<string, string>];
+  return Object.values(obj).flatMap(translationMaps);
+}
+test("present languages completely translate the native and runtime catalogues", () => {
+  const dirs = [".homeycompose", "drivers", "widgets"];
+  const sources = dirs.flatMap((dir) =>
+    readdirSync(dir, { recursive: true, encoding: "utf8" })
+      .filter((file) =>
+        dir === ".homeycompose"
+          ? file.endsWith(".json")
+          : file.endsWith(".compose.json"),
+      )
+      .map((file) => `${dir}/${file}`),
+  );
+  const maps = sources.flatMap((file) =>
+    translationMaps(JSON.parse(readFileSync(file, "utf8"))),
+  );
+  assert.equal(maps.length, 160);
+  for (const file of readdirSync("locales").filter((f) =>
+    f.endsWith(".json"),
+  )) {
+    const code = file.slice(0, -5);
+    const locale = JSON.parse(readFileSync(`locales/${file}`, "utf8"));
+    assert.deepEqual(
+      Object.keys(locale).sort(),
+      Object.keys(catalog).sort(),
+      code,
+    );
+    for (const [section, entries] of Object.entries(
+      catalog as Record<string, Record<string, string>>,
+    )) {
+      assert.deepEqual(
+        Object.keys(locale[section]).sort(),
+        Object.keys(entries).sort(),
+        `${code}.${section}`,
+      );
+      for (const [key, english] of Object.entries(entries)) {
+        const translated = locale[section][key];
+        assert.equal(typeof translated, "string", `${code}.${section}.${key}`);
+        assert.ok(translated.trim(), `${code}.${section}.${key}`);
+        assert.deepEqual(
+          tokens(translated),
+          tokens(english),
+          `${code}.${section}.${key}`,
+        );
+      }
+    }
+    for (const map of maps) {
+      assert.equal(typeof map[code], "string", `${code}: ${map.en}`);
+      assert.ok(map[code].trim(), `${code}: ${map.en}`);
+      assert.deepEqual(tokens(map[code]), tokens(map.en), `${code}: ${map.en}`);
+      assert.equal(
+        negations(map[code]),
+        negations(map.en),
+        `${code}: ${map.en}`,
+      );
+    }
+    const readme = code === "en" ? "README.txt" : `README.${code}.txt`;
+    assert.ok(readFileSync(readme, "utf8").trim().length > 200, readme);
+    assert.ok(title("DMX 2 brightness")[code], code);
+  }
+  assert.equal(localize({ __: () => "" }, "Normal"), "Normal");
 });
