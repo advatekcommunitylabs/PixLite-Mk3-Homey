@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Mode",
+    "sv": "Läge",
     "pl": "Tryb",
     "fr": "Mode",
     "de": "Modus",

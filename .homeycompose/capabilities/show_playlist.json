@@ -2,6 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Play playlist",
+    "sv": "Spela spellista",
     "pl": "Odtwórz playlistę",
     "fr": "Lire une liste de lecture",
     "de": "Wiedergabeliste abspielen",
@@ -17,6 +18,7 @@
       "id": "none",
       "title": {
         "en": "Choose playlist",
+        "sv": "Välj spellista",
         "pl": "Wybierz playlistę",
         "fr": "Choisir une liste de lecture",
         "de": "Wiedergabeliste auswählen",

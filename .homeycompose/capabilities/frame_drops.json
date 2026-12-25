@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Dropped frames",
+    "sv": "Tappade bildrutor",
     "pl": "Utracone klatki",
     "fr": "Trames abandonnées",
     "de": "Verworfene Frames",
