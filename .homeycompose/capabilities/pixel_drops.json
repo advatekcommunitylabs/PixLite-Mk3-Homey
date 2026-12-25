@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel faults · Dropped frames",
+    "de": "Pixelfehler · Verworfene Frames",
     "es": "Fallos de píxeles · Fotogramas perdidos",
     "it": "Problemi pixel · Frame persi",
     "nl": "Pixelfouten · Weggevallen frames"
@@ -14,6 +15,7 @@
   "min": 0,
   "units": {
     "en": "/min",
+    "de": "/min",
     "es": "/min",
     "it": "/min",
     "nl": "/min"

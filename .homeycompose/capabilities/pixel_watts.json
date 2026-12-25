@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Power · All LEDs (est.)",
+    "de": "Leistung · Alle LEDs (geschätzt)",
     "es": "Potencia · Todos los LED (est.)",
     "it": "Potenza · Tutti i LED (stima)",
     "nl": "Vermogen · Alle leds (schatting)"
@@ -14,6 +15,7 @@
   "decimals": 2,
   "units": {
     "en": "W",
+    "de": "W",
     "es": "W",
     "it": "W",
     "nl": "W"

@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Output frame rate",
+    "de": "Ausgangs-Frame-Rate",
     "es": "Frecuencia de fotogramas de salida",
     "it": "Frame rate in uscita",
     "nl": "Uitvoerbeeldfrequentie"
@@ -13,6 +14,7 @@
   "min": 0,
   "units": {
     "en": "fps",
+    "de": "fps",
     "es": "fps",
     "it": "fps",
     "nl": "fps"
