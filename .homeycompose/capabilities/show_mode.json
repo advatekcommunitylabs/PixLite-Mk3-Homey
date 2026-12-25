@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Mode",
+    "ru": "Режим",
     "da": "Tilstand",
     "no": "Modus",
     "sv": "Läge",

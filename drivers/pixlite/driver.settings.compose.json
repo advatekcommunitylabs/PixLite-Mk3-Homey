@@ -4,6 +4,7 @@
     "type": "number",
     "label": {
       "en": "Default brightness",
+      "ru": "Яркость по умолчанию",
       "da": "Standardlysstyrke",
       "no": "Standard lysstyrke",
       "sv": "Standardljusstyrka",
@@ -17,6 +18,7 @@
     "value": 100,
     "hint": {
       "en": "Used when no previous brightness is saved.",
+      "ru": "Используется, если предыдущее значение яркости не сохранено.",
       "da": "Bruges, når ingen tidligere lysstyrke er gemt.",
       "no": "Brukes når ingen tidligere lysstyrke er lagret.",
       "sv": "Används när ingen tidigare ljusstyrka har sparats.",
@@ -32,6 +34,7 @@
     "step": 1,
     "units": {
       "en": "%",
+      "ru": "%",
       "da": "%",
       "no": "%",
       "sv": "%",
@@ -48,6 +51,7 @@
     "type": "number",
     "label": {
       "en": "Switch-off fade",
+      "ru": "Плавное выключение",
       "da": "Nedtoning ved slukning",
       "no": "Neddimming når lyset slås av",
       "sv": "Nedtoning vid avstängning",
@@ -61,6 +65,7 @@
     "value": 2,
     "hint": {
       "en": "Fade pixel brightness to zero. Set to 0 for instant Off.",
+      "ru": "Плавно снижает яркость пикселей до нуля. Установите 0 для мгновенного выключения.",
       "da": "Ton pixellysstyrken ned til nul. Indstil til 0 for øjeblikkelig slukning.",
       "no": "Dim piksellysstyrken ned til null. Sett til 0 for umiddelbar avslåing.",
       "sv": "Tona ned pixelljusstyrkan till noll. Ställ in 0 för omedelbar avstängning.",
@@ -76,6 +81,7 @@
     "step": 0.1,
     "units": {
       "en": "s",
+      "ru": "s",
       "da": "s",
       "no": "s",
       "sv": "s",
@@ -92,6 +98,7 @@
     "type": "number",
     "label": {
       "en": "Fade between scenes",
+      "ru": "Плавный переход между сценами",
       "da": "Sceneskift via sort",
       "no": "Sceneskifte via svart",
       "sv": "Scenbyte via svart",
@@ -105,6 +112,7 @@
     "value": 1,
     "hint": {
       "en": "Fade through black when changing scenes or playlists, including Next and Previous.",
+      "ru": "Плавное гашение до чёрного и включение при смене сцен или плейлистов, в том числе командами «Следующий» и «Предыдущий».",
       "da": "Ton via sort ved skift mellem scener eller afspilningslister, også ved Næste og Forrige.",
       "no": "Ton via svart ved bytte av scene eller spilleliste, også ved Neste og Forrige.",
       "sv": "Tona via svart när scener eller spellistor byts, även med Nästa och Föregående.",
@@ -120,6 +128,7 @@
     "step": 0.1,
     "units": {
       "en": "s",
+      "ru": "s",
       "da": "s",
       "no": "s",
       "sv": "s",
@@ -136,6 +145,7 @@
     "type": "number",
     "label": {
       "en": "Colour fade",
+      "ru": "Плавный переход цвета",
       "da": "Farveovergang",
       "no": "Fargeovergang",
       "sv": "Färgövergång",
@@ -149,6 +159,7 @@
     "value": 1,
     "hint": {
       "en": "Transition between solid colours. Set to 0 for immediate changes.",
+      "ru": "Переход между сплошными цветами. Установите 0 для мгновенной смены.",
       "da": "Overgang mellem ensfarvede lyseffekter. Indstil til 0 for øjeblikkelige ændringer.",
       "no": "Overgang mellom ensfargede lyseffekter. Sett til 0 for umiddelbare endringer.",
       "sv": "Övergång mellan enfärgade ljuseffekter. Ställ in 0 för omedelbara ändringar.",
@@ -164,6 +175,7 @@
     "step": 0.1,
     "units": {
       "en": "s",
+      "ru": "s",
       "da": "s",
       "no": "s",
       "sv": "s",
@@ -180,6 +192,7 @@
     "type": "checkbox",
     "label": {
       "en": "Override live blackout on recall",
+      "ru": "Переопределить гашение входным сигналом при вызове сцены",
       "da": "Tilsidesæt slukning fra live-input ved start",
       "no": "Overstyr slukking fra sanntidsinngangen ved start",
       "sv": "Åsidosätt mörkläggning från liveingången vid scenstart",
@@ -193,6 +206,7 @@
     "value": false,
     "hint": {
       "en": "Restore brightness when a scene or playlist starts during a live blackout. To hand control back, use the Flow card “Return pixel brightness to live input”.",
+      "ru": "Восстанавливает яркость при запуске сцены или плейлиста во время гашения входным сигналом. Чтобы вернуть управление, используйте карточку Flow «Вернуть управление яркостью пикселей входному сигналу».",
       "da": "Gendan lysstyrken, når en scene eller afspilningsliste starter, mens live-input holder lyset slukket. Giv styringen tilbage med Flow-kortet »Giv live-input kontrol over pixellysstyrken«.",
       "no": "Gjenopprett lysstyrken når en scene eller spilleliste starter mens sanntidsinngangen holder lyset av. Gi kontrollen tilbake med Flow-kortet «Gi sanntidsinngangen kontroll over piksellysstyrken».",
       "sv": "Återställ ljusstyrkan när en scen eller spellista startar vid mörkläggning från liveingången. Lämna tillbaka styrningen med Flow-kortet ”Återställ pixelljusstyrkan till liveingången”.",
@@ -207,10 +221,11 @@
   {
     "id": "show_diagnostics",
     "type": "checkbox",
-    "label": { "en": "Show detailed readings", "da": "Vis detaljerede målinger", "no": "Vis detaljerte målinger", "sv": "Visa detaljerade mätvärden", "pl": "Pokaż szczegółowe odczyty", "fr": "Afficher les mesures détaillées", "de": "Detaillierte Messwerte anzeigen", "es": "Mostrar mediciones detalladas", "it": "Mostra misure dettagliate", "nl": "Gedetailleerde meetwaarden weergeven" },
+    "label": { "en": "Show detailed readings", "ru": "Показать подробные показания", "da": "Vis detaljerede målinger", "no": "Vis detaljerte målinger", "sv": "Visa detaljerade mätvärden", "pl": "Pokaż szczegółowe odczyty", "fr": "Afficher les mesures détaillées", "de": "Detaillierte Messwerte anzeigen", "es": "Mostrar mediciones detalladas", "it": "Mostra misure dettagliate", "nl": "Gedetailleerde meetwaarden weergeven" },
     "value": true,
     "hint": {
       "en": "Show frame rates, faults, microSD and output details. Insights and Flows stay active. For a new device, select Today in Insights.",
+      "ru": "Показывает частоту кадров, неисправности, microSD и сведения о выходах. Insights и Flows остаются активными. Для нового устройства выберите «Сегодня» в Insights.",
       "da": "Vis billedfrekvenser, fejl, microSD og udgangsdetaljer. Insights og Flows forbliver aktive. For en ny enhed vælger du I dag i Insights.",
       "no": "Vis bildefrekvenser, feil, microSD og utgangsdetaljer. Insights og Flows forblir aktive. For en ny enhet velger du I dag i Insights.",
       "sv": "Visa bildfrekvenser, fel, microSD och utgångsdetaljer. Insights och Flows förblir aktiva. För en ny enhet väljer du Idag i Insights.",
@@ -225,16 +240,17 @@
   {
     "id": "power_note",
     "type": "label",
-    "label": { "en": "Power estimate", "da": "Effektestimat", "no": "Effektanslag", "sv": "Effektuppskattning", "pl": "Szacowanie mocy", "fr": "Estimation de puissance", "de": "Leistungsschätzung", "es": "Estimación de potencia", "it": "Stima potenza", "nl": "Vermogensschatting" },
+    "label": { "en": "Power estimate", "ru": "Оценка мощности", "da": "Effektestimat", "no": "Effektanslag", "sv": "Effektuppskattning", "pl": "Szacowanie mocy", "fr": "Estimation de puissance", "de": "Leistungsschätzung", "es": "Estimación de potencia", "it": "Stima potenza", "nl": "Vermogensschatting" },
     "value": ""
   },
   {
     "id": "indicator_leds",
     "type": "checkbox",
-    "label": { "en": "Enable indicator LEDs", "da": "Aktivér indikatorlamper", "no": "Aktiver indikatorlamper", "sv": "Aktivera indikatorlampor", "pl": "Włącz diody sygnalizacyjne", "fr": "Activer les voyants LED", "de": "Anzeige-LEDs aktivieren", "es": "Activar LED indicadores", "it": "Attiva LED indicatori", "nl": "Indicator-leds inschakelen" },
+    "label": { "en": "Enable indicator LEDs", "ru": "Включить индикаторные светодиоды", "da": "Aktivér indikatorlamper", "no": "Aktiver indikatorlamper", "sv": "Aktivera indikatorlampor", "pl": "Włącz diody sygnalizacyjne", "fr": "Activer les voyants LED", "de": "Anzeige-LEDs aktivieren", "es": "Activar LED indicadores", "it": "Attiva LED indicatori", "nl": "Indicator-leds inschakelen" },
     "value": true,
     "hint": {
       "en": "Go back and tap ✓ in Advanced Settings to save the status and Ethernet LEDs on PixLite. Requires Administrator access and no unsaved controller changes.",
+      "ru": "Вернитесь назад и нажмите ✓ в расширенных настройках, чтобы сохранить состояние индикаторов и светодиодов Ethernet в PixLite. Требуется доступ администратора и отсутствие несохранённых изменений контроллера.",
       "da": "Gå tilbage, og tryk på ✓ under Avancerede indstillinger for at gemme indstillingerne for status- og Ethernet-lamperne på PixLite. Kræver administratoradgang og ingen ændringer på controlleren, som ikke er gemt.",
       "no": "Gå tilbake og trykk på ✓ i Avanserte innstillinger for å lagre innstillingene for status- og Ethernet-lampene på PixLite. Krever administratortilgang og ingen ulagrede kontrollerendringer.",
       "sv": "Gå tillbaka och tryck på ✓ i Avancerade inställningar för att spara inställningarna för status- och Ethernet-lamporna på PixLite. Kräver administratörsbehörighet och inga osparade ändringar i styrenheten.",
@@ -249,7 +265,7 @@
   {
     "id": "model",
     "type": "label",
-    "label": { "en": "Controller model", "da": "Controllermodel", "no": "Kontrollermodell", "sv": "Styrenhetsmodell", "pl": "Model sterownika", "fr": "Modèle du contrôleur", "de": "Controller-Modell", "es": "Modelo del controlador", "it": "Modello controller", "nl": "Controllermodel" },
+    "label": { "en": "Controller model", "ru": "Модель контроллера", "da": "Controllermodel", "no": "Kontrollermodell", "sv": "Styrenhetsmodell", "pl": "Model sterownika", "fr": "Modèle du contrôleur", "de": "Controller-Modell", "es": "Modelo del controlador", "it": "Modello controller", "nl": "Controllermodel" },
     "value": ""
   }
 ]

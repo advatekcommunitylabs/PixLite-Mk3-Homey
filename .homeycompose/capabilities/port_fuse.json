@@ -2,6 +2,7 @@
   "type": "string",
   "title": {
     "en": "Output status",
+    "ru": "Состояние выхода",
     "da": "Udgangsstatus",
     "no": "Utgangsstatus",
     "sv": "Utgångsstatus",

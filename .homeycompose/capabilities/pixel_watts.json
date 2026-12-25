@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Power · All LEDs (est.)",
+    "ru": "Мощность · Все светодиоды (оценка)",
     "da": "Effekt · Alle LED'er (est.)",
     "no": "Effekt · Alle LED-er (ansl.)",
     "sv": "Effekt · Alla LED (uppsk.)",
@@ -20,6 +21,7 @@
   "decimals": 2,
   "units": {
     "en": "W",
+    "ru": "W",
     "da": "W",
     "no": "W",
     "sv": "W",

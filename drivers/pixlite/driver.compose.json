@@ -1,6 +1,7 @@
 {
   "name": {
     "en": "PixLite® Mk3",
+    "ru": "PixLite® Mk3",
     "da": "PixLite® Mk3",
     "no": "PixLite® Mk3",
     "sv": "PixLite® Mk3",
@@ -35,6 +36,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Identify PixLite",
+        "ru": "Идентифицировать PixLite",
         "da": "Identificer PixLite",
         "no": "Identifiser PixLite",
         "sv": "Identifiera PixLite",
@@ -47,6 +49,7 @@
       },
       "desc": {
         "en": "Flash the status LED for 10 seconds. This ends Identify on other PixLites on the same subnet.",
+        "ru": "Мигать светодиодом состояния в течение 10 секунд. Это остановит идентификацию других PixLite в той же подсети.",
         "da": "Lad statuslampen blinke i 10 sekunder. Dermed afsluttes identifikation på andre PixLite-enheder i samme undernet.",
         "no": "La statuslampen blinke i 10 sekunder. Dette avslutter identifisering av andre PixLite-enheter i samme delnett.",
         "sv": "Låt statuslampan blinka i 10 sekunder. Det avslutar identifiering av andra PixLite-enheter i samma subnät.",
@@ -62,6 +65,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Return to Live Data",
+        "ru": "Вернуться к данным в реальном времени",
         "da": "Vend tilbage til live-data",
         "no": "Gå tilbake til sanntidsdata",
         "sv": "Återgå till livedata",
@@ -74,6 +78,7 @@
       },
       "desc": {
         "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place.",
+        "ru": "Переключиться на настроенный вход, например Art-Net или sACN. Текущее переопределение яркости сохраняется.",
         "da": "Skift til den konfigurerede indgang, f.eks. Art-Net eller sACN. Eventuel tilsidesættelse af lysstyrken bevares.",
         "no": "Bytt til den konfigurerte inngangen, for eksempel Art-Net eller sACN. Overstyrt lysstyrke beholdes.",
         "sv": "Växla till den konfigurerade ingången, till exempel Art-Net eller sACN. Eventuell åsidosättning av ljusstyrkan behålls.",
@@ -89,6 +94,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Freeze outputs",
+        "ru": "Зафиксировать выходы",
         "da": "Frys udgangene",
         "no": "Frys utgangene",
         "sv": "Frys utgångarna",
@@ -101,6 +107,7 @@
       },
       "desc": {
         "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead.",
+        "ru": "Сохраняет текущее состояние выходов до выбора другого источника. Чтобы позже продолжить с того же места, используйте паузу.",
         "da": "Behold det aktuelle udgangsbillede, indtil du vælger en anden kilde. Brug Pause, hvis du vil fortsætte fra samme punkt senere.",
         "no": "Behold gjeldende utgangsbilde til du velger en annen kilde. Bruk Pause hvis du vil fortsette fra samme punkt senere.",
         "sv": "Behåll aktuell utgångsbild tills du väljer en annan källa. Använd Paus om du vill fortsätta från samma punkt senare.",
@@ -116,6 +123,7 @@
       "maintenanceAction": true,
       "title": {
         "en": "Blank outputs",
+        "ru": "Погасить выходы",
         "da": "Sluk udgangene",
         "no": "Slukk utgangene",
         "sv": "Släck utgångarna",
@@ -128,6 +136,7 @@
       },
       "desc": {
         "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture.",
+        "ru": "Выходы остаются погашенными до выбора новой сцены, цвета или входа. Одно изменение яркости не восстановит изображение.",
         "da": "Hold udgangene slukkede, indtil du vælger en ny scene, farve eller indgang. Billedet gendannes ikke blot ved at ændre lysstyrken.",
         "no": "Hold utgangene mørke til du velger en ny scene, farge eller inngang. Det er ikke nok å endre lysstyrken for å gjenopprette bildet.",
         "sv": "Håll utgångarna släckta tills du väljer en ny scen, färg eller ingång. Bilden återställs inte bara genom att ändra ljusstyrkan.",
@@ -142,6 +151,7 @@
     "measure_temperature.cpu": {
       "title": {
         "en": "CPU temperature",
+        "ru": "Температура CPU",
         "da": "CPU-temperatur",
         "no": "CPU-temperatur",
         "sv": "CPU-temperatur",

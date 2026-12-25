@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel input frame rate",
+    "ru": "Частота кадров пиксельного входа",
     "da": "Billedfrekvens for pixelindgang",
     "no": "Bildefrekvens for pikselinngang",
     "sv": "Bildfrekvens för pixelingång",
@@ -19,6 +20,7 @@
   "uiComponent": "sensor",
   "units": {
     "en": "fps",
+    "ru": "fps",
     "da": "fps",
     "no": "fps",
     "sv": "fps",
