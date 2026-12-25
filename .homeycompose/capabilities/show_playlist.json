@@ -2,6 +2,7 @@
   "type": "enum",
   "title": {
     "en": "Play playlist",
+    "da": "Afspil afspilningsliste",
     "no": "Spill av spilleliste",
     "sv": "Spela spellista",
     "pl": "Odtwórz playlistę",
@@ -19,6 +20,7 @@
       "id": "none",
       "title": {
         "en": "Choose playlist",
+        "da": "Vælg afspilningsliste",
         "no": "Velg spilleliste",
         "sv": "Välj spellista",
         "pl": "Wybierz playlistę",

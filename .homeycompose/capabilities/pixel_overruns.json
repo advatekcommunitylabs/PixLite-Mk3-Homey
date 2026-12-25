@@ -2,6 +2,7 @@
   "type": "number",
   "title": {
     "en": "Pixel faults · Overruns",
+    "da": "Pixelfejl · Overløb",
     "no": "Pikselfeil · Overløp",
     "sv": "Pixelfel · Tidsöverskridanden",
     "pl": "Błędy pikseli · Przepełnienia klatek",
@@ -19,6 +20,7 @@
   "min": 0,
   "units": {
     "en": "/min",
+    "da": "/min",
     "no": "/min",
     "sv": "/min",
     "pl": "/min",

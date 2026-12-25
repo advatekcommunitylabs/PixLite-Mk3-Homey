@@ -4,6 +4,7 @@
       "id": "play_scene",
       "title": {
         "en": "Play a scene",
+        "da": "Afspil en scene",
         "no": "Spill av en scene",
         "sv": "Spela en scen",
         "pl": "Odtwórz scenę",
@@ -15,6 +16,7 @@
       },
       "titleFormatted": {
         "en": "Play scene [[file]]",
+        "da": "Afspil scenen [[file]]",
         "no": "Spill av scenen [[file]]",
         "sv": "Spela scenen [[file]]",
         "pl": "Odtwórz scenę [[file]]",
@@ -30,6 +32,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Scene",
+            "da": "Scene",
             "no": "Scene",
             "sv": "Scen",
             "pl": "Scena",
@@ -43,6 +46,7 @@
       ],
       "hint": {
         "en": "Start the saved scene at the current brightness. If switched off, restore the last brightness unless live input holds it at zero.",
+        "da": "Start den gemte scene med den aktuelle lysstyrke. Hvis lyset er slukket, gendannes den seneste lysstyrke, medmindre live-input holder den på nul.",
         "no": "Start den lagrede scenen med gjeldende lysstyrke. Hvis lyset er av, gjenopprettes siste lysstyrke med mindre sanntidsinngangen holder den på null.",
         "sv": "Starta den sparade scenen med aktuell ljusstyrka. Om ljuset är släckt återställs den senaste ljusstyrkan, såvida liveingången inte håller den på noll.",
         "pl": "Uruchamia zapisaną scenę z bieżącą jasnością. Jeśli oświetlenie jest wyłączone, przywraca ostatnią jasność, chyba że sygnał na żywo utrzymuje ją na zerze.",
@@ -57,6 +61,7 @@
       "id": "play_scene_level",
       "title": {
         "en": "Play a scene at brightness",
+        "da": "Afspil en scene med valgt lysstyrke",
         "no": "Spill av en scene med valgt lysstyrke",
         "sv": "Spela en scen med vald ljusstyrka",
         "pl": "Odtwórz scenę z określoną jasnością",
@@ -68,6 +73,7 @@
       },
       "titleFormatted": {
         "en": "Play scene [[file]] at [[level]] brightness",
+        "da": "Afspil scenen [[file]] med lysstyrke [[level]]",
         "no": "Spill av scenen [[file]] med [[level]] lysstyrke",
         "sv": "Spela scenen [[file]] med ljusstyrka [[level]]",
         "pl": "Odtwórz scenę [[file]] z jasnością [[level]]",
@@ -83,6 +89,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Scene",
+            "da": "Scene",
             "no": "Scene",
             "sv": "Scen",
             "pl": "Scena",
@@ -105,6 +112,7 @@
           "labelDecimals": 0,
           "title": {
             "en": "Brightness",
+            "da": "Lysstyrke",
             "no": "Lysstyrke",
             "sv": "Ljusstyrka",
             "pl": "Jasność",
@@ -118,6 +126,7 @@
       ],
       "hint": {
         "en": "Play the scene at this brightness. At 0%, playback continues with the pixels off.",
+        "da": "Afspil scenen med denne lysstyrke. Ved 0 % fortsætter afspilningen med slukkede pixels.",
         "no": "Spill av scenen med denne lysstyrken. Ved 0 % fortsetter avspillingen med pikslene slukket.",
         "sv": "Spela scenen med denna ljusstyrka. Vid 0 % fortsätter uppspelningen med pixlarna släckta.",
         "pl": "Odtwarza scenę z tą jasnością. Przy 0% odtwarzanie trwa mimo wygaszonych pikseli.",
@@ -132,6 +141,7 @@
       "id": "play_playlist",
       "title": {
         "en": "Play a playlist",
+        "da": "Afspil en afspilningsliste",
         "no": "Spill av en spilleliste",
         "sv": "Spela en spellista",
         "pl": "Odtwórz playlistę",
@@ -143,6 +153,7 @@
       },
       "titleFormatted": {
         "en": "Play playlist [[file]]",
+        "da": "Afspil afspilningslisten [[file]]",
         "no": "Spill av spillelisten [[file]]",
         "sv": "Spela spellistan [[file]]",
         "pl": "Odtwórz playlistę [[file]]",
@@ -158,6 +169,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Playlist",
+            "da": "Afspilningsliste",
             "no": "Spilleliste",
             "sv": "Spellista",
             "pl": "Playlista",
@@ -171,6 +183,7 @@
       ],
       "hint": {
         "en": "Start the saved playlist at the current brightness. If switched off, restore the last brightness unless live input holds it at zero.",
+        "da": "Start den gemte afspilningsliste med den aktuelle lysstyrke. Hvis lyset er slukket, gendannes den seneste lysstyrke, medmindre live-input holder den på nul.",
         "no": "Start den lagrede spillelisten med gjeldende lysstyrke. Hvis lyset er av, gjenopprettes siste lysstyrke med mindre sanntidsinngangen holder den på null.",
         "sv": "Starta den sparade spellistan med aktuell ljusstyrka. Om ljuset är släckt återställs den senaste ljusstyrkan, såvida liveingången inte håller den på noll.",
         "pl": "Uruchamia zapisaną playlistę z bieżącą jasnością. Jeśli oświetlenie jest wyłączone, przywraca ostatnią jasność, chyba że sygnał na żywo utrzymuje ją na zerze.",
@@ -185,6 +198,7 @@
       "id": "play_playlist_level",
       "title": {
         "en": "Play a playlist at brightness",
+        "da": "Afspil en afspilningsliste med valgt lysstyrke",
         "no": "Spill av en spilleliste med valgt lysstyrke",
         "sv": "Spela en spellista med vald ljusstyrka",
         "pl": "Odtwórz playlistę z określoną jasnością",
@@ -196,6 +210,7 @@
       },
       "titleFormatted": {
         "en": "Play playlist [[file]] at [[level]] brightness",
+        "da": "Afspil afspilningslisten [[file]] med lysstyrke [[level]]",
         "no": "Spill av spillelisten [[file]] med [[level]] lysstyrke",
         "sv": "Spela spellistan [[file]] med ljusstyrka [[level]]",
         "pl": "Odtwórz playlistę [[file]] z jasnością [[level]]",
@@ -211,6 +226,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Playlist",
+            "da": "Afspilningsliste",
             "no": "Spilleliste",
             "sv": "Spellista",
             "pl": "Playlista",
@@ -233,6 +249,7 @@
           "labelDecimals": 0,
           "title": {
             "en": "Brightness",
+            "da": "Lysstyrke",
             "no": "Lysstyrke",
             "sv": "Ljusstyrka",
             "pl": "Jasność",
@@ -246,6 +263,7 @@
       ],
       "hint": {
         "en": "Play the playlist at this brightness. At 0%, playback continues with the pixels off.",
+        "da": "Afspil afspilningslisten med denne lysstyrke. Ved 0 % fortsætter afspilningen med slukkede pixels.",
         "no": "Spill av spillelisten med denne lysstyrken. Ved 0 % fortsetter avspillingen med pikslene slukket.",
         "sv": "Spela spellistan med denna ljusstyrka. Vid 0 % fortsätter uppspelningen med pixlarna släckta.",
         "pl": "Odtwarza playlistę z tą jasnością. Przy 0% odtwarzanie trwa mimo wygaszonych pikseli.",
@@ -260,6 +278,7 @@
       "id": "pause",
       "title": {
         "en": "Pause playback",
+        "da": "Sæt afspilningen på pause",
         "no": "Sett avspillingen på pause",
         "sv": "Pausa uppspelningen",
         "pl": "Wstrzymaj odtwarzanie",
@@ -274,6 +293,7 @@
       "id": "resume",
       "title": {
         "en": "Resume playback",
+        "da": "Genoptag afspilningen",
         "no": "Fortsett avspillingen",
         "sv": "Återuppta uppspelningen",
         "pl": "Wznów odtwarzanie",
@@ -288,6 +308,7 @@
       "id": "previous",
       "title": {
         "en": "Previous playlist item",
+        "da": "Forrige element på afspilningslisten",
         "no": "Forrige element i spillelisten",
         "sv": "Föregående objekt i spellistan",
         "pl": "Poprzednia pozycja playlisty",
@@ -302,6 +323,7 @@
       "id": "next",
       "title": {
         "en": "Next playlist item",
+        "da": "Næste element på afspilningslisten",
         "no": "Neste element i spillelisten",
         "sv": "Nästa objekt i spellistan",
         "pl": "Następna pozycja playlisty",
@@ -316,6 +338,7 @@
       "id": "live",
       "title": {
         "en": "Return to Live Data",
+        "da": "Vend tilbage til live-data",
         "no": "Gå tilbake til sanntidsdata",
         "sv": "Återgå till livedata",
         "pl": "Wróć do danych na żywo",
@@ -327,6 +350,7 @@
       },
       "hint": {
         "en": "Switch to the configured input, such as Art-Net or sACN. This leaves any brightness override in place.",
+        "da": "Skift til den konfigurerede indgang, f.eks. Art-Net eller sACN. Eventuel tilsidesættelse af lysstyrken bevares.",
         "no": "Bytt til den konfigurerte inngangen, for eksempel Art-Net eller sACN. Overstyrt lysstyrke beholdes.",
         "sv": "Växla till den konfigurerade ingången, till exempel Art-Net eller sACN. Eventuell åsidosättning av ljusstyrkan behålls.",
         "pl": "Przełącza na skonfigurowane wejście, np. Art-Net lub sACN. Zachowuje wymuszone ustawienia jasności.",
@@ -341,6 +365,7 @@
       "id": "freeze",
       "title": {
         "en": "Freeze outputs",
+        "da": "Frys udgangene",
         "no": "Frys utgangene",
         "sv": "Frys utgångarna",
         "pl": "Zamroź wyjścia",
@@ -352,6 +377,7 @@
       },
       "hint": {
         "en": "Hold the current output until you select another source. To continue later from the same point, use Pause instead.",
+        "da": "Behold det aktuelle udgangsbillede, indtil du vælger en anden kilde. Brug Pause, hvis du vil fortsætte fra samme punkt senere.",
         "no": "Behold gjeldende utgangsbilde til du velger en annen kilde. Bruk Pause hvis du vil fortsette fra samme punkt senere.",
         "sv": "Behåll aktuell utgångsbild tills du väljer en annan källa. Använd Paus om du vill fortsätta från samma punkt senare.",
         "pl": "Utrzymuje bieżący obraz na wyjściu do wybrania innego źródła. Aby później kontynuować od tego samego miejsca, użyj Pauzy.",
@@ -366,6 +392,7 @@
       "id": "blank",
       "title": {
         "en": "Blank outputs",
+        "da": "Sluk udgangene",
         "no": "Slukk utgangene",
         "sv": "Släck utgångarna",
         "pl": "Wygaś wyjścia",
@@ -377,6 +404,7 @@
       },
       "hint": {
         "en": "Keep the outputs dark until you select a new scene, colour or input. Changing brightness alone will not restore the picture.",
+        "da": "Hold udgangene slukkede, indtil du vælger en ny scene, farve eller indgang. Billedet gendannes ikke blot ved at ændre lysstyrken.",
         "no": "Hold utgangene mørke til du velger en ny scene, farge eller inngang. Det er ikke nok å endre lysstyrken for å gjenopprette bildet.",
         "sv": "Håll utgångarna släckta tills du väljer en ny scen, färg eller ingång. Bilden återställs inte bara genom att ändra ljusstyrkan.",
         "pl": "Utrzymuje wygaszone wyjścia do wybrania nowej sceny, koloru lub wejścia. Sama zmiana jasności nie przywróci obrazu.",
@@ -391,6 +419,7 @@
       "id": "yield_live",
       "title": {
         "en": "Return pixel brightness to live input",
+        "da": "Giv live-input kontrol over pixellysstyrken",
         "no": "Gi sanntidsinngangen kontroll over piksellysstyrken",
         "sv": "Återställ pixelljusstyrkan till liveingången",
         "pl": "Przywróć sterowanie jasnością pikseli przez sygnał na żywo",
@@ -402,6 +431,7 @@
       },
       "hint": {
         "en": "Let a live source control pixel brightness when available. Otherwise the last programmed brightness applies.",
+        "da": "Lad en live-kilde styre pixellysstyrken, når den er tilgængelig. Ellers bruges den senest programmerede lysstyrke.",
         "no": "La en sanntidskilde styre piksellysstyrken når den er tilgjengelig. Ellers brukes den sist programmerte lysstyrken.",
         "sv": "Låt en livekälla styra pixelljusstyrkan när den finns tillgänglig. Annars gäller senast programmerade ljusstyrka.",
         "pl": "Dostępne źródło sygnału na żywo steruje jasnością pikseli. W przeciwnym razie obowiązuje ostatnia zaprogramowana jasność.",
@@ -416,6 +446,7 @@
       "id": "yield_dmx",
       "title": {
         "en": "Return DMX brightness to live input",
+        "da": "Giv live-input kontrol over DMX-lysstyrken",
         "no": "Gi sanntidsinngangen kontroll over DMX-lysstyrken",
         "sv": "Återställ DMX-ljusstyrkan till liveingången",
         "pl": "Przywróć sterowanie jasnością DMX przez sygnał na żywo",
@@ -427,6 +458,7 @@
       },
       "titleFormatted": {
         "en": "Return [[port]] brightness to live input",
+        "da": "Giv live-input kontrol over lysstyrken for [[port]]",
         "no": "Gi sanntidsinngangen kontroll over lysstyrken for [[port]]",
         "sv": "Återställ ljusstyrkan på [[port]] till liveingången",
         "pl": "Przywróć sterowanie jasnością [[port]] przez sygnał na żywo",
@@ -442,6 +474,7 @@
           "type": "autocomplete",
           "title": {
             "en": "DMX output",
+            "da": "DMX-udgang",
             "no": "DMX-utgang",
             "sv": "DMX-utgång",
             "pl": "Wyjście DMX",
@@ -455,6 +488,7 @@
       ],
       "hint": {
         "en": "Use live brightness when available. Otherwise keep the last brightness set for this output.",
+        "da": "Brug lysstyrke fra live-input, når det er tilgængeligt. Ellers bevares den seneste indstilling for denne udgang.",
         "no": "Bruk lysstyrken fra sanntidsinngangen når den er tilgjengelig. Ellers beholdes siste innstilling for denne utgangen.",
         "sv": "Använd ljusstyrka från liveingången när den finns tillgänglig. Behåll annars den senaste inställningen för denna utgång.",
         "pl": "Używa jasności ze źródła na żywo, gdy jest dostępna. W przeciwnym razie zachowuje ostatnią jasność ustawioną dla tego wyjścia.",
@@ -468,9 +502,9 @@
     {
       "id": "white_brightness",
       "$filter": "capabilities=white_level",
-      "title": { "en": "Set white brightness", "no": "Still inn lysstyrken for hvitt lys", "sv": "Ställ in ljusstyrkan för vitt ljus", "pl": "Ustaw jasność bieli", "fr": "Régler la luminosité du blanc", "de": "Weißhelligkeit einstellen", "es": "Ajustar el brillo del blanco", "it": "Imposta luminosità bianco", "nl": "Helderheid wit instellen" },
-      "titleFormatted": { "en": "Set white brightness to [[level]]", "no": "Still inn lysstyrken for hvitt lys til [[level]]", "sv": "Ställ in ljusstyrkan för vitt ljus på [[level]]", "pl": "Ustaw jasność bieli na [[level]]", "fr": "Régler la luminosité du blanc à [[level]]", "de": "Weißhelligkeit auf [[level]] einstellen", "es": "Ajustar el brillo del blanco a [[level]]", "it": "Imposta luminosità bianco a [[level]]", "nl": "Helderheid wit instellen op [[level]]" },
-      "hint": { "en": "Uses a solid colour, replacing any scene or live input. Master brightness stays the same.", "no": "Bruker en ensfarget lyseffekt i stedet for scenen eller sanntidsinngangen. Hovedlysstyrken forblir uendret.", "sv": "Använder en enfärgad ljuseffekt i stället för scenen eller liveingången. Huvudljusstyrkan ändras inte.", "pl": "Używa jednolitego koloru zamiast sceny lub sygnału na żywo. Jasność główna pozostaje bez zmian.", "fr": "Utilise une couleur unie, remplaçant toute scène ou entrée temps réel. La luminosité générale reste inchangée.", "de": "Verwendet eine Vollfarbe und ersetzt die aktuelle Szene oder den Live-Eingang. Die Gesamthelligkeit bleibt unverändert.", "es": "Usa un color uniforme, que sustituye cualquier escena o entrada en directo. El brillo general no cambia.", "it": "Usa un colore uniforme, sostituendo scene o ingresso live. La luminosità generale rimane invariata.", "nl": "Gebruikt een effen kleur en vervangt de scène of live-invoer. De hoofdhelderheid blijft gelijk." },
+      "title": { "en": "Set white brightness", "da": "Indstil lysstyrken for hvidt lys", "no": "Still inn lysstyrken for hvitt lys", "sv": "Ställ in ljusstyrkan för vitt ljus", "pl": "Ustaw jasność bieli", "fr": "Régler la luminosité du blanc", "de": "Weißhelligkeit einstellen", "es": "Ajustar el brillo del blanco", "it": "Imposta luminosità bianco", "nl": "Helderheid wit instellen" },
+      "titleFormatted": { "en": "Set white brightness to [[level]]", "da": "Indstil lysstyrken for hvidt lys til [[level]]", "no": "Still inn lysstyrken for hvitt lys til [[level]]", "sv": "Ställ in ljusstyrkan för vitt ljus på [[level]]", "pl": "Ustaw jasność bieli na [[level]]", "fr": "Régler la luminosité du blanc à [[level]]", "de": "Weißhelligkeit auf [[level]] einstellen", "es": "Ajustar el brillo del blanco a [[level]]", "it": "Imposta luminosità bianco a [[level]]", "nl": "Helderheid wit instellen op [[level]]" },
+      "hint": { "en": "Uses a solid colour, replacing any scene or live input. Master brightness stays the same.", "da": "Bruger en ensfarvet lyseffekt i stedet for scenen eller live-input. Hovedlysstyrken forbliver uændret.", "no": "Bruker en ensfarget lyseffekt i stedet for scenen eller sanntidsinngangen. Hovedlysstyrken forblir uendret.", "sv": "Använder en enfärgad ljuseffekt i stället för scenen eller liveingången. Huvudljusstyrkan ändras inte.", "pl": "Używa jednolitego koloru zamiast sceny lub sygnału na żywo. Jasność główna pozostaje bez zmian.", "fr": "Utilise une couleur unie, remplaçant toute scène ou entrée temps réel. La luminosité générale reste inchangée.", "de": "Verwendet eine Vollfarbe und ersetzt die aktuelle Szene oder den Live-Eingang. Die Gesamthelligkeit bleibt unverändert.", "es": "Usa un color uniforme, que sustituye cualquier escena o entrada en directo. El brillo general no cambia.", "it": "Usa un colore uniforme, sostituendo scene o ingresso live. La luminosità generale rimane invariata.", "nl": "Gebruikt een effen kleur en vervangt de scène of live-invoer. De hoofdhelderheid blijft gelijk." },
       "args": [
         {
           "name": "level",
@@ -482,7 +516,7 @@
           "label": "%",
           "labelMultiplier": 1,
           "labelDecimals": 0,
-          "title": { "en": "White brightness", "no": "Hvitt lys · Lysstyrke", "sv": "Vitt ljus · Ljusstyrka", "pl": "Jasność bieli", "fr": "Luminosité du blanc", "de": "Weißhelligkeit", "es": "Brillo del blanco", "it": "Luminosità bianco", "nl": "Helderheid wit" }
+          "title": { "en": "White brightness", "da": "Hvidt lys · Lysstyrke", "no": "Hvitt lys · Lysstyrke", "sv": "Vitt ljus · Ljusstyrka", "pl": "Jasność bieli", "fr": "Luminosité du blanc", "de": "Weißhelligkeit", "es": "Brillo del blanco", "it": "Luminosità bianco", "nl": "Helderheid wit" }
         }
       ]
     },
@@ -490,6 +524,7 @@
       "id": "dmx",
       "title": {
         "en": "Set DMX output brightness",
+        "da": "Indstil DMX-udgangens lysstyrke",
         "no": "Still inn DMX-utgangens lysstyrke",
         "sv": "Ställ in DMX-utgångens ljusstyrka",
         "pl": "Ustaw jasność wyjścia DMX",
@@ -501,6 +536,7 @@
       },
       "titleFormatted": {
         "en": "Set [[port]] to [[level]] brightness",
+        "da": "Indstil [[port]] til lysstyrke [[level]]",
         "no": "Still inn [[port]] til [[level]] lysstyrke",
         "sv": "Ställ in [[port]] på ljusstyrka [[level]]",
         "pl": "Ustaw jasność [[port]] na [[level]]",
@@ -516,6 +552,7 @@
           "type": "autocomplete",
           "title": {
             "en": "DMX output",
+            "da": "DMX-udgang",
             "no": "DMX-utgang",
             "sv": "DMX-utgång",
             "pl": "Wyjście DMX",
@@ -538,6 +575,7 @@
           "labelDecimals": 0,
           "title": {
             "en": "Brightness",
+            "da": "Lysstyrke",
             "no": "Lysstyrke",
             "sv": "Ljusstyrka",
             "pl": "Jasność",
@@ -551,6 +589,7 @@
       ],
       "hint": {
         "en": "Adjust only the chosen DMX output. Ports configured as inputs or disabled are unavailable.",
+        "da": "Justerer kun den valgte DMX-udgang. Porte, der er konfigureret som indgange eller deaktiveret, er ikke tilgængelige.",
         "no": "Justerer bare valgt DMX-utgang. Porter konfigurert som innganger eller deaktivert er ikke tilgjengelige.",
         "sv": "Justerar endast den valda DMX-utgången. Portar som är konfigurerade som ingångar eller inaktiverade är inte tillgängliga.",
         "pl": "Reguluje tylko wybrane wyjście DMX. Porty skonfigurowane jako wejścia lub wyłączone są niedostępne.",
@@ -567,6 +606,7 @@
       "id": "is_mode",
       "title": {
         "en": "!{{Is|Is not}} in a specific mode",
+        "da": "!{{Er|Er ikke}} i en bestemt tilstand",
         "no": "!{{Er|Er ikke}} i en bestemt modus",
         "sv": "!{{Är|Är inte}} i ett visst läge",
         "pl": "!{{Jest|Nie jest}} w określonym trybie",
@@ -578,6 +618,7 @@
       },
       "titleFormatted": {
         "en": "Mode !{{is|is not}} [[mode]]",
+        "da": "Tilstanden !{{er|er ikke}} [[mode]]",
         "no": "Modus !{{er|er ikke}} [[mode]]",
         "sv": "Läget !{{är|är inte}} [[mode]]",
         "pl": "Tryb !{{jest równy|nie jest równy}} [[mode]]",
@@ -596,6 +637,7 @@
               "id": "Live Data",
               "title": {
                 "en": "Live Data",
+                "da": "Live-data",
                 "no": "Sanntidsdata",
                 "sv": "Livedata",
                 "pl": "Dane na żywo",
@@ -610,6 +652,7 @@
               "id": "Scene",
               "title": {
                 "en": "Scene",
+                "da": "Scene",
                 "no": "Scene",
                 "sv": "Scen",
                 "pl": "Scena",
@@ -624,6 +667,7 @@
               "id": "Playlist",
               "title": {
                 "en": "Playlist",
+                "da": "Afspilningsliste",
                 "no": "Spilleliste",
                 "sv": "Spellista",
                 "pl": "Playlista",
@@ -638,6 +682,7 @@
               "id": "Blank",
               "title": {
                 "en": "Blank",
+                "da": "Slukket",
                 "no": "Slukket",
                 "sv": "Släckt",
                 "pl": "Wygaszenie",
@@ -652,6 +697,7 @@
               "id": "Freeze",
               "title": {
                 "en": "Freeze",
+                "da": "Frys",
                 "no": "Frys",
                 "sv": "Frys",
                 "pl": "Zamrożenie",
@@ -666,6 +712,7 @@
               "id": "Colour",
               "title": {
                 "en": "Colour",
+                "da": "Farve",
                 "no": "Farge",
                 "sv": "Färg",
                 "pl": "Kolor",
@@ -680,6 +727,7 @@
               "id": "Test",
               "title": {
                 "en": "Test",
+                "da": "Test",
                 "no": "Test",
                 "sv": "Test",
                 "pl": "Test",
@@ -694,6 +742,7 @@
               "id": "Recording",
               "title": {
                 "en": "Recording",
+                "da": "Optagelse",
                 "no": "Opptak",
                 "sv": "Inspelning",
                 "pl": "Nagrywanie",
@@ -707,6 +756,7 @@
           ],
           "title": {
             "en": "Mode",
+            "da": "Tilstand",
             "no": "Modus",
             "sv": "Läge",
             "pl": "Tryb",
@@ -723,6 +773,7 @@
       "id": "playing",
       "title": {
         "en": "!{{Has|Does not have}} a file selected",
+        "da": "!{{Har|Har ikke}} valgt en fil",
         "no": "!{{Har|Har ikke}} valgt en fil",
         "sv": "!{{Har|Har inte}} en fil vald",
         "pl": "!{{Ma wybrany plik|Nie ma wybranego pliku}}",
@@ -734,6 +785,7 @@
       },
       "titleFormatted": {
         "en": "!{{Has|Does not have}} [[file]] selected",
+        "da": "!{{Har|Har ikke}} valgt [[file]]",
         "no": "!{{Har|Har ikke}} valgt [[file]]",
         "sv": "!{{Har|Har inte}} [[file]] vald",
         "pl": "[[file]] !{{jest wybrany|nie jest wybrany}}",
@@ -749,6 +801,7 @@
           "type": "autocomplete",
           "title": {
             "en": "File",
+            "da": "Fil",
             "no": "Fil",
             "sv": "Fil",
             "pl": "Plik",
@@ -762,6 +815,7 @@
       ],
       "hint": {
         "en": "Checks the selected scene or playlist, including when paused.",
+        "da": "Kontrollerer den valgte scene eller afspilningsliste, også når den er sat på pause.",
         "no": "Kontrollerer valgt scene eller spilleliste, også når den er satt på pause.",
         "sv": "Kontrollerar den valda scenen eller spellistan, även när den är pausad.",
         "pl": "Sprawdza wybraną scenę lub playlistę, także podczas pauzy.",
@@ -776,6 +830,7 @@
       "id": "online",
       "title": {
         "en": "!{{Is|Is not}} online",
+        "da": "!{{Er|Er ikke}} online",
         "no": "!{{Er|Er ikke}} på nett",
         "sv": "!{{Är|Är inte}} online",
         "pl": "!{{Jest|Nie jest}} online",
@@ -790,6 +845,7 @@
       "id": "fault",
       "title": {
         "en": "!{{Has|Does not have}} a fault",
+        "da": "!{{Har|Har ikke}} en fejl",
         "no": "!{{Har|Har ikke}} en feil",
         "sv": "!{{Har|Har inte}} ett fel",
         "pl": "!{{Ma usterkę|Nie ma usterki}}",
@@ -804,6 +860,7 @@
       "id": "has_dmx",
       "title": {
         "en": "DMX output !{{is|is not}} enabled",
+        "da": "DMX-udgangen !{{er|er ikke}} aktiveret",
         "no": "DMX-utgangen !{{er|er ikke}} aktivert",
         "sv": "DMX-utgången !{{är|är inte}} aktiverad",
         "pl": "Wyjście DMX !{{jest|nie jest}} włączone",
@@ -815,6 +872,7 @@
       },
       "titleFormatted": {
         "en": "[[port]] !{{is|is not}} enabled",
+        "da": "[[port]] !{{er|er ikke}} aktiveret",
         "no": "[[port]] !{{er|er ikke}} aktivert",
         "sv": "[[port]] !{{är|är inte}} aktiverad",
         "pl": "[[port]] !{{jest|nie jest}} aktywne",
@@ -830,6 +888,7 @@
           "type": "autocomplete",
           "title": {
             "en": "DMX output",
+            "da": "DMX-udgang",
             "no": "DMX-utgang",
             "sv": "DMX-utgång",
             "pl": "Wyjście DMX",
@@ -846,6 +905,7 @@
       "id": "reading",
       "title": {
         "en": "A reading !{{meets|does not meet}} a threshold",
+        "da": "En måling !{{opfylder|opfylder ikke}} en tærskelværdi",
         "no": "En måling !{{oppfyller|oppfyller ikke}} en terskelverdi",
         "sv": "Ett mätvärde !{{uppfyller|uppfyller inte}} ett gränsvärde",
         "pl": "Odczyt !{{spełnia warunek progowy|nie spełnia warunku progowego}}",
@@ -857,6 +917,7 @@
       },
       "titleFormatted": {
         "en": "[[metric]] !{{is|is not}} [[comparison]] [[value]]",
+        "da": "[[metric]] !{{er|er ikke}} [[comparison]] [[value]]",
         "no": "[[metric]] !{{er|er ikke}} [[comparison]] [[value]]",
         "sv": "[[metric]] !{{är|är inte}} [[comparison]] [[value]]",
         "pl": "[[metric]] !{{jest|nie jest}} [[comparison]] [[value]]",
@@ -872,6 +933,7 @@
           "type": "autocomplete",
           "title": {
             "en": "Reading",
+            "da": "Måling",
             "no": "Måling",
             "sv": "Mätvärde",
             "pl": "Odczyt",
@@ -890,6 +952,7 @@
               "id": "above",
               "title": {
                 "en": "above",
+                "da": "over",
                 "no": "over",
                 "sv": "över",
                 "pl": "powyżej",
@@ -904,6 +967,7 @@
               "id": "below",
               "title": {
                 "en": "below",
+                "da": "under",
                 "no": "under",
                 "sv": "under",
                 "pl": "poniżej",
@@ -917,6 +981,7 @@
           ],
           "title": {
             "en": "Comparison",
+            "da": "Sammenligning",
             "no": "Sammenligning",
             "sv": "Jämförelse",
             "pl": "Porównanie",
@@ -932,6 +997,7 @@
           "type": "number",
           "title": {
             "en": "Value",
+            "da": "Værdi",
             "no": "Verdi",
             "sv": "Värde",
             "pl": "Wartość",
@@ -945,6 +1011,7 @@
       ],
       "hint": {
         "en": "Choose a reading and enter the threshold in the units shown. An unavailable reading cannot be compared.",
+        "da": "Vælg en måling, og indtast tærskelværdien i de viste enheder. En utilgængelig måling kan ikke sammenlignes.",
         "no": "Velg en måling og angi terskelverdien i enhetene som vises. En utilgjengelig måling kan ikke sammenlignes.",
         "sv": "Välj ett mätvärde och ange gränsvärdet i visade enheter. Ett otillgängligt mätvärde kan inte jämföras.",
         "pl": "Wybierz odczyt i wprowadź próg w podanych jednostkach. Nie można porównać niedostępnego odczytu.",
@@ -961,6 +1028,7 @@
       "id": "mode_changed",
       "title": {
         "en": "Mode changed",
+        "da": "Tilstand ændret",
         "no": "Modus endret",
         "sv": "Läget ändrades",
         "pl": "Tryb uległ zmianie",
@@ -976,6 +1044,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "da": "Kilde",
             "no": "Kilde",
             "sv": "Källa",
             "pl": "Źródło",
@@ -991,6 +1060,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "da": "Ny værdi",
             "no": "Ny verdi",
             "sv": "Nytt värde",
             "pl": "Nowa wartość",
@@ -1007,6 +1077,7 @@
       "id": "file_changed",
       "title": {
         "en": "Active scene or playlist changed",
+        "da": "Aktiv scene eller afspilningsliste ændret",
         "no": "Aktiv scene eller spilleliste endret",
         "sv": "Aktiv scen eller spellista ändrades",
         "pl": "Aktywna scena lub playlista uległa zmianie",
@@ -1022,6 +1093,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "da": "Kilde",
             "no": "Kilde",
             "sv": "Källa",
             "pl": "Źródło",
@@ -1037,6 +1109,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "da": "Ny værdi",
             "no": "Ny verdi",
             "sv": "Nytt värde",
             "pl": "Nowa wartość",
@@ -1053,6 +1126,7 @@
       "id": "health_changed",
       "title": {
         "en": "Health changed",
+        "da": "Driftstilstand ændret",
         "no": "Driftstilstand endret",
         "sv": "Driftstatus ändrades",
         "pl": "Stan techniczny uległ zmianie",
@@ -1068,6 +1142,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "da": "Kilde",
             "no": "Kilde",
             "sv": "Källa",
             "pl": "Źródło",
@@ -1083,6 +1158,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "da": "Ny værdi",
             "no": "Ny verdi",
             "sv": "Nytt värde",
             "pl": "Nowa wartość",
@@ -1099,6 +1175,7 @@
       "id": "connection_changed",
       "title": {
         "en": "Connection changed",
+        "da": "Forbindelsen ændret",
         "no": "Tilkoblingen endret",
         "sv": "Anslutningen ändrades",
         "pl": "Połączenie uległo zmianie",
@@ -1114,6 +1191,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "da": "Kilde",
             "no": "Kilde",
             "sv": "Källa",
             "pl": "Źródło",
@@ -1129,6 +1207,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "da": "Ny værdi",
             "no": "Ny verdi",
             "sv": "Nytt värde",
             "pl": "Nowa wartość",
@@ -1146,6 +1225,7 @@
       "$filter": "capabilities=port_fuse.pixel1|port_fuse.pixel2|port_fuse.pixel3|port_fuse.pixel4",
       "title": {
         "en": "Pixel output power status changed",
+        "da": "Strømstatus for pixeludgang ændret",
         "no": "Strømstatus for pikselutgang endret",
         "sv": "Strömstatus för pixelutgång ändrades",
         "pl": "Stan zasilania wyjścia pikseli uległ zmianie",
@@ -1161,6 +1241,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "da": "Kilde",
             "no": "Kilde",
             "sv": "Källa",
             "pl": "Źródło",
@@ -1176,6 +1257,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "da": "Ny værdi",
             "no": "Ny verdi",
             "sv": "Nytt värde",
             "pl": "Nowa wartość",
@@ -1189,6 +1271,7 @@
       ],
       "hint": {
         "en": "Reports a change in power status for one pixel output. An unpowered bank is different from an overcurrent trip.",
+        "da": "Rapporterer en ændring i strømstatus for én pixeludgang. En udgangsgruppe uden strøm er ikke det samme som udløst overstrømsbeskyttelse.",
         "no": "Rapporterer endret strømstatus for én pikselutgang. En utgangsgruppe uten strøm er ikke det samme som utløst overstrømsvern.",
         "sv": "Rapporterar en ändrad strömstatus för en pixelutgång. En strömlös utgångsgrupp är inte samma sak som ett utlöst överströmsskydd.",
         "pl": "Zgłasza zmianę stanu zasilania jednego wyjścia pikseli. Brak zasilania sekcji to nie to samo co zadziałanie zabezpieczenia nadprądowego.",
@@ -1203,6 +1286,7 @@
       "id": "drops_added",
       "title": {
         "en": "Dropped frame count increased",
+        "da": "Antal tabte billeder steg",
         "no": "Antall tapte bilder økte",
         "sv": "Antal tappade bildrutor ökade",
         "pl": "Liczba utraconych klatek wzrosła",
@@ -1218,6 +1302,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "da": "Kilde",
             "no": "Kilde",
             "sv": "Källa",
             "pl": "Źródło",
@@ -1233,6 +1318,7 @@
           "type": "string",
           "title": {
             "en": "Increase since last check",
+            "da": "Stigning siden sidste kontrol",
             "no": "Økning siden siste kontroll",
             "sv": "Ökning sedan senaste kontrollen",
             "pl": "Wzrost od ostatniego sprawdzenia",
@@ -1246,6 +1332,7 @@
       ],
       "hint": {
         "en": "Starts when an overrun causes the controller to drop incoming frames.",
+        "da": "Udløses, når et overløb medfører, at controlleren taber indgående billeder.",
         "no": "Utløses når et overløp fører til at kontrolleren mister innkommende bilder.",
         "sv": "Utlöses när ett tidsöverskridande gör att styrenheten tappar inkommande bildrutor.",
         "pl": "Uruchamia się, gdy przepełnienie powoduje odrzucanie przychodzących klatek przez sterownik.",
@@ -1260,6 +1347,7 @@
       "id": "overruns_added",
       "title": {
         "en": "Overrun count increased",
+        "da": "Antal overløb steg",
         "no": "Antall overløp økte",
         "sv": "Antal tidsöverskridanden ökade",
         "pl": "Liczba przepełnień klatek wzrosła",
@@ -1275,6 +1363,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "da": "Kilde",
             "no": "Kilde",
             "sv": "Källa",
             "pl": "Źródło",
@@ -1290,6 +1379,7 @@
           "type": "string",
           "title": {
             "en": "Increase since last check",
+            "da": "Stigning siden sidste kontrol",
             "no": "Økning siden siste kontroll",
             "sv": "Ökning sedan senaste kontrollen",
             "pl": "Wzrost od ostatniego sprawdzenia",
@@ -1303,6 +1393,7 @@
       ],
       "hint": {
         "en": "Starts when new frames arrive faster than the output can finish sending them.",
+        "da": "Udløses, når nye billeder ankommer hurtigere, end udgangen kan nå at sende dem.",
         "no": "Utløses når nye bilder kommer raskere enn utgangen rekker å sende dem.",
         "sv": "Utlöses när nya bildrutor kommer snabbare än utgången hinner skicka dem.",
         "pl": "Uruchamia się, gdy nowe klatki przychodzą szybciej, niż wyjście zdąży je wysłać.",
@@ -1317,6 +1408,7 @@
       "id": "storage_changed",
       "title": {
         "en": "Storage status changed",
+        "da": "Lagerstatus ændret",
         "no": "Lagringsstatus endret",
         "sv": "Lagringsstatus ändrades",
         "pl": "Stan pamięci uległ zmianie",
@@ -1332,6 +1424,7 @@
           "type": "string",
           "title": {
             "en": "Source",
+            "da": "Kilde",
             "no": "Kilde",
             "sv": "Källa",
             "pl": "Źródło",
@@ -1347,6 +1440,7 @@
           "type": "string",
           "title": {
             "en": "New value",
+            "da": "Ny værdi",
             "no": "Ny verdi",
             "sv": "Nytt värde",
             "pl": "Nowa wartość",
