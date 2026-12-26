@@ -30,7 +30,7 @@
     "it": "Dai palcoscenici più grandi del mondo a casa tua",
     "nl": "Van de grootste podia ter wereld naar jouw huis"
   },
-  "version": "0.1.42",
+  "version": "0.2.0",
   "compatibility": ">=12.9.0",
   "sdk": 3,
   "platforms": ["local"],
